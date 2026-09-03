@@ -1,0 +1,434 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── Enums ───────────────────────────────────────────────
+
+enum Role {
+  HOST
+  SUPER_ADMIN
+}
+
+enum SubscriptionTier {
+  FREE
+  STANDARD
+  EXTENDED
+}
+
+enum ResourceType {
+  HOURLY_SERVICE // чани, бані, масажі, кальяни
+  SPACE          // альтанки, тераси, зони барбекю
+}
+
+enum OrderStatus {
+  CART
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+enum BlockingScope {
+  SAME_TIME // блокування на конкретні години
+  WHOLE_DAY // блокування на весь день
+}
+
+// ─── Auth ────────────────────────────────────────────────
+
+model User {
+  id                    String           @id @default(uuid())
+  email                 String           @unique
+  passwordHash          String
+  name                  String?
+  role                  Role             @default(HOST)
+  subscriptionTier      SubscriptionTier @default(FREE)
+  subscriptionExpiresAt DateTime?
+  createdAt             DateTime         @default(now())
+  updatedAt             DateTime         @updatedAt
+
+  locations Location[]
+  sessions  Session[]
+}
+
+model Session {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+// ─── Location ────────────────────────────────────────────
+
+model Location {
+  id                          String   @id @default(uuid())
+  ownerId                     String
+  owner                       User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name                        String
+  description                 String?
+  address                     String?
+  siteConfig                  Json?
+  maxDaysInAdvance            Int?
+  timezone                    String   @default("Europe/Kyiv")
+  workStartHour               Int      @default(8)
+  workEndHour                 Int      @default(22)
+  constrainBuffersToWorkHours Boolean  @default(true)
+  createdAt                   DateTime @default(now())
+  updatedAt                   DateTime @updatedAt
+
+  accommodations   Accommodation[]
+  services         Service[]
+  blockingRules    BlockingRule[]
+  dateBlocks       DateBlock[]
+  orders           Order[]
+  pricingTemplates PricingTemplate[]
+}
+
+// ─── Resources ───────────────────────────────────────────
+
+model Accommodation {
+  id               String   @id @default(uuid())
+  locationId       String
+  location         Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
+
+  name             String
+  description      String?
+  basePrice        Decimal  @db.Decimal(10, 2)
+  capacityIncluded Int      // Осіб у базовій ціні
+  capacityMax      Int      // Максимум осіб
+  extraGuestFee    Decimal  @db.Decimal(10, 2) @default(0)
+  area             Int?     // кв.м
+  bedrooms         Int?
+  minNights        Int      @default(1)
+  minNoticeHours   Int      @default(0)
+  
+  // Час заїзду/виїзду та прибирання
+  checkInTime      String   @default("14:00") // HH:mm
+  checkOutTime     String   @default("11:00") // HH:mm
+  bufferAfterMinutes Int    @default(0)       // Час на прибирання після виїзду
+
+  isActive         Boolean  @default(true)
+  images           String[] @default([])
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  orderItems            OrderItem[]
+  pricingConfig         PricingConfig?
+  pricingTemplateId     String?
+  pricingTemplate       PricingTemplate? @relation(fields: [pricingTemplateId], references: [id], onDelete: SetNull)
+  accommodationServices AccommodationService[]
+  blockingRulesA        BlockingRule[] @relation("RuleAccA")
+  blockingRulesB        BlockingRule[] @relation("RuleAccB")
+  dateBlocks            DateBlock[]
+
+  @@index([locationId])
+  @@index([pricingTemplateId])
+}
+
+model Service {
+  id                  String       @id @default(uuid())
+  locationId          String
+  location            Location     @relation(fields: [locationId], references: [id], onDelete: Cascade)
+
+  type                ResourceType
+  name                String
+  description         String?
+  basePrice           Decimal      @db.Decimal(10, 2)
+  capacityIncluded    Int          @default(1)
+  capacityMax         Int          @default(1)
+  extraGuestFee       Decimal      @db.Decimal(10, 2) @default(0)
+
+  // Погодинні налаштування
+  durationMinutes     Int?
+  bufferBeforeMinutes Int?         @default(0)
+  bufferAfterMinutes  Int?         @default(0)
+  minNoticeHours      Int          @default(0)
+  minHours            Int?
+  pricePerExtraHour   Decimal?     @db.Decimal(10, 2)
+
+  // Правила вибору опцій
+  optionMinSelect     Int          @default(0)  // 0 = необовʼязково, 1+ = обовʼязково обрати
+  optionMaxSelect     Int?                      // null = без обмежень, 1 = лише одна
+
+  isStandaloneAllowed Boolean      @default(true)
+  isActive            Boolean      @default(true)
+  images              String[]     @default([])
+  category            String?      // "HOT_TUB", "SAUNA", "MASSAGE", "HOOKAH"
+  createdAt           DateTime     @default(now())
+  updatedAt           DateTime     @updatedAt
+
+  options               ServiceOption[]
+  orderItems            OrderItem[]
+  pricingConfig         PricingConfig?
+  pricingTemplateId     String?
+  pricingTemplate       PricingTemplate? @relation(fields: [pricingTemplateId], references: [id], onDelete: SetNull)
+  accommodationServices AccommodationService[]
+  blockingRulesA        BlockingRule[] @relation("RuleServA")
+  blockingRulesB        BlockingRule[] @relation("RuleServB")
+  dateBlocks            DateBlock[]
+
+  @@index([locationId])
+  @@index([pricingTemplateId])
+}
+
+model ServiceOption {
+  id          String   @id @default(uuid())
+  serviceId   String
+  service     Service  @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  name        String
+  description String?
+  price       Decimal  @db.Decimal(10, 2)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  orderItemOptions OrderItemOption[]
+
+  @@index([serviceId])
+}
+
+// ─── Resource Links ──────────────────────────────────────
+
+model AccommodationService {
+  id                      String        @id @default(uuid())
+  accommodationId         String
+  accommodation           Accommodation @relation(fields: [accommodationId], references: [id], onDelete: Cascade)
+  serviceId               String
+  service                 Service       @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  overridePrice           Decimal?      @db.Decimal(10, 2) // Спец. ціна при замовленні з будиночком
+  overrideDurationMinutes Int?                              // Спец. тривалість (null = безлім)
+  isIncluded              Boolean       @default(false)     // true = безкоштовно з будиночком
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([accommodationId, serviceId])
+  @@index([accommodationId])
+  @@index([serviceId])
+}
+
+model BlockingRule {
+  id              String   @id @default(uuid())
+  locationId      String
+  location        Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
+
+  name            String?
+  isBidirectional Boolean  @default(true)
+
+  // Ресурс А
+  accommodationAId String?
+  accommodationA   Accommodation? @relation("RuleAccA", fields: [accommodationAId], references: [id], onDelete: Cascade)
+  serviceAId       String?
+  serviceA         Service?       @relation("RuleServA", fields: [serviceAId], references: [id], onDelete: Cascade)
+
+  // Ресурс Б
+  accommodationBId String?
+  accommodationB   Accommodation? @relation("RuleAccB", fields: [accommodationBId], references: [id], onDelete: Cascade)
+  serviceBId       String?
+  serviceB         Service?       @relation("RuleServB", fields: [serviceBId], references: [id], onDelete: Cascade)
+
+  scope     BlockingScope @default(WHOLE_DAY)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([locationId])
+  @@index([accommodationAId])
+  @@index([serviceAId])
+  @@index([accommodationBId])
+  @@index([serviceBId])
+}
+
+// ─── Orders ──────────────────────────────────────────────
+
+model Order {
+  id         String      @id @default(uuid())
+  locationId String
+  location   Location    @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  status     OrderStatus @default(CART)
+  cartToken  String?
+
+  guestName  String?
+  guestEmail String?
+  guestPhone String?
+  notes      String?
+  totalPrice Decimal     @db.Decimal(10, 2) @default(0)
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  items OrderItem[]
+
+  @@index([locationId])
+  @@index([cartToken])
+}
+
+model OrderItem {
+  id      String @id @default(uuid())
+  orderId String
+  order   Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  // Що заброньовано
+  accommodationId String?
+  accommodation   Accommodation? @relation(fields: [accommodationId], references: [id], onDelete: SetNull)
+  serviceId       String?
+  service         Service?       @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+
+  // Батьківський елемент (якщо це add-on до будиночка)
+  parentItemId String?
+  parentItem   OrderItem?  @relation("OrderItemChildren", fields: [parentItemId], references: [id], onDelete: Cascade)
+  childItems   OrderItem[] @relation("OrderItemChildren")
+
+  price      Decimal  @db.Decimal(10, 2)
+  quantity   Int      @default(1)
+  guestCount Int?
+
+  startTime      DateTime
+  endTime        DateTime
+  blockStartTime DateTime
+  blockEndTime   DateTime
+
+  selectedOptions OrderItemOption[]
+
+  @@index([orderId])
+  @@index([accommodationId])
+  @@index([serviceId])
+  @@index([parentItemId])
+}
+
+model OrderItemOption {
+  id              String        @id @default(uuid())
+  orderItemId     String
+  orderItem       OrderItem     @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
+
+  serviceOptionId String
+  serviceOption   ServiceOption @relation(fields: [serviceOptionId], references: [id], onDelete: Cascade)
+
+  price Decimal @db.Decimal(10, 2) // Ціна на момент покупки
+
+  @@index([orderItemId])
+  @@index([serviceOptionId])
+}
+
+// ─── Pricing ─────────────────────────────────────────────
+
+model PricingTemplate {
+  id         String   @id @default(uuid())
+  locationId String
+  location   Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  name       String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  config         PricingConfig?
+  accommodations Accommodation[]
+  services       Service[]
+
+  @@index([locationId])
+}
+
+model PricingConfig {
+  id String @id @default(uuid())
+
+  templateId      String?          @unique
+  template        PricingTemplate? @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  accommodationId String?          @unique
+  accommodation   Accommodation?   @relation(fields: [accommodationId], references: [id], onDelete: Cascade)
+  serviceId       String?          @unique
+  service         Service?         @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  // [{"day": 5, "type": "fixed", "value": 1000}]
+  dayOfWeekAdjustments Json?
+  // [{"minNights": 3, "percent": 10}]
+  losDiscounts Json?
+
+  earlyBirdPercent     Float?
+  earlyBirdDaysBefore  Int?
+  lastMinutePercent    Float?
+  lastMinuteDaysBefore Int?
+
+  pricePerExtraHour Decimal? @db.Decimal(10, 2)
+  minPrice          Decimal? @db.Decimal(10, 2)
+  maxPrice          Decimal? @db.Decimal(10, 2)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  seasons Season[]
+}
+
+enum SeasonMode {
+  fixed
+  base
+  guest_table
+}
+
+model Season {
+  id       String        @id @default(uuid())
+  configId String
+  config   PricingConfig @relation(fields: [configId], references: [id], onDelete: Cascade)
+
+  name String
+
+  startMonth Int
+  startDay   Int
+  endMonth   Int
+  endDay     Int
+
+  mode              SeasonMode   // "fixed", "base", "guest_table"
+  price             Decimal? @db.Decimal(10, 2)
+  guestTable        Json?
+  pricePerExtraHour Decimal? @db.Decimal(10, 2)
+
+  allowDiscounts Boolean  @default(true)
+  priority       Int      @default(0)
+  minStay        Int?
+
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([configId])
+}
+
+// ─── Date Blocks (закриття дат на ремонт/обслуговування) ──
+
+enum DateBlockScope {
+  LOCATION
+  ACCOMMODATION
+  SERVICE
+}
+
+model DateBlock {
+  id              String          @id @default(uuid())
+  locationId      String
+  location        Location        @relation(fields: [locationId], references: [id], onDelete: Cascade)
+
+  scope           DateBlockScope
+  accommodationId String?
+  accommodation   Accommodation?  @relation(fields: [accommodationId], references: [id], onDelete: Cascade)
+  serviceId       String?
+  service         Service?        @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  reason          String
+  startDate       DateTime
+  endDate         DateTime
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  @@index([locationId])
+  @@index([accommodationId])
+  @@index([serviceId])
+}
+
