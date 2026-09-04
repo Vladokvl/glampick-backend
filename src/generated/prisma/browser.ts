@@ -33,6 +33,11 @@ export type Session = Prisma.SessionModel
  */
 export type Location = Prisma.LocationModel
 /**
+ * Model LocationStaff
+ * 
+ */
+export type LocationStaff = Prisma.LocationStaffModel
+/**
  * Model Accommodation
  * 
  */

@@ -291,6 +291,7 @@ export type LocationWhereInput = {
   dateBlocks?: Prisma.DateBlockListRelationFilter
   orders?: Prisma.OrderListRelationFilter
   pricingTemplates?: Prisma.PricingTemplateListRelationFilter
+  staff?: Prisma.LocationStaffListRelationFilter
 }
 
 export type LocationOrderByWithRelationInput = {
@@ -314,6 +315,7 @@ export type LocationOrderByWithRelationInput = {
   dateBlocks?: Prisma.DateBlockOrderByRelationAggregateInput
   orders?: Prisma.OrderOrderByRelationAggregateInput
   pricingTemplates?: Prisma.PricingTemplateOrderByRelationAggregateInput
+  staff?: Prisma.LocationStaffOrderByRelationAggregateInput
 }
 
 export type LocationWhereUniqueInput = Prisma.AtLeast<{
@@ -340,6 +342,7 @@ export type LocationWhereUniqueInput = Prisma.AtLeast<{
   dateBlocks?: Prisma.DateBlockListRelationFilter
   orders?: Prisma.OrderListRelationFilter
   pricingTemplates?: Prisma.PricingTemplateListRelationFilter
+  staff?: Prisma.LocationStaffListRelationFilter
 }, "id">
 
 export type LocationOrderByWithAggregationInput = {
@@ -402,6 +405,7 @@ export type LocationCreateInput = {
   dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutLocationInput
   orders?: Prisma.OrderCreateNestedManyWithoutLocationInput
   pricingTemplates?: Prisma.PricingTemplateCreateNestedManyWithoutLocationInput
+  staff?: Prisma.LocationStaffCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateInput = {
@@ -424,6 +428,7 @@ export type LocationUncheckedCreateInput = {
   dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutLocationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutLocationInput
   pricingTemplates?: Prisma.PricingTemplateUncheckedCreateNestedManyWithoutLocationInput
+  staff?: Prisma.LocationStaffUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUpdateInput = {
@@ -446,6 +451,7 @@ export type LocationUpdateInput = {
   dateBlocks?: Prisma.DateBlockUpdateManyWithoutLocationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutLocationNestedInput
   pricingTemplates?: Prisma.PricingTemplateUpdateManyWithoutLocationNestedInput
+  staff?: Prisma.LocationStaffUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateInput = {
@@ -468,6 +474,7 @@ export type LocationUncheckedUpdateInput = {
   dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutLocationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutLocationNestedInput
   pricingTemplates?: Prisma.PricingTemplateUncheckedUpdateManyWithoutLocationNestedInput
+  staff?: Prisma.LocationStaffUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateManyInput = {
@@ -652,6 +659,20 @@ export type BoolFieldUpdateOperationsInput = {
   set?: boolean
 }
 
+export type LocationCreateNestedOneWithoutStaffInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutStaffInput, Prisma.LocationUncheckedCreateWithoutStaffInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutStaffInput
+  connect?: Prisma.LocationWhereUniqueInput
+}
+
+export type LocationUpdateOneRequiredWithoutStaffNestedInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutStaffInput, Prisma.LocationUncheckedCreateWithoutStaffInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutStaffInput
+  upsert?: Prisma.LocationUpsertWithoutStaffInput
+  connect?: Prisma.LocationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LocationUpdateToOneWithWhereWithoutStaffInput, Prisma.LocationUpdateWithoutStaffInput>, Prisma.LocationUncheckedUpdateWithoutStaffInput>
+}
+
 export type LocationCreateNestedOneWithoutAccommodationsInput = {
   create?: Prisma.XOR<Prisma.LocationCreateWithoutAccommodationsInput, Prisma.LocationUncheckedCreateWithoutAccommodationsInput>
   connectOrCreate?: Prisma.LocationCreateOrConnectWithoutAccommodationsInput
@@ -755,6 +776,7 @@ export type LocationCreateWithoutOwnerInput = {
   dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutLocationInput
   orders?: Prisma.OrderCreateNestedManyWithoutLocationInput
   pricingTemplates?: Prisma.PricingTemplateCreateNestedManyWithoutLocationInput
+  staff?: Prisma.LocationStaffCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutOwnerInput = {
@@ -776,6 +798,7 @@ export type LocationUncheckedCreateWithoutOwnerInput = {
   dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutLocationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutLocationInput
   pricingTemplates?: Prisma.PricingTemplateUncheckedCreateNestedManyWithoutLocationInput
+  staff?: Prisma.LocationStaffUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutOwnerInput = {
@@ -823,6 +846,110 @@ export type LocationScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Location"> | Date | string
 }
 
+export type LocationCreateWithoutStaffInput = {
+  id?: string
+  name: string
+  description?: string | null
+  address?: string | null
+  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  maxDaysInAdvance?: number | null
+  timezone?: string
+  workStartHour?: number
+  workEndHour?: number
+  constrainBuffersToWorkHours?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  owner: Prisma.UserCreateNestedOneWithoutLocationsInput
+  accommodations?: Prisma.AccommodationCreateNestedManyWithoutLocationInput
+  services?: Prisma.ServiceCreateNestedManyWithoutLocationInput
+  blockingRules?: Prisma.BlockingRuleCreateNestedManyWithoutLocationInput
+  dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutLocationInput
+  orders?: Prisma.OrderCreateNestedManyWithoutLocationInput
+  pricingTemplates?: Prisma.PricingTemplateCreateNestedManyWithoutLocationInput
+}
+
+export type LocationUncheckedCreateWithoutStaffInput = {
+  id?: string
+  ownerId: string
+  name: string
+  description?: string | null
+  address?: string | null
+  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  maxDaysInAdvance?: number | null
+  timezone?: string
+  workStartHour?: number
+  workEndHour?: number
+  constrainBuffersToWorkHours?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accommodations?: Prisma.AccommodationUncheckedCreateNestedManyWithoutLocationInput
+  services?: Prisma.ServiceUncheckedCreateNestedManyWithoutLocationInput
+  blockingRules?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutLocationInput
+  dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutLocationInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutLocationInput
+  pricingTemplates?: Prisma.PricingTemplateUncheckedCreateNestedManyWithoutLocationInput
+}
+
+export type LocationCreateOrConnectWithoutStaffInput = {
+  where: Prisma.LocationWhereUniqueInput
+  create: Prisma.XOR<Prisma.LocationCreateWithoutStaffInput, Prisma.LocationUncheckedCreateWithoutStaffInput>
+}
+
+export type LocationUpsertWithoutStaffInput = {
+  update: Prisma.XOR<Prisma.LocationUpdateWithoutStaffInput, Prisma.LocationUncheckedUpdateWithoutStaffInput>
+  create: Prisma.XOR<Prisma.LocationCreateWithoutStaffInput, Prisma.LocationUncheckedCreateWithoutStaffInput>
+  where?: Prisma.LocationWhereInput
+}
+
+export type LocationUpdateToOneWithWhereWithoutStaffInput = {
+  where?: Prisma.LocationWhereInput
+  data: Prisma.XOR<Prisma.LocationUpdateWithoutStaffInput, Prisma.LocationUncheckedUpdateWithoutStaffInput>
+}
+
+export type LocationUpdateWithoutStaffInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  maxDaysInAdvance?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
+  workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
+  constrainBuffersToWorkHours?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  owner?: Prisma.UserUpdateOneRequiredWithoutLocationsNestedInput
+  accommodations?: Prisma.AccommodationUpdateManyWithoutLocationNestedInput
+  services?: Prisma.ServiceUpdateManyWithoutLocationNestedInput
+  blockingRules?: Prisma.BlockingRuleUpdateManyWithoutLocationNestedInput
+  dateBlocks?: Prisma.DateBlockUpdateManyWithoutLocationNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutLocationNestedInput
+  pricingTemplates?: Prisma.PricingTemplateUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationUncheckedUpdateWithoutStaffInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  maxDaysInAdvance?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
+  workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
+  constrainBuffersToWorkHours?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accommodations?: Prisma.AccommodationUncheckedUpdateManyWithoutLocationNestedInput
+  services?: Prisma.ServiceUncheckedUpdateManyWithoutLocationNestedInput
+  blockingRules?: Prisma.BlockingRuleUncheckedUpdateManyWithoutLocationNestedInput
+  dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutLocationNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutLocationNestedInput
+  pricingTemplates?: Prisma.PricingTemplateUncheckedUpdateManyWithoutLocationNestedInput
+}
+
 export type LocationCreateWithoutAccommodationsInput = {
   id?: string
   name: string
@@ -842,6 +969,7 @@ export type LocationCreateWithoutAccommodationsInput = {
   dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutLocationInput
   orders?: Prisma.OrderCreateNestedManyWithoutLocationInput
   pricingTemplates?: Prisma.PricingTemplateCreateNestedManyWithoutLocationInput
+  staff?: Prisma.LocationStaffCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutAccommodationsInput = {
@@ -863,6 +991,7 @@ export type LocationUncheckedCreateWithoutAccommodationsInput = {
   dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutLocationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutLocationInput
   pricingTemplates?: Prisma.PricingTemplateUncheckedCreateNestedManyWithoutLocationInput
+  staff?: Prisma.LocationStaffUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutAccommodationsInput = {
@@ -900,6 +1029,7 @@ export type LocationUpdateWithoutAccommodationsInput = {
   dateBlocks?: Prisma.DateBlockUpdateManyWithoutLocationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutLocationNestedInput
   pricingTemplates?: Prisma.PricingTemplateUpdateManyWithoutLocationNestedInput
+  staff?: Prisma.LocationStaffUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutAccommodationsInput = {
@@ -921,6 +1051,7 @@ export type LocationUncheckedUpdateWithoutAccommodationsInput = {
   dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutLocationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutLocationNestedInput
   pricingTemplates?: Prisma.PricingTemplateUncheckedUpdateManyWithoutLocationNestedInput
+  staff?: Prisma.LocationStaffUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutServicesInput = {
@@ -942,6 +1073,7 @@ export type LocationCreateWithoutServicesInput = {
   dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutLocationInput
   orders?: Prisma.OrderCreateNestedManyWithoutLocationInput
   pricingTemplates?: Prisma.PricingTemplateCreateNestedManyWithoutLocationInput
+  staff?: Prisma.LocationStaffCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutServicesInput = {
@@ -963,6 +1095,7 @@ export type LocationUncheckedCreateWithoutServicesInput = {
   dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutLocationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutLocationInput
   pricingTemplates?: Prisma.PricingTemplateUncheckedCreateNestedManyWithoutLocationInput
+  staff?: Prisma.LocationStaffUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutServicesInput = {
@@ -1000,6 +1133,7 @@ export type LocationUpdateWithoutServicesInput = {
   dateBlocks?: Prisma.DateBlockUpdateManyWithoutLocationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutLocationNestedInput
   pricingTemplates?: Prisma.PricingTemplateUpdateManyWithoutLocationNestedInput
+  staff?: Prisma.LocationStaffUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutServicesInput = {
@@ -1021,6 +1155,7 @@ export type LocationUncheckedUpdateWithoutServicesInput = {
   dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutLocationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutLocationNestedInput
   pricingTemplates?: Prisma.PricingTemplateUncheckedUpdateManyWithoutLocationNestedInput
+  staff?: Prisma.LocationStaffUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutBlockingRulesInput = {
@@ -1042,6 +1177,7 @@ export type LocationCreateWithoutBlockingRulesInput = {
   dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutLocationInput
   orders?: Prisma.OrderCreateNestedManyWithoutLocationInput
   pricingTemplates?: Prisma.PricingTemplateCreateNestedManyWithoutLocationInput
+  staff?: Prisma.LocationStaffCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutBlockingRulesInput = {
@@ -1063,6 +1199,7 @@ export type LocationUncheckedCreateWithoutBlockingRulesInput = {
   dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutLocationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutLocationInput
   pricingTemplates?: Prisma.PricingTemplateUncheckedCreateNestedManyWithoutLocationInput
+  staff?: Prisma.LocationStaffUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutBlockingRulesInput = {
@@ -1100,6 +1237,7 @@ export type LocationUpdateWithoutBlockingRulesInput = {
   dateBlocks?: Prisma.DateBlockUpdateManyWithoutLocationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutLocationNestedInput
   pricingTemplates?: Prisma.PricingTemplateUpdateManyWithoutLocationNestedInput
+  staff?: Prisma.LocationStaffUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutBlockingRulesInput = {
@@ -1121,6 +1259,7 @@ export type LocationUncheckedUpdateWithoutBlockingRulesInput = {
   dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutLocationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutLocationNestedInput
   pricingTemplates?: Prisma.PricingTemplateUncheckedUpdateManyWithoutLocationNestedInput
+  staff?: Prisma.LocationStaffUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutOrdersInput = {
@@ -1142,6 +1281,7 @@ export type LocationCreateWithoutOrdersInput = {
   blockingRules?: Prisma.BlockingRuleCreateNestedManyWithoutLocationInput
   dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutLocationInput
   pricingTemplates?: Prisma.PricingTemplateCreateNestedManyWithoutLocationInput
+  staff?: Prisma.LocationStaffCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutOrdersInput = {
@@ -1163,6 +1303,7 @@ export type LocationUncheckedCreateWithoutOrdersInput = {
   blockingRules?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutLocationInput
   dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutLocationInput
   pricingTemplates?: Prisma.PricingTemplateUncheckedCreateNestedManyWithoutLocationInput
+  staff?: Prisma.LocationStaffUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutOrdersInput = {
@@ -1200,6 +1341,7 @@ export type LocationUpdateWithoutOrdersInput = {
   blockingRules?: Prisma.BlockingRuleUpdateManyWithoutLocationNestedInput
   dateBlocks?: Prisma.DateBlockUpdateManyWithoutLocationNestedInput
   pricingTemplates?: Prisma.PricingTemplateUpdateManyWithoutLocationNestedInput
+  staff?: Prisma.LocationStaffUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutOrdersInput = {
@@ -1221,6 +1363,7 @@ export type LocationUncheckedUpdateWithoutOrdersInput = {
   blockingRules?: Prisma.BlockingRuleUncheckedUpdateManyWithoutLocationNestedInput
   dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutLocationNestedInput
   pricingTemplates?: Prisma.PricingTemplateUncheckedUpdateManyWithoutLocationNestedInput
+  staff?: Prisma.LocationStaffUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutPricingTemplatesInput = {
@@ -1242,6 +1385,7 @@ export type LocationCreateWithoutPricingTemplatesInput = {
   blockingRules?: Prisma.BlockingRuleCreateNestedManyWithoutLocationInput
   dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutLocationInput
   orders?: Prisma.OrderCreateNestedManyWithoutLocationInput
+  staff?: Prisma.LocationStaffCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutPricingTemplatesInput = {
@@ -1263,6 +1407,7 @@ export type LocationUncheckedCreateWithoutPricingTemplatesInput = {
   blockingRules?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutLocationInput
   dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutLocationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutLocationInput
+  staff?: Prisma.LocationStaffUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutPricingTemplatesInput = {
@@ -1300,6 +1445,7 @@ export type LocationUpdateWithoutPricingTemplatesInput = {
   blockingRules?: Prisma.BlockingRuleUpdateManyWithoutLocationNestedInput
   dateBlocks?: Prisma.DateBlockUpdateManyWithoutLocationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutLocationNestedInput
+  staff?: Prisma.LocationStaffUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutPricingTemplatesInput = {
@@ -1321,6 +1467,7 @@ export type LocationUncheckedUpdateWithoutPricingTemplatesInput = {
   blockingRules?: Prisma.BlockingRuleUncheckedUpdateManyWithoutLocationNestedInput
   dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutLocationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutLocationNestedInput
+  staff?: Prisma.LocationStaffUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutDateBlocksInput = {
@@ -1342,6 +1489,7 @@ export type LocationCreateWithoutDateBlocksInput = {
   blockingRules?: Prisma.BlockingRuleCreateNestedManyWithoutLocationInput
   orders?: Prisma.OrderCreateNestedManyWithoutLocationInput
   pricingTemplates?: Prisma.PricingTemplateCreateNestedManyWithoutLocationInput
+  staff?: Prisma.LocationStaffCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutDateBlocksInput = {
@@ -1363,6 +1511,7 @@ export type LocationUncheckedCreateWithoutDateBlocksInput = {
   blockingRules?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutLocationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutLocationInput
   pricingTemplates?: Prisma.PricingTemplateUncheckedCreateNestedManyWithoutLocationInput
+  staff?: Prisma.LocationStaffUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutDateBlocksInput = {
@@ -1400,6 +1549,7 @@ export type LocationUpdateWithoutDateBlocksInput = {
   blockingRules?: Prisma.BlockingRuleUpdateManyWithoutLocationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutLocationNestedInput
   pricingTemplates?: Prisma.PricingTemplateUpdateManyWithoutLocationNestedInput
+  staff?: Prisma.LocationStaffUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutDateBlocksInput = {
@@ -1421,6 +1571,7 @@ export type LocationUncheckedUpdateWithoutDateBlocksInput = {
   blockingRules?: Prisma.BlockingRuleUncheckedUpdateManyWithoutLocationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutLocationNestedInput
   pricingTemplates?: Prisma.PricingTemplateUncheckedUpdateManyWithoutLocationNestedInput
+  staff?: Prisma.LocationStaffUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateManyOwnerInput = {
@@ -1457,6 +1608,7 @@ export type LocationUpdateWithoutOwnerInput = {
   dateBlocks?: Prisma.DateBlockUpdateManyWithoutLocationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutLocationNestedInput
   pricingTemplates?: Prisma.PricingTemplateUpdateManyWithoutLocationNestedInput
+  staff?: Prisma.LocationStaffUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutOwnerInput = {
@@ -1478,6 +1630,7 @@ export type LocationUncheckedUpdateWithoutOwnerInput = {
   dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutLocationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutLocationNestedInput
   pricingTemplates?: Prisma.PricingTemplateUncheckedUpdateManyWithoutLocationNestedInput
+  staff?: Prisma.LocationStaffUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateManyWithoutOwnerInput = {
@@ -1507,6 +1660,7 @@ export type LocationCountOutputType = {
   dateBlocks: number
   orders: number
   pricingTemplates: number
+  staff: number
 }
 
 export type LocationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1516,6 +1670,7 @@ export type LocationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensio
   dateBlocks?: boolean | LocationCountOutputTypeCountDateBlocksArgs
   orders?: boolean | LocationCountOutputTypeCountOrdersArgs
   pricingTemplates?: boolean | LocationCountOutputTypeCountPricingTemplatesArgs
+  staff?: boolean | LocationCountOutputTypeCountStaffArgs
 }
 
 /**
@@ -1570,6 +1725,13 @@ export type LocationCountOutputTypeCountPricingTemplatesArgs<ExtArgs extends run
   where?: Prisma.PricingTemplateWhereInput
 }
 
+/**
+ * LocationCountOutputType without action
+ */
+export type LocationCountOutputTypeCountStaffArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LocationStaffWhereInput
+}
+
 
 export type LocationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1592,6 +1754,7 @@ export type LocationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   dateBlocks?: boolean | Prisma.Location$dateBlocksArgs<ExtArgs>
   orders?: boolean | Prisma.Location$ordersArgs<ExtArgs>
   pricingTemplates?: boolean | Prisma.Location$pricingTemplatesArgs<ExtArgs>
+  staff?: boolean | Prisma.Location$staffArgs<ExtArgs>
   _count?: boolean | Prisma.LocationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["location"]>
 
@@ -1654,6 +1817,7 @@ export type LocationInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   dateBlocks?: boolean | Prisma.Location$dateBlocksArgs<ExtArgs>
   orders?: boolean | Prisma.Location$ordersArgs<ExtArgs>
   pricingTemplates?: boolean | Prisma.Location$pricingTemplatesArgs<ExtArgs>
+  staff?: boolean | Prisma.Location$staffArgs<ExtArgs>
   _count?: boolean | Prisma.LocationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type LocationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1673,6 +1837,7 @@ export type $LocationPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     dateBlocks: Prisma.$DateBlockPayload<ExtArgs>[]
     orders: Prisma.$OrderPayload<ExtArgs>[]
     pricingTemplates: Prisma.$PricingTemplatePayload<ExtArgs>[]
+    staff: Prisma.$LocationStaffPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2089,6 +2254,7 @@ export interface Prisma__LocationClient<T, Null = never, ExtArgs extends runtime
   dateBlocks<T extends Prisma.Location$dateBlocksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$dateBlocksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DateBlockPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   orders<T extends Prisma.Location$ordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   pricingTemplates<T extends Prisma.Location$pricingTemplatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$pricingTemplatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PricingTemplatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  staff<T extends Prisma.Location$staffArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$staffArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LocationStaffPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2673,6 +2839,30 @@ export type Location$pricingTemplatesArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.PricingTemplateScalarFieldEnum | Prisma.PricingTemplateScalarFieldEnum[]
+}
+
+/**
+ * Location.staff
+ */
+export type Location$staffArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LocationStaff
+   */
+  select?: Prisma.LocationStaffSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LocationStaff
+   */
+  omit?: Prisma.LocationStaffOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LocationStaffInclude<ExtArgs> | null
+  where?: Prisma.LocationStaffWhereInput
+  orderBy?: Prisma.LocationStaffOrderByWithRelationInput | Prisma.LocationStaffOrderByWithRelationInput[]
+  cursor?: Prisma.LocationStaffWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LocationStaffScalarFieldEnum | Prisma.LocationStaffScalarFieldEnum[]
 }
 
 /**

@@ -20,6 +20,11 @@ enum Role {
   SUPER_ADMIN
 }
 
+enum StaffRole {
+  MANAGER
+  CLEANER
+}
+
 enum SubscriptionTier {
   FREE
   STANDARD
@@ -59,6 +64,7 @@ model User {
 
   locations Location[]
   sessions  Session[]
+  staffLocations LocationStaff[]
 }
 
 model Session {
@@ -93,6 +99,23 @@ model Location {
   dateBlocks       DateBlock[]
   orders           Order[]
   pricingTemplates PricingTemplate[]
+  staff            LocationStaff[]
+}
+
+model LocationStaff {
+  id         String    @id @default(uuid())
+  locationId String
+  userId     String
+  role       StaffRole
+
+  location   Location  @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt  DateTime  @default(now())
+
+  @@unique([locationId, userId])
+  @@index([userId])
+  @@index([locationId])
 }
 
 // ─── Resources ───────────────────────────────────────────

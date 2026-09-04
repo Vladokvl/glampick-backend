@@ -11,6 +11,7 @@
 export type * from './models/User'
 export type * from './models/Session'
 export type * from './models/Location'
+export type * from './models/LocationStaff'
 export type * from './models/Accommodation'
 export type * from './models/Service'
 export type * from './models/ServiceOption'

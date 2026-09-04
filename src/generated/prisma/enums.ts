@@ -17,6 +17,14 @@ export const Role = {
 export type Role = (typeof Role)[keyof typeof Role]
 
 
+export const StaffRole = {
+  MANAGER: 'MANAGER',
+  CLEANER: 'CLEANER'
+} as const
+
+export type StaffRole = (typeof StaffRole)[keyof typeof StaffRole]
+
+
 export const SubscriptionTier = {
   FREE: 'FREE',
   STANDARD: 'STANDARD',

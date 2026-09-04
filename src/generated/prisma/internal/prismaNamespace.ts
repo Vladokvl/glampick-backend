@@ -400,6 +400,7 @@ export const ModelName = {
   User: 'User',
   Session: 'Session',
   Location: 'Location',
+  LocationStaff: 'LocationStaff',
   Accommodation: 'Accommodation',
   Service: 'Service',
   ServiceOption: 'ServiceOption',
@@ -427,7 +428,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "location" | "accommodation" | "service" | "serviceOption" | "accommodationService" | "blockingRule" | "order" | "orderItem" | "orderItemOption" | "pricingTemplate" | "pricingConfig" | "season" | "dateBlock"
+    modelProps: "user" | "session" | "location" | "locationStaff" | "accommodation" | "service" | "serviceOption" | "accommodationService" | "blockingRule" | "order" | "orderItem" | "orderItemOption" | "pricingTemplate" | "pricingConfig" | "season" | "dateBlock"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -650,6 +651,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.LocationCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.LocationCountAggregateOutputType> | number
+        }
+      }
+    }
+    LocationStaff: {
+      payload: Prisma.$LocationStaffPayload<ExtArgs>
+      fields: Prisma.LocationStaffFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LocationStaffFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocationStaffPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LocationStaffFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocationStaffPayload>
+        }
+        findFirst: {
+          args: Prisma.LocationStaffFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocationStaffPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LocationStaffFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocationStaffPayload>
+        }
+        findMany: {
+          args: Prisma.LocationStaffFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocationStaffPayload>[]
+        }
+        create: {
+          args: Prisma.LocationStaffCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocationStaffPayload>
+        }
+        createMany: {
+          args: Prisma.LocationStaffCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LocationStaffCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocationStaffPayload>[]
+        }
+        delete: {
+          args: Prisma.LocationStaffDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocationStaffPayload>
+        }
+        update: {
+          args: Prisma.LocationStaffUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocationStaffPayload>
+        }
+        deleteMany: {
+          args: Prisma.LocationStaffDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LocationStaffUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LocationStaffUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocationStaffPayload>[]
+        }
+        upsert: {
+          args: Prisma.LocationStaffUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocationStaffPayload>
+        }
+        aggregate: {
+          args: Prisma.LocationStaffAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLocationStaff>
+        }
+        groupBy: {
+          args: Prisma.LocationStaffGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LocationStaffGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LocationStaffCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LocationStaffCountAggregateOutputType> | number
         }
       }
     }
@@ -1624,6 +1699,17 @@ export const LocationScalarFieldEnum = {
 export type LocationScalarFieldEnum = (typeof LocationScalarFieldEnum)[keyof typeof LocationScalarFieldEnum]
 
 
+export const LocationStaffScalarFieldEnum = {
+  id: 'id',
+  locationId: 'locationId',
+  userId: 'userId',
+  role: 'role',
+  createdAt: 'createdAt'
+} as const
+
+export type LocationStaffScalarFieldEnum = (typeof LocationStaffScalarFieldEnum)[keyof typeof LocationStaffScalarFieldEnum]
+
+
 export const AccommodationScalarFieldEnum = {
   id: 'id',
   locationId: 'locationId',
@@ -1980,6 +2066,20 @@ export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
 
 
 /**
+ * Reference to a field of type 'StaffRole'
+ */
+export type EnumStaffRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StaffRole'>
+    
+
+
+/**
+ * Reference to a field of type 'StaffRole[]'
+ */
+export type ListEnumStaffRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StaffRole[]'>
+    
+
+
+/**
  * Reference to a field of type 'Decimal'
  */
 export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
@@ -2230,6 +2330,7 @@ export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   session?: Prisma.SessionOmit
   location?: Prisma.LocationOmit
+  locationStaff?: Prisma.LocationStaffOmit
   accommodation?: Prisma.AccommodationOmit
   service?: Prisma.ServiceOmit
   serviceOption?: Prisma.ServiceOptionOmit

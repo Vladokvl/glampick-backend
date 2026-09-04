@@ -54,6 +54,7 @@ export const ModelName = {
   User: 'User',
   Session: 'Session',
   Location: 'Location',
+  LocationStaff: 'LocationStaff',
   Accommodation: 'Accommodation',
   Service: 'Service',
   ServiceOption: 'ServiceOption',
@@ -126,6 +127,17 @@ export const LocationScalarFieldEnum = {
 } as const
 
 export type LocationScalarFieldEnum = (typeof LocationScalarFieldEnum)[keyof typeof LocationScalarFieldEnum]
+
+
+export const LocationStaffScalarFieldEnum = {
+  id: 'id',
+  locationId: 'locationId',
+  userId: 'userId',
+  role: 'role',
+  createdAt: 'createdAt'
+} as const
+
+export type LocationStaffScalarFieldEnum = (typeof LocationStaffScalarFieldEnum)[keyof typeof LocationStaffScalarFieldEnum]
 
 
 export const AccommodationScalarFieldEnum = {
