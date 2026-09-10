@@ -38,33 +38,27 @@ export type ServiceOptionMinAggregateOutputType = {
   id: string | null
   serviceId: string | null
   name: string | null
-  description: string | null
   price: runtime.Decimal | null
+  isRequired: boolean | null
   isActive: boolean | null
-  createdAt: Date | null
-  updatedAt: Date | null
 }
 
 export type ServiceOptionMaxAggregateOutputType = {
   id: string | null
   serviceId: string | null
   name: string | null
-  description: string | null
   price: runtime.Decimal | null
+  isRequired: boolean | null
   isActive: boolean | null
-  createdAt: Date | null
-  updatedAt: Date | null
 }
 
 export type ServiceOptionCountAggregateOutputType = {
   id: number
   serviceId: number
   name: number
-  description: number
   price: number
+  isRequired: number
   isActive: number
-  createdAt: number
-  updatedAt: number
   _all: number
 }
 
@@ -81,33 +75,27 @@ export type ServiceOptionMinAggregateInputType = {
   id?: true
   serviceId?: true
   name?: true
-  description?: true
   price?: true
+  isRequired?: true
   isActive?: true
-  createdAt?: true
-  updatedAt?: true
 }
 
 export type ServiceOptionMaxAggregateInputType = {
   id?: true
   serviceId?: true
   name?: true
-  description?: true
   price?: true
+  isRequired?: true
   isActive?: true
-  createdAt?: true
-  updatedAt?: true
 }
 
 export type ServiceOptionCountAggregateInputType = {
   id?: true
   serviceId?: true
   name?: true
-  description?: true
   price?: true
+  isRequired?: true
   isActive?: true
-  createdAt?: true
-  updatedAt?: true
   _all?: true
 }
 
@@ -201,11 +189,9 @@ export type ServiceOptionGroupByOutputType = {
   id: string
   serviceId: string
   name: string
-  description: string | null
   price: runtime.Decimal
+  isRequired: boolean
   isActive: boolean
-  createdAt: Date
-  updatedAt: Date
   _count: ServiceOptionCountAggregateOutputType | null
   _avg: ServiceOptionAvgAggregateOutputType | null
   _sum: ServiceOptionSumAggregateOutputType | null
@@ -235,11 +221,9 @@ export type ServiceOptionWhereInput = {
   id?: Prisma.StringFilter<"ServiceOption"> | string
   serviceId?: Prisma.StringFilter<"ServiceOption"> | string
   name?: Prisma.StringFilter<"ServiceOption"> | string
-  description?: Prisma.StringNullableFilter<"ServiceOption"> | string | null
   price?: Prisma.DecimalFilter<"ServiceOption"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isRequired?: Prisma.BoolFilter<"ServiceOption"> | boolean
   isActive?: Prisma.BoolFilter<"ServiceOption"> | boolean
-  createdAt?: Prisma.DateTimeFilter<"ServiceOption"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"ServiceOption"> | Date | string
   service?: Prisma.XOR<Prisma.ServiceScalarRelationFilter, Prisma.ServiceWhereInput>
   orderItemOptions?: Prisma.OrderItemOptionListRelationFilter
 }
@@ -248,11 +232,9 @@ export type ServiceOptionOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   serviceId?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  description?: Prisma.SortOrderInput | Prisma.SortOrder
   price?: Prisma.SortOrder
+  isRequired?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
   service?: Prisma.ServiceOrderByWithRelationInput
   orderItemOptions?: Prisma.OrderItemOptionOrderByRelationAggregateInput
 }
@@ -264,11 +246,9 @@ export type ServiceOptionWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ServiceOptionWhereInput | Prisma.ServiceOptionWhereInput[]
   serviceId?: Prisma.StringFilter<"ServiceOption"> | string
   name?: Prisma.StringFilter<"ServiceOption"> | string
-  description?: Prisma.StringNullableFilter<"ServiceOption"> | string | null
   price?: Prisma.DecimalFilter<"ServiceOption"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isRequired?: Prisma.BoolFilter<"ServiceOption"> | boolean
   isActive?: Prisma.BoolFilter<"ServiceOption"> | boolean
-  createdAt?: Prisma.DateTimeFilter<"ServiceOption"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"ServiceOption"> | Date | string
   service?: Prisma.XOR<Prisma.ServiceScalarRelationFilter, Prisma.ServiceWhereInput>
   orderItemOptions?: Prisma.OrderItemOptionListRelationFilter
 }, "id">
@@ -277,11 +257,9 @@ export type ServiceOptionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   serviceId?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  description?: Prisma.SortOrderInput | Prisma.SortOrder
   price?: Prisma.SortOrder
+  isRequired?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
   _count?: Prisma.ServiceOptionCountOrderByAggregateInput
   _avg?: Prisma.ServiceOptionAvgOrderByAggregateInput
   _max?: Prisma.ServiceOptionMaxOrderByAggregateInput
@@ -296,21 +274,17 @@ export type ServiceOptionScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"ServiceOption"> | string
   serviceId?: Prisma.StringWithAggregatesFilter<"ServiceOption"> | string
   name?: Prisma.StringWithAggregatesFilter<"ServiceOption"> | string
-  description?: Prisma.StringNullableWithAggregatesFilter<"ServiceOption"> | string | null
   price?: Prisma.DecimalWithAggregatesFilter<"ServiceOption"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isRequired?: Prisma.BoolWithAggregatesFilter<"ServiceOption"> | boolean
   isActive?: Prisma.BoolWithAggregatesFilter<"ServiceOption"> | boolean
-  createdAt?: Prisma.DateTimeWithAggregatesFilter<"ServiceOption"> | Date | string
-  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ServiceOption"> | Date | string
 }
 
 export type ServiceOptionCreateInput = {
   id?: string
   name: string
-  description?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isRequired?: boolean
   isActive?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
   service: Prisma.ServiceCreateNestedOneWithoutOptionsInput
   orderItemOptions?: Prisma.OrderItemOptionCreateNestedManyWithoutServiceOptionInput
 }
@@ -319,22 +293,18 @@ export type ServiceOptionUncheckedCreateInput = {
   id?: string
   serviceId: string
   name: string
-  description?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isRequired?: boolean
   isActive?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
   orderItemOptions?: Prisma.OrderItemOptionUncheckedCreateNestedManyWithoutServiceOptionInput
 }
 
 export type ServiceOptionUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   service?: Prisma.ServiceUpdateOneRequiredWithoutOptionsNestedInput
   orderItemOptions?: Prisma.OrderItemOptionUpdateManyWithoutServiceOptionNestedInput
 }
@@ -343,11 +313,9 @@ export type ServiceOptionUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   serviceId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orderItemOptions?: Prisma.OrderItemOptionUncheckedUpdateManyWithoutServiceOptionNestedInput
 }
 
@@ -355,32 +323,26 @@ export type ServiceOptionCreateManyInput = {
   id?: string
   serviceId: string
   name: string
-  description?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isRequired?: boolean
   isActive?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
 }
 
 export type ServiceOptionUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ServiceOptionUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   serviceId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ServiceOptionListRelationFilter = {
@@ -397,11 +359,9 @@ export type ServiceOptionCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   serviceId?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  description?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  isRequired?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
 }
 
 export type ServiceOptionAvgOrderByAggregateInput = {
@@ -412,22 +372,18 @@ export type ServiceOptionMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   serviceId?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  description?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  isRequired?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
 }
 
 export type ServiceOptionMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   serviceId?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  description?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  isRequired?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
 }
 
 export type ServiceOptionSumOrderByAggregateInput = {
@@ -498,22 +454,18 @@ export type ServiceOptionUpdateOneRequiredWithoutOrderItemOptionsNestedInput = {
 export type ServiceOptionCreateWithoutServiceInput = {
   id?: string
   name: string
-  description?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isRequired?: boolean
   isActive?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
   orderItemOptions?: Prisma.OrderItemOptionCreateNestedManyWithoutServiceOptionInput
 }
 
 export type ServiceOptionUncheckedCreateWithoutServiceInput = {
   id?: string
   name: string
-  description?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isRequired?: boolean
   isActive?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
   orderItemOptions?: Prisma.OrderItemOptionUncheckedCreateNestedManyWithoutServiceOptionInput
 }
 
@@ -550,21 +502,17 @@ export type ServiceOptionScalarWhereInput = {
   id?: Prisma.StringFilter<"ServiceOption"> | string
   serviceId?: Prisma.StringFilter<"ServiceOption"> | string
   name?: Prisma.StringFilter<"ServiceOption"> | string
-  description?: Prisma.StringNullableFilter<"ServiceOption"> | string | null
   price?: Prisma.DecimalFilter<"ServiceOption"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isRequired?: Prisma.BoolFilter<"ServiceOption"> | boolean
   isActive?: Prisma.BoolFilter<"ServiceOption"> | boolean
-  createdAt?: Prisma.DateTimeFilter<"ServiceOption"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"ServiceOption"> | Date | string
 }
 
 export type ServiceOptionCreateWithoutOrderItemOptionsInput = {
   id?: string
   name: string
-  description?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isRequired?: boolean
   isActive?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
   service: Prisma.ServiceCreateNestedOneWithoutOptionsInput
 }
 
@@ -572,11 +520,9 @@ export type ServiceOptionUncheckedCreateWithoutOrderItemOptionsInput = {
   id?: string
   serviceId: string
   name: string
-  description?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isRequired?: boolean
   isActive?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
 }
 
 export type ServiceOptionCreateOrConnectWithoutOrderItemOptionsInput = {
@@ -598,11 +544,9 @@ export type ServiceOptionUpdateToOneWithWhereWithoutOrderItemOptionsInput = {
 export type ServiceOptionUpdateWithoutOrderItemOptionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   service?: Prisma.ServiceUpdateOneRequiredWithoutOptionsNestedInput
 }
 
@@ -610,53 +554,43 @@ export type ServiceOptionUncheckedUpdateWithoutOrderItemOptionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   serviceId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ServiceOptionCreateManyServiceInput = {
   id?: string
   name: string
-  description?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  isRequired?: boolean
   isActive?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
 }
 
 export type ServiceOptionUpdateWithoutServiceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orderItemOptions?: Prisma.OrderItemOptionUpdateManyWithoutServiceOptionNestedInput
 }
 
 export type ServiceOptionUncheckedUpdateWithoutServiceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orderItemOptions?: Prisma.OrderItemOptionUncheckedUpdateManyWithoutServiceOptionNestedInput
 }
 
 export type ServiceOptionUncheckedUpdateManyWithoutServiceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  isRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -694,11 +628,9 @@ export type ServiceOptionSelect<ExtArgs extends runtime.Types.Extensions.Interna
   id?: boolean
   serviceId?: boolean
   name?: boolean
-  description?: boolean
   price?: boolean
+  isRequired?: boolean
   isActive?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
   service?: boolean | Prisma.ServiceDefaultArgs<ExtArgs>
   orderItemOptions?: boolean | Prisma.ServiceOption$orderItemOptionsArgs<ExtArgs>
   _count?: boolean | Prisma.ServiceOptionCountOutputTypeDefaultArgs<ExtArgs>
@@ -708,11 +640,9 @@ export type ServiceOptionSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   id?: boolean
   serviceId?: boolean
   name?: boolean
-  description?: boolean
   price?: boolean
+  isRequired?: boolean
   isActive?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
   service?: boolean | Prisma.ServiceDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["serviceOption"]>
 
@@ -720,11 +650,9 @@ export type ServiceOptionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   id?: boolean
   serviceId?: boolean
   name?: boolean
-  description?: boolean
   price?: boolean
+  isRequired?: boolean
   isActive?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
   service?: boolean | Prisma.ServiceDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["serviceOption"]>
 
@@ -732,14 +660,12 @@ export type ServiceOptionSelectScalar = {
   id?: boolean
   serviceId?: boolean
   name?: boolean
-  description?: boolean
   price?: boolean
+  isRequired?: boolean
   isActive?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
 }
 
-export type ServiceOptionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "serviceId" | "name" | "description" | "price" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["serviceOption"]>
+export type ServiceOptionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "serviceId" | "name" | "price" | "isRequired" | "isActive", ExtArgs["result"]["serviceOption"]>
 export type ServiceOptionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   service?: boolean | Prisma.ServiceDefaultArgs<ExtArgs>
   orderItemOptions?: boolean | Prisma.ServiceOption$orderItemOptionsArgs<ExtArgs>
@@ -762,11 +688,9 @@ export type $ServiceOptionPayload<ExtArgs extends runtime.Types.Extensions.Inter
     id: string
     serviceId: string
     name: string
-    description: string | null
     price: runtime.Decimal
+    isRequired: boolean
     isActive: boolean
-    createdAt: Date
-    updatedAt: Date
   }, ExtArgs["result"]["serviceOption"]>
   composites: {}
 }
@@ -1195,11 +1119,9 @@ export interface ServiceOptionFieldRefs {
   readonly id: Prisma.FieldRef<"ServiceOption", 'String'>
   readonly serviceId: Prisma.FieldRef<"ServiceOption", 'String'>
   readonly name: Prisma.FieldRef<"ServiceOption", 'String'>
-  readonly description: Prisma.FieldRef<"ServiceOption", 'String'>
   readonly price: Prisma.FieldRef<"ServiceOption", 'Decimal'>
+  readonly isRequired: Prisma.FieldRef<"ServiceOption", 'Boolean'>
   readonly isActive: Prisma.FieldRef<"ServiceOption", 'Boolean'>
-  readonly createdAt: Prisma.FieldRef<"ServiceOption", 'DateTime'>
-  readonly updatedAt: Prisma.FieldRef<"ServiceOption", 'DateTime'>
 }
     
 

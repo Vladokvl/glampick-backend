@@ -11,18 +11,11 @@
 
 export const Role = {
   HOST: 'HOST',
-  SUPER_ADMIN: 'SUPER_ADMIN'
+  SUPER_ADMIN: 'SUPER_ADMIN',
+  GUEST: 'GUEST'
 } as const
 
 export type Role = (typeof Role)[keyof typeof Role]
-
-
-export const StaffRole = {
-  MANAGER: 'MANAGER',
-  CLEANER: 'CLEANER'
-} as const
-
-export type StaffRole = (typeof StaffRole)[keyof typeof StaffRole]
 
 
 export const SubscriptionTier = {
@@ -34,17 +27,22 @@ export const SubscriptionTier = {
 export type SubscriptionTier = (typeof SubscriptionTier)[keyof typeof SubscriptionTier]
 
 
-export const ResourceType = {
-  HOURLY_SERVICE: 'HOURLY_SERVICE',
-  SPACE: 'SPACE'
+export const ServiceCategory = {
+  HOT_TUB: 'HOT_TUB',
+  SAUNA: 'SAUNA',
+  MASSAGE: 'MASSAGE',
+  HOOKAH: 'HOOKAH',
+  BBQ: 'BBQ',
+  OTHER: 'OTHER'
 } as const
 
-export type ResourceType = (typeof ResourceType)[keyof typeof ResourceType]
+export type ServiceCategory = (typeof ServiceCategory)[keyof typeof ServiceCategory]
 
 
 export const OrderStatus = {
   CART: 'CART',
-  PENDING: 'PENDING',
+  PENDING_PAYMENT: 'PENDING_PAYMENT',
+  PENDING_CONFIRMATION: 'PENDING_CONFIRMATION',
   CONFIRMED: 'CONFIRMED',
   CANCELLED: 'CANCELLED',
   COMPLETED: 'COMPLETED'
@@ -53,27 +51,38 @@ export const OrderStatus = {
 export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus]
 
 
-export const BlockingScope = {
-  SAME_TIME: 'SAME_TIME',
-  WHOLE_DAY: 'WHOLE_DAY'
+export const PaymentStatus = {
+  UNPAID: 'UNPAID',
+  DEPOSIT_PAID: 'DEPOSIT_PAID',
+  PAID: 'PAID',
+  REFUNDED: 'REFUNDED',
+  FAILED: 'FAILED'
 } as const
 
-export type BlockingScope = (typeof BlockingScope)[keyof typeof BlockingScope]
+export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]
 
 
-export const SeasonMode = {
-  fixed: 'fixed',
-  base: 'base',
-  guest_table: 'guest_table'
+export const BookingType = {
+  ONLINE_PAYMENT: 'ONLINE_PAYMENT',
+  MANUAL_CONFIRMATION: 'MANUAL_CONFIRMATION'
 } as const
 
-export type SeasonMode = (typeof SeasonMode)[keyof typeof SeasonMode]
+export type BookingType = (typeof BookingType)[keyof typeof BookingType]
 
 
-export const DateBlockScope = {
-  LOCATION: 'LOCATION',
-  ACCOMMODATION: 'ACCOMMODATION',
-  SERVICE: 'SERVICE'
+export const PaymentType = {
+  FULL: 'FULL',
+  DEPOSIT: 'DEPOSIT',
+  ON_ARRIVAL: 'ON_ARRIVAL'
 } as const
 
-export type DateBlockScope = (typeof DateBlockScope)[keyof typeof DateBlockScope]
+export type PaymentType = (typeof PaymentType)[keyof typeof PaymentType]
+
+
+export const DiscountType = {
+  LENGTH_OF_STAY: 'LENGTH_OF_STAY',
+  EARLY_BIRD: 'EARLY_BIRD',
+  LAST_MINUTE: 'LAST_MINUTE'
+} as const
+
+export type DiscountType = (typeof DiscountType)[keyof typeof DiscountType]

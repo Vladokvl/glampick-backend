@@ -1,0 +1,69 @@
+import { Controller, Get, Post, Patch, Param, Body, Query, UseGuards } from '@nestjs/common';
+import { AdminOrdersService } from './admin-orders.service';
+import { OrderFilterDto } from './dto/order-filter.dto';
+import { AddServiceItemDto } from './dto/add-service-item.dto';
+import { AuthGuard } from '@/auth/guards/auth.guard';
+import { CurrentUser } from '@/auth/decorators/current-user.decorator';
+import { Role } from '@/generated/prisma/enums';
+
+@UseGuards(AuthGuard)
+@Controller()
+export class AdminOrdersController {
+  constructor(private readonly adminOrdersService: AdminOrdersService) {}
+
+  @Get('locations/:locationId/admin/orders')
+  findAllByLocation(
+    @Param('locationId') locationId: string,
+    @Query() filter: OrderFilterDto,
+    @CurrentUser('sub') userId: string,
+    @CurrentUser('role') role: Role,
+  ) {
+    return this.adminOrdersService.findAllByLocation(locationId, filter, userId, role);
+  }
+
+  @Get('admin/orders/:id')
+  findOne(
+    @Param('id') id: string,
+    @CurrentUser('sub') userId: string,
+    @CurrentUser('role') role: Role,
+  ) {
+    return this.adminOrdersService.findOne(id, userId, role);
+  }
+
+  @Patch('admin/orders/:id/confirm')
+  confirm(
+    @Param('id') id: string,
+    @CurrentUser('sub') userId: string,
+    @CurrentUser('role') role: Role,
+  ) {
+    return this.adminOrdersService.confirm(id, userId, role);
+  }
+
+  @Patch('admin/orders/:id/mark-paid')
+  markPaid(
+    @Param('id') id: string,
+    @CurrentUser('sub') userId: string,
+    @CurrentUser('role') role: Role,
+  ) {
+    return this.adminOrdersService.markPaid(id, userId, role);
+  }
+
+  @Patch('admin/orders/:id/cancel')
+  cancel(
+    @Param('id') id: string,
+    @CurrentUser('sub') userId: string,
+    @CurrentUser('role') role: Role,
+  ) {
+    return this.adminOrdersService.cancel(id, userId, role);
+  }
+
+  @Post('admin/orders/:id/items')
+  addServiceItem(
+    @Param('id') id: string,
+    @Body() dto: AddServiceItemDto,
+    @CurrentUser('sub') userId: string,
+    @CurrentUser('role') role: Role,
+  ) {
+    return this.adminOrdersService.addServiceItem(id, dto, userId, role);
+  }
+}

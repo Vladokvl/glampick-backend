@@ -28,13 +28,11 @@ export type AggregateOrderItem = {
 
 export type OrderItemAvgAggregateOutputType = {
   price: runtime.Decimal | null
-  quantity: number | null
   guestCount: number | null
 }
 
 export type OrderItemSumAggregateOutputType = {
   price: runtime.Decimal | null
-  quantity: number | null
   guestCount: number | null
 }
 
@@ -43,9 +41,9 @@ export type OrderItemMinAggregateOutputType = {
   orderId: string | null
   accommodationId: string | null
   serviceId: string | null
+  sharedAssetId: string | null
   parentItemId: string | null
   price: runtime.Decimal | null
-  quantity: number | null
   guestCount: number | null
   startTime: Date | null
   endTime: Date | null
@@ -58,9 +56,9 @@ export type OrderItemMaxAggregateOutputType = {
   orderId: string | null
   accommodationId: string | null
   serviceId: string | null
+  sharedAssetId: string | null
   parentItemId: string | null
   price: runtime.Decimal | null
-  quantity: number | null
   guestCount: number | null
   startTime: Date | null
   endTime: Date | null
@@ -73,9 +71,9 @@ export type OrderItemCountAggregateOutputType = {
   orderId: number
   accommodationId: number
   serviceId: number
+  sharedAssetId: number
   parentItemId: number
   price: number
-  quantity: number
   guestCount: number
   startTime: number
   endTime: number
@@ -87,13 +85,11 @@ export type OrderItemCountAggregateOutputType = {
 
 export type OrderItemAvgAggregateInputType = {
   price?: true
-  quantity?: true
   guestCount?: true
 }
 
 export type OrderItemSumAggregateInputType = {
   price?: true
-  quantity?: true
   guestCount?: true
 }
 
@@ -102,9 +98,9 @@ export type OrderItemMinAggregateInputType = {
   orderId?: true
   accommodationId?: true
   serviceId?: true
+  sharedAssetId?: true
   parentItemId?: true
   price?: true
-  quantity?: true
   guestCount?: true
   startTime?: true
   endTime?: true
@@ -117,9 +113,9 @@ export type OrderItemMaxAggregateInputType = {
   orderId?: true
   accommodationId?: true
   serviceId?: true
+  sharedAssetId?: true
   parentItemId?: true
   price?: true
-  quantity?: true
   guestCount?: true
   startTime?: true
   endTime?: true
@@ -132,9 +128,9 @@ export type OrderItemCountAggregateInputType = {
   orderId?: true
   accommodationId?: true
   serviceId?: true
+  sharedAssetId?: true
   parentItemId?: true
   price?: true
-  quantity?: true
   guestCount?: true
   startTime?: true
   endTime?: true
@@ -234,10 +230,10 @@ export type OrderItemGroupByOutputType = {
   orderId: string
   accommodationId: string | null
   serviceId: string | null
+  sharedAssetId: string | null
   parentItemId: string | null
   price: runtime.Decimal
-  quantity: number
-  guestCount: number | null
+  guestCount: number
   startTime: Date
   endTime: Date
   blockStartTime: Date
@@ -272,10 +268,10 @@ export type OrderItemWhereInput = {
   orderId?: Prisma.StringFilter<"OrderItem"> | string
   accommodationId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
   serviceId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
+  sharedAssetId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
   parentItemId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
   price?: Prisma.DecimalFilter<"OrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: Prisma.IntFilter<"OrderItem"> | number
-  guestCount?: Prisma.IntNullableFilter<"OrderItem"> | number | null
+  guestCount?: Prisma.IntFilter<"OrderItem"> | number
   startTime?: Prisma.DateTimeFilter<"OrderItem"> | Date | string
   endTime?: Prisma.DateTimeFilter<"OrderItem"> | Date | string
   blockStartTime?: Prisma.DateTimeFilter<"OrderItem"> | Date | string
@@ -283,6 +279,7 @@ export type OrderItemWhereInput = {
   order?: Prisma.XOR<Prisma.OrderScalarRelationFilter, Prisma.OrderWhereInput>
   accommodation?: Prisma.XOR<Prisma.AccommodationNullableScalarRelationFilter, Prisma.AccommodationWhereInput> | null
   service?: Prisma.XOR<Prisma.ServiceNullableScalarRelationFilter, Prisma.ServiceWhereInput> | null
+  sharedAsset?: Prisma.XOR<Prisma.SharedAssetNullableScalarRelationFilter, Prisma.SharedAssetWhereInput> | null
   parentItem?: Prisma.XOR<Prisma.OrderItemNullableScalarRelationFilter, Prisma.OrderItemWhereInput> | null
   childItems?: Prisma.OrderItemListRelationFilter
   selectedOptions?: Prisma.OrderItemOptionListRelationFilter
@@ -293,10 +290,10 @@ export type OrderItemOrderByWithRelationInput = {
   orderId?: Prisma.SortOrder
   accommodationId?: Prisma.SortOrderInput | Prisma.SortOrder
   serviceId?: Prisma.SortOrderInput | Prisma.SortOrder
+  sharedAssetId?: Prisma.SortOrderInput | Prisma.SortOrder
   parentItemId?: Prisma.SortOrderInput | Prisma.SortOrder
   price?: Prisma.SortOrder
-  quantity?: Prisma.SortOrder
-  guestCount?: Prisma.SortOrderInput | Prisma.SortOrder
+  guestCount?: Prisma.SortOrder
   startTime?: Prisma.SortOrder
   endTime?: Prisma.SortOrder
   blockStartTime?: Prisma.SortOrder
@@ -304,6 +301,7 @@ export type OrderItemOrderByWithRelationInput = {
   order?: Prisma.OrderOrderByWithRelationInput
   accommodation?: Prisma.AccommodationOrderByWithRelationInput
   service?: Prisma.ServiceOrderByWithRelationInput
+  sharedAsset?: Prisma.SharedAssetOrderByWithRelationInput
   parentItem?: Prisma.OrderItemOrderByWithRelationInput
   childItems?: Prisma.OrderItemOrderByRelationAggregateInput
   selectedOptions?: Prisma.OrderItemOptionOrderByRelationAggregateInput
@@ -317,10 +315,10 @@ export type OrderItemWhereUniqueInput = Prisma.AtLeast<{
   orderId?: Prisma.StringFilter<"OrderItem"> | string
   accommodationId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
   serviceId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
+  sharedAssetId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
   parentItemId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
   price?: Prisma.DecimalFilter<"OrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: Prisma.IntFilter<"OrderItem"> | number
-  guestCount?: Prisma.IntNullableFilter<"OrderItem"> | number | null
+  guestCount?: Prisma.IntFilter<"OrderItem"> | number
   startTime?: Prisma.DateTimeFilter<"OrderItem"> | Date | string
   endTime?: Prisma.DateTimeFilter<"OrderItem"> | Date | string
   blockStartTime?: Prisma.DateTimeFilter<"OrderItem"> | Date | string
@@ -328,6 +326,7 @@ export type OrderItemWhereUniqueInput = Prisma.AtLeast<{
   order?: Prisma.XOR<Prisma.OrderScalarRelationFilter, Prisma.OrderWhereInput>
   accommodation?: Prisma.XOR<Prisma.AccommodationNullableScalarRelationFilter, Prisma.AccommodationWhereInput> | null
   service?: Prisma.XOR<Prisma.ServiceNullableScalarRelationFilter, Prisma.ServiceWhereInput> | null
+  sharedAsset?: Prisma.XOR<Prisma.SharedAssetNullableScalarRelationFilter, Prisma.SharedAssetWhereInput> | null
   parentItem?: Prisma.XOR<Prisma.OrderItemNullableScalarRelationFilter, Prisma.OrderItemWhereInput> | null
   childItems?: Prisma.OrderItemListRelationFilter
   selectedOptions?: Prisma.OrderItemOptionListRelationFilter
@@ -338,10 +337,10 @@ export type OrderItemOrderByWithAggregationInput = {
   orderId?: Prisma.SortOrder
   accommodationId?: Prisma.SortOrderInput | Prisma.SortOrder
   serviceId?: Prisma.SortOrderInput | Prisma.SortOrder
+  sharedAssetId?: Prisma.SortOrderInput | Prisma.SortOrder
   parentItemId?: Prisma.SortOrderInput | Prisma.SortOrder
   price?: Prisma.SortOrder
-  quantity?: Prisma.SortOrder
-  guestCount?: Prisma.SortOrderInput | Prisma.SortOrder
+  guestCount?: Prisma.SortOrder
   startTime?: Prisma.SortOrder
   endTime?: Prisma.SortOrder
   blockStartTime?: Prisma.SortOrder
@@ -361,10 +360,10 @@ export type OrderItemScalarWhereWithAggregatesInput = {
   orderId?: Prisma.StringWithAggregatesFilter<"OrderItem"> | string
   accommodationId?: Prisma.StringNullableWithAggregatesFilter<"OrderItem"> | string | null
   serviceId?: Prisma.StringNullableWithAggregatesFilter<"OrderItem"> | string | null
+  sharedAssetId?: Prisma.StringNullableWithAggregatesFilter<"OrderItem"> | string | null
   parentItemId?: Prisma.StringNullableWithAggregatesFilter<"OrderItem"> | string | null
   price?: Prisma.DecimalWithAggregatesFilter<"OrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: Prisma.IntWithAggregatesFilter<"OrderItem"> | number
-  guestCount?: Prisma.IntNullableWithAggregatesFilter<"OrderItem"> | number | null
+  guestCount?: Prisma.IntWithAggregatesFilter<"OrderItem"> | number
   startTime?: Prisma.DateTimeWithAggregatesFilter<"OrderItem"> | Date | string
   endTime?: Prisma.DateTimeWithAggregatesFilter<"OrderItem"> | Date | string
   blockStartTime?: Prisma.DateTimeWithAggregatesFilter<"OrderItem"> | Date | string
@@ -374,8 +373,7 @@ export type OrderItemScalarWhereWithAggregatesInput = {
 export type OrderItemCreateInput = {
   id?: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: number
-  guestCount?: number | null
+  guestCount?: number
   startTime: Date | string
   endTime: Date | string
   blockStartTime: Date | string
@@ -383,6 +381,7 @@ export type OrderItemCreateInput = {
   order: Prisma.OrderCreateNestedOneWithoutItemsInput
   accommodation?: Prisma.AccommodationCreateNestedOneWithoutOrderItemsInput
   service?: Prisma.ServiceCreateNestedOneWithoutOrderItemsInput
+  sharedAsset?: Prisma.SharedAssetCreateNestedOneWithoutOrderItemsInput
   parentItem?: Prisma.OrderItemCreateNestedOneWithoutChildItemsInput
   childItems?: Prisma.OrderItemCreateNestedManyWithoutParentItemInput
   selectedOptions?: Prisma.OrderItemOptionCreateNestedManyWithoutOrderItemInput
@@ -393,10 +392,10 @@ export type OrderItemUncheckedCreateInput = {
   orderId: string
   accommodationId?: string | null
   serviceId?: string | null
+  sharedAssetId?: string | null
   parentItemId?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: number
-  guestCount?: number | null
+  guestCount?: number
   startTime: Date | string
   endTime: Date | string
   blockStartTime: Date | string
@@ -408,8 +407,7 @@ export type OrderItemUncheckedCreateInput = {
 export type OrderItemUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  guestCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  guestCount?: Prisma.IntFieldUpdateOperationsInput | number
   startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   blockStartTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -417,6 +415,7 @@ export type OrderItemUpdateInput = {
   order?: Prisma.OrderUpdateOneRequiredWithoutItemsNestedInput
   accommodation?: Prisma.AccommodationUpdateOneWithoutOrderItemsNestedInput
   service?: Prisma.ServiceUpdateOneWithoutOrderItemsNestedInput
+  sharedAsset?: Prisma.SharedAssetUpdateOneWithoutOrderItemsNestedInput
   parentItem?: Prisma.OrderItemUpdateOneWithoutChildItemsNestedInput
   childItems?: Prisma.OrderItemUpdateManyWithoutParentItemNestedInput
   selectedOptions?: Prisma.OrderItemOptionUpdateManyWithoutOrderItemNestedInput
@@ -427,10 +426,10 @@ export type OrderItemUncheckedUpdateInput = {
   orderId?: Prisma.StringFieldUpdateOperationsInput | string
   accommodationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  guestCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  guestCount?: Prisma.IntFieldUpdateOperationsInput | number
   startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   blockStartTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -444,10 +443,10 @@ export type OrderItemCreateManyInput = {
   orderId: string
   accommodationId?: string | null
   serviceId?: string | null
+  sharedAssetId?: string | null
   parentItemId?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: number
-  guestCount?: number | null
+  guestCount?: number
   startTime: Date | string
   endTime: Date | string
   blockStartTime: Date | string
@@ -457,8 +456,7 @@ export type OrderItemCreateManyInput = {
 export type OrderItemUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  guestCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  guestCount?: Prisma.IntFieldUpdateOperationsInput | number
   startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   blockStartTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -470,10 +468,10 @@ export type OrderItemUncheckedUpdateManyInput = {
   orderId?: Prisma.StringFieldUpdateOperationsInput | string
   accommodationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  guestCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  guestCount?: Prisma.IntFieldUpdateOperationsInput | number
   startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   blockStartTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -500,9 +498,9 @@ export type OrderItemCountOrderByAggregateInput = {
   orderId?: Prisma.SortOrder
   accommodationId?: Prisma.SortOrder
   serviceId?: Prisma.SortOrder
+  sharedAssetId?: Prisma.SortOrder
   parentItemId?: Prisma.SortOrder
   price?: Prisma.SortOrder
-  quantity?: Prisma.SortOrder
   guestCount?: Prisma.SortOrder
   startTime?: Prisma.SortOrder
   endTime?: Prisma.SortOrder
@@ -512,7 +510,6 @@ export type OrderItemCountOrderByAggregateInput = {
 
 export type OrderItemAvgOrderByAggregateInput = {
   price?: Prisma.SortOrder
-  quantity?: Prisma.SortOrder
   guestCount?: Prisma.SortOrder
 }
 
@@ -521,9 +518,9 @@ export type OrderItemMaxOrderByAggregateInput = {
   orderId?: Prisma.SortOrder
   accommodationId?: Prisma.SortOrder
   serviceId?: Prisma.SortOrder
+  sharedAssetId?: Prisma.SortOrder
   parentItemId?: Prisma.SortOrder
   price?: Prisma.SortOrder
-  quantity?: Prisma.SortOrder
   guestCount?: Prisma.SortOrder
   startTime?: Prisma.SortOrder
   endTime?: Prisma.SortOrder
@@ -536,9 +533,9 @@ export type OrderItemMinOrderByAggregateInput = {
   orderId?: Prisma.SortOrder
   accommodationId?: Prisma.SortOrder
   serviceId?: Prisma.SortOrder
+  sharedAssetId?: Prisma.SortOrder
   parentItemId?: Prisma.SortOrder
   price?: Prisma.SortOrder
-  quantity?: Prisma.SortOrder
   guestCount?: Prisma.SortOrder
   startTime?: Prisma.SortOrder
   endTime?: Prisma.SortOrder
@@ -548,13 +545,54 @@ export type OrderItemMinOrderByAggregateInput = {
 
 export type OrderItemSumOrderByAggregateInput = {
   price?: Prisma.SortOrder
-  quantity?: Prisma.SortOrder
   guestCount?: Prisma.SortOrder
 }
 
 export type OrderItemScalarRelationFilter = {
   is?: Prisma.OrderItemWhereInput
   isNot?: Prisma.OrderItemWhereInput
+}
+
+export type OrderItemCreateNestedManyWithoutSharedAssetInput = {
+  create?: Prisma.XOR<Prisma.OrderItemCreateWithoutSharedAssetInput, Prisma.OrderItemUncheckedCreateWithoutSharedAssetInput> | Prisma.OrderItemCreateWithoutSharedAssetInput[] | Prisma.OrderItemUncheckedCreateWithoutSharedAssetInput[]
+  connectOrCreate?: Prisma.OrderItemCreateOrConnectWithoutSharedAssetInput | Prisma.OrderItemCreateOrConnectWithoutSharedAssetInput[]
+  createMany?: Prisma.OrderItemCreateManySharedAssetInputEnvelope
+  connect?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[]
+}
+
+export type OrderItemUncheckedCreateNestedManyWithoutSharedAssetInput = {
+  create?: Prisma.XOR<Prisma.OrderItemCreateWithoutSharedAssetInput, Prisma.OrderItemUncheckedCreateWithoutSharedAssetInput> | Prisma.OrderItemCreateWithoutSharedAssetInput[] | Prisma.OrderItemUncheckedCreateWithoutSharedAssetInput[]
+  connectOrCreate?: Prisma.OrderItemCreateOrConnectWithoutSharedAssetInput | Prisma.OrderItemCreateOrConnectWithoutSharedAssetInput[]
+  createMany?: Prisma.OrderItemCreateManySharedAssetInputEnvelope
+  connect?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[]
+}
+
+export type OrderItemUpdateManyWithoutSharedAssetNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderItemCreateWithoutSharedAssetInput, Prisma.OrderItemUncheckedCreateWithoutSharedAssetInput> | Prisma.OrderItemCreateWithoutSharedAssetInput[] | Prisma.OrderItemUncheckedCreateWithoutSharedAssetInput[]
+  connectOrCreate?: Prisma.OrderItemCreateOrConnectWithoutSharedAssetInput | Prisma.OrderItemCreateOrConnectWithoutSharedAssetInput[]
+  upsert?: Prisma.OrderItemUpsertWithWhereUniqueWithoutSharedAssetInput | Prisma.OrderItemUpsertWithWhereUniqueWithoutSharedAssetInput[]
+  createMany?: Prisma.OrderItemCreateManySharedAssetInputEnvelope
+  set?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[]
+  disconnect?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[]
+  delete?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[]
+  connect?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[]
+  update?: Prisma.OrderItemUpdateWithWhereUniqueWithoutSharedAssetInput | Prisma.OrderItemUpdateWithWhereUniqueWithoutSharedAssetInput[]
+  updateMany?: Prisma.OrderItemUpdateManyWithWhereWithoutSharedAssetInput | Prisma.OrderItemUpdateManyWithWhereWithoutSharedAssetInput[]
+  deleteMany?: Prisma.OrderItemScalarWhereInput | Prisma.OrderItemScalarWhereInput[]
+}
+
+export type OrderItemUncheckedUpdateManyWithoutSharedAssetNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderItemCreateWithoutSharedAssetInput, Prisma.OrderItemUncheckedCreateWithoutSharedAssetInput> | Prisma.OrderItemCreateWithoutSharedAssetInput[] | Prisma.OrderItemUncheckedCreateWithoutSharedAssetInput[]
+  connectOrCreate?: Prisma.OrderItemCreateOrConnectWithoutSharedAssetInput | Prisma.OrderItemCreateOrConnectWithoutSharedAssetInput[]
+  upsert?: Prisma.OrderItemUpsertWithWhereUniqueWithoutSharedAssetInput | Prisma.OrderItemUpsertWithWhereUniqueWithoutSharedAssetInput[]
+  createMany?: Prisma.OrderItemCreateManySharedAssetInputEnvelope
+  set?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[]
+  disconnect?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[]
+  delete?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[]
+  connect?: Prisma.OrderItemWhereUniqueInput | Prisma.OrderItemWhereUniqueInput[]
+  update?: Prisma.OrderItemUpdateWithWhereUniqueWithoutSharedAssetInput | Prisma.OrderItemUpdateWithWhereUniqueWithoutSharedAssetInput[]
+  updateMany?: Prisma.OrderItemUpdateManyWithWhereWithoutSharedAssetInput | Prisma.OrderItemUpdateManyWithWhereWithoutSharedAssetInput[]
+  deleteMany?: Prisma.OrderItemScalarWhereInput | Prisma.OrderItemScalarWhereInput[]
 }
 
 export type OrderItemCreateNestedManyWithoutAccommodationInput = {
@@ -755,17 +793,93 @@ export type OrderItemUpdateOneRequiredWithoutSelectedOptionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrderItemUpdateToOneWithWhereWithoutSelectedOptionsInput, Prisma.OrderItemUpdateWithoutSelectedOptionsInput>, Prisma.OrderItemUncheckedUpdateWithoutSelectedOptionsInput>
 }
 
+export type OrderItemCreateWithoutSharedAssetInput = {
+  id?: string
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  guestCount?: number
+  startTime: Date | string
+  endTime: Date | string
+  blockStartTime: Date | string
+  blockEndTime: Date | string
+  order: Prisma.OrderCreateNestedOneWithoutItemsInput
+  accommodation?: Prisma.AccommodationCreateNestedOneWithoutOrderItemsInput
+  service?: Prisma.ServiceCreateNestedOneWithoutOrderItemsInput
+  parentItem?: Prisma.OrderItemCreateNestedOneWithoutChildItemsInput
+  childItems?: Prisma.OrderItemCreateNestedManyWithoutParentItemInput
+  selectedOptions?: Prisma.OrderItemOptionCreateNestedManyWithoutOrderItemInput
+}
+
+export type OrderItemUncheckedCreateWithoutSharedAssetInput = {
+  id?: string
+  orderId: string
+  accommodationId?: string | null
+  serviceId?: string | null
+  parentItemId?: string | null
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  guestCount?: number
+  startTime: Date | string
+  endTime: Date | string
+  blockStartTime: Date | string
+  blockEndTime: Date | string
+  childItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutParentItemInput
+  selectedOptions?: Prisma.OrderItemOptionUncheckedCreateNestedManyWithoutOrderItemInput
+}
+
+export type OrderItemCreateOrConnectWithoutSharedAssetInput = {
+  where: Prisma.OrderItemWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrderItemCreateWithoutSharedAssetInput, Prisma.OrderItemUncheckedCreateWithoutSharedAssetInput>
+}
+
+export type OrderItemCreateManySharedAssetInputEnvelope = {
+  data: Prisma.OrderItemCreateManySharedAssetInput | Prisma.OrderItemCreateManySharedAssetInput[]
+  skipDuplicates?: boolean
+}
+
+export type OrderItemUpsertWithWhereUniqueWithoutSharedAssetInput = {
+  where: Prisma.OrderItemWhereUniqueInput
+  update: Prisma.XOR<Prisma.OrderItemUpdateWithoutSharedAssetInput, Prisma.OrderItemUncheckedUpdateWithoutSharedAssetInput>
+  create: Prisma.XOR<Prisma.OrderItemCreateWithoutSharedAssetInput, Prisma.OrderItemUncheckedCreateWithoutSharedAssetInput>
+}
+
+export type OrderItemUpdateWithWhereUniqueWithoutSharedAssetInput = {
+  where: Prisma.OrderItemWhereUniqueInput
+  data: Prisma.XOR<Prisma.OrderItemUpdateWithoutSharedAssetInput, Prisma.OrderItemUncheckedUpdateWithoutSharedAssetInput>
+}
+
+export type OrderItemUpdateManyWithWhereWithoutSharedAssetInput = {
+  where: Prisma.OrderItemScalarWhereInput
+  data: Prisma.XOR<Prisma.OrderItemUpdateManyMutationInput, Prisma.OrderItemUncheckedUpdateManyWithoutSharedAssetInput>
+}
+
+export type OrderItemScalarWhereInput = {
+  AND?: Prisma.OrderItemScalarWhereInput | Prisma.OrderItemScalarWhereInput[]
+  OR?: Prisma.OrderItemScalarWhereInput[]
+  NOT?: Prisma.OrderItemScalarWhereInput | Prisma.OrderItemScalarWhereInput[]
+  id?: Prisma.StringFilter<"OrderItem"> | string
+  orderId?: Prisma.StringFilter<"OrderItem"> | string
+  accommodationId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
+  serviceId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
+  sharedAssetId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
+  parentItemId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
+  price?: Prisma.DecimalFilter<"OrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  guestCount?: Prisma.IntFilter<"OrderItem"> | number
+  startTime?: Prisma.DateTimeFilter<"OrderItem"> | Date | string
+  endTime?: Prisma.DateTimeFilter<"OrderItem"> | Date | string
+  blockStartTime?: Prisma.DateTimeFilter<"OrderItem"> | Date | string
+  blockEndTime?: Prisma.DateTimeFilter<"OrderItem"> | Date | string
+}
+
 export type OrderItemCreateWithoutAccommodationInput = {
   id?: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: number
-  guestCount?: number | null
+  guestCount?: number
   startTime: Date | string
   endTime: Date | string
   blockStartTime: Date | string
   blockEndTime: Date | string
   order: Prisma.OrderCreateNestedOneWithoutItemsInput
   service?: Prisma.ServiceCreateNestedOneWithoutOrderItemsInput
+  sharedAsset?: Prisma.SharedAssetCreateNestedOneWithoutOrderItemsInput
   parentItem?: Prisma.OrderItemCreateNestedOneWithoutChildItemsInput
   childItems?: Prisma.OrderItemCreateNestedManyWithoutParentItemInput
   selectedOptions?: Prisma.OrderItemOptionCreateNestedManyWithoutOrderItemInput
@@ -775,10 +889,10 @@ export type OrderItemUncheckedCreateWithoutAccommodationInput = {
   id?: string
   orderId: string
   serviceId?: string | null
+  sharedAssetId?: string | null
   parentItemId?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: number
-  guestCount?: number | null
+  guestCount?: number
   startTime: Date | string
   endTime: Date | string
   blockStartTime: Date | string
@@ -813,35 +927,17 @@ export type OrderItemUpdateManyWithWhereWithoutAccommodationInput = {
   data: Prisma.XOR<Prisma.OrderItemUpdateManyMutationInput, Prisma.OrderItemUncheckedUpdateManyWithoutAccommodationInput>
 }
 
-export type OrderItemScalarWhereInput = {
-  AND?: Prisma.OrderItemScalarWhereInput | Prisma.OrderItemScalarWhereInput[]
-  OR?: Prisma.OrderItemScalarWhereInput[]
-  NOT?: Prisma.OrderItemScalarWhereInput | Prisma.OrderItemScalarWhereInput[]
-  id?: Prisma.StringFilter<"OrderItem"> | string
-  orderId?: Prisma.StringFilter<"OrderItem"> | string
-  accommodationId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
-  serviceId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
-  parentItemId?: Prisma.StringNullableFilter<"OrderItem"> | string | null
-  price?: Prisma.DecimalFilter<"OrderItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: Prisma.IntFilter<"OrderItem"> | number
-  guestCount?: Prisma.IntNullableFilter<"OrderItem"> | number | null
-  startTime?: Prisma.DateTimeFilter<"OrderItem"> | Date | string
-  endTime?: Prisma.DateTimeFilter<"OrderItem"> | Date | string
-  blockStartTime?: Prisma.DateTimeFilter<"OrderItem"> | Date | string
-  blockEndTime?: Prisma.DateTimeFilter<"OrderItem"> | Date | string
-}
-
 export type OrderItemCreateWithoutServiceInput = {
   id?: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: number
-  guestCount?: number | null
+  guestCount?: number
   startTime: Date | string
   endTime: Date | string
   blockStartTime: Date | string
   blockEndTime: Date | string
   order: Prisma.OrderCreateNestedOneWithoutItemsInput
   accommodation?: Prisma.AccommodationCreateNestedOneWithoutOrderItemsInput
+  sharedAsset?: Prisma.SharedAssetCreateNestedOneWithoutOrderItemsInput
   parentItem?: Prisma.OrderItemCreateNestedOneWithoutChildItemsInput
   childItems?: Prisma.OrderItemCreateNestedManyWithoutParentItemInput
   selectedOptions?: Prisma.OrderItemOptionCreateNestedManyWithoutOrderItemInput
@@ -851,10 +947,10 @@ export type OrderItemUncheckedCreateWithoutServiceInput = {
   id?: string
   orderId: string
   accommodationId?: string | null
+  sharedAssetId?: string | null
   parentItemId?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: number
-  guestCount?: number | null
+  guestCount?: number
   startTime: Date | string
   endTime: Date | string
   blockStartTime: Date | string
@@ -892,14 +988,14 @@ export type OrderItemUpdateManyWithWhereWithoutServiceInput = {
 export type OrderItemCreateWithoutOrderInput = {
   id?: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: number
-  guestCount?: number | null
+  guestCount?: number
   startTime: Date | string
   endTime: Date | string
   blockStartTime: Date | string
   blockEndTime: Date | string
   accommodation?: Prisma.AccommodationCreateNestedOneWithoutOrderItemsInput
   service?: Prisma.ServiceCreateNestedOneWithoutOrderItemsInput
+  sharedAsset?: Prisma.SharedAssetCreateNestedOneWithoutOrderItemsInput
   parentItem?: Prisma.OrderItemCreateNestedOneWithoutChildItemsInput
   childItems?: Prisma.OrderItemCreateNestedManyWithoutParentItemInput
   selectedOptions?: Prisma.OrderItemOptionCreateNestedManyWithoutOrderItemInput
@@ -909,10 +1005,10 @@ export type OrderItemUncheckedCreateWithoutOrderInput = {
   id?: string
   accommodationId?: string | null
   serviceId?: string | null
+  sharedAssetId?: string | null
   parentItemId?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: number
-  guestCount?: number | null
+  guestCount?: number
   startTime: Date | string
   endTime: Date | string
   blockStartTime: Date | string
@@ -950,8 +1046,7 @@ export type OrderItemUpdateManyWithWhereWithoutOrderInput = {
 export type OrderItemCreateWithoutChildItemsInput = {
   id?: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: number
-  guestCount?: number | null
+  guestCount?: number
   startTime: Date | string
   endTime: Date | string
   blockStartTime: Date | string
@@ -959,6 +1054,7 @@ export type OrderItemCreateWithoutChildItemsInput = {
   order: Prisma.OrderCreateNestedOneWithoutItemsInput
   accommodation?: Prisma.AccommodationCreateNestedOneWithoutOrderItemsInput
   service?: Prisma.ServiceCreateNestedOneWithoutOrderItemsInput
+  sharedAsset?: Prisma.SharedAssetCreateNestedOneWithoutOrderItemsInput
   parentItem?: Prisma.OrderItemCreateNestedOneWithoutChildItemsInput
   selectedOptions?: Prisma.OrderItemOptionCreateNestedManyWithoutOrderItemInput
 }
@@ -968,10 +1064,10 @@ export type OrderItemUncheckedCreateWithoutChildItemsInput = {
   orderId: string
   accommodationId?: string | null
   serviceId?: string | null
+  sharedAssetId?: string | null
   parentItemId?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: number
-  guestCount?: number | null
+  guestCount?: number
   startTime: Date | string
   endTime: Date | string
   blockStartTime: Date | string
@@ -987,8 +1083,7 @@ export type OrderItemCreateOrConnectWithoutChildItemsInput = {
 export type OrderItemCreateWithoutParentItemInput = {
   id?: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: number
-  guestCount?: number | null
+  guestCount?: number
   startTime: Date | string
   endTime: Date | string
   blockStartTime: Date | string
@@ -996,6 +1091,7 @@ export type OrderItemCreateWithoutParentItemInput = {
   order: Prisma.OrderCreateNestedOneWithoutItemsInput
   accommodation?: Prisma.AccommodationCreateNestedOneWithoutOrderItemsInput
   service?: Prisma.ServiceCreateNestedOneWithoutOrderItemsInput
+  sharedAsset?: Prisma.SharedAssetCreateNestedOneWithoutOrderItemsInput
   childItems?: Prisma.OrderItemCreateNestedManyWithoutParentItemInput
   selectedOptions?: Prisma.OrderItemOptionCreateNestedManyWithoutOrderItemInput
 }
@@ -1005,9 +1101,9 @@ export type OrderItemUncheckedCreateWithoutParentItemInput = {
   orderId: string
   accommodationId?: string | null
   serviceId?: string | null
+  sharedAssetId?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: number
-  guestCount?: number | null
+  guestCount?: number
   startTime: Date | string
   endTime: Date | string
   blockStartTime: Date | string
@@ -1040,8 +1136,7 @@ export type OrderItemUpdateToOneWithWhereWithoutChildItemsInput = {
 export type OrderItemUpdateWithoutChildItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  guestCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  guestCount?: Prisma.IntFieldUpdateOperationsInput | number
   startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   blockStartTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1049,6 +1144,7 @@ export type OrderItemUpdateWithoutChildItemsInput = {
   order?: Prisma.OrderUpdateOneRequiredWithoutItemsNestedInput
   accommodation?: Prisma.AccommodationUpdateOneWithoutOrderItemsNestedInput
   service?: Prisma.ServiceUpdateOneWithoutOrderItemsNestedInput
+  sharedAsset?: Prisma.SharedAssetUpdateOneWithoutOrderItemsNestedInput
   parentItem?: Prisma.OrderItemUpdateOneWithoutChildItemsNestedInput
   selectedOptions?: Prisma.OrderItemOptionUpdateManyWithoutOrderItemNestedInput
 }
@@ -1058,10 +1154,10 @@ export type OrderItemUncheckedUpdateWithoutChildItemsInput = {
   orderId?: Prisma.StringFieldUpdateOperationsInput | string
   accommodationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  guestCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  guestCount?: Prisma.IntFieldUpdateOperationsInput | number
   startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   blockStartTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1088,8 +1184,7 @@ export type OrderItemUpdateManyWithWhereWithoutParentItemInput = {
 export type OrderItemCreateWithoutSelectedOptionsInput = {
   id?: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: number
-  guestCount?: number | null
+  guestCount?: number
   startTime: Date | string
   endTime: Date | string
   blockStartTime: Date | string
@@ -1097,6 +1192,7 @@ export type OrderItemCreateWithoutSelectedOptionsInput = {
   order: Prisma.OrderCreateNestedOneWithoutItemsInput
   accommodation?: Prisma.AccommodationCreateNestedOneWithoutOrderItemsInput
   service?: Prisma.ServiceCreateNestedOneWithoutOrderItemsInput
+  sharedAsset?: Prisma.SharedAssetCreateNestedOneWithoutOrderItemsInput
   parentItem?: Prisma.OrderItemCreateNestedOneWithoutChildItemsInput
   childItems?: Prisma.OrderItemCreateNestedManyWithoutParentItemInput
 }
@@ -1106,10 +1202,10 @@ export type OrderItemUncheckedCreateWithoutSelectedOptionsInput = {
   orderId: string
   accommodationId?: string | null
   serviceId?: string | null
+  sharedAssetId?: string | null
   parentItemId?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: number
-  guestCount?: number | null
+  guestCount?: number
   startTime: Date | string
   endTime: Date | string
   blockStartTime: Date | string
@@ -1136,8 +1232,7 @@ export type OrderItemUpdateToOneWithWhereWithoutSelectedOptionsInput = {
 export type OrderItemUpdateWithoutSelectedOptionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  guestCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  guestCount?: Prisma.IntFieldUpdateOperationsInput | number
   startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   blockStartTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1145,6 +1240,7 @@ export type OrderItemUpdateWithoutSelectedOptionsInput = {
   order?: Prisma.OrderUpdateOneRequiredWithoutItemsNestedInput
   accommodation?: Prisma.AccommodationUpdateOneWithoutOrderItemsNestedInput
   service?: Prisma.ServiceUpdateOneWithoutOrderItemsNestedInput
+  sharedAsset?: Prisma.SharedAssetUpdateOneWithoutOrderItemsNestedInput
   parentItem?: Prisma.OrderItemUpdateOneWithoutChildItemsNestedInput
   childItems?: Prisma.OrderItemUpdateManyWithoutParentItemNestedInput
 }
@@ -1154,10 +1250,10 @@ export type OrderItemUncheckedUpdateWithoutSelectedOptionsInput = {
   orderId?: Prisma.StringFieldUpdateOperationsInput | string
   accommodationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  guestCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  guestCount?: Prisma.IntFieldUpdateOperationsInput | number
   startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   blockStartTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1165,14 +1261,74 @@ export type OrderItemUncheckedUpdateWithoutSelectedOptionsInput = {
   childItems?: Prisma.OrderItemUncheckedUpdateManyWithoutParentItemNestedInput
 }
 
+export type OrderItemCreateManySharedAssetInput = {
+  id?: string
+  orderId: string
+  accommodationId?: string | null
+  serviceId?: string | null
+  parentItemId?: string | null
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  guestCount?: number
+  startTime: Date | string
+  endTime: Date | string
+  blockStartTime: Date | string
+  blockEndTime: Date | string
+}
+
+export type OrderItemUpdateWithoutSharedAssetInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  guestCount?: Prisma.IntFieldUpdateOperationsInput | number
+  startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  blockStartTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  blockEndTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  order?: Prisma.OrderUpdateOneRequiredWithoutItemsNestedInput
+  accommodation?: Prisma.AccommodationUpdateOneWithoutOrderItemsNestedInput
+  service?: Prisma.ServiceUpdateOneWithoutOrderItemsNestedInput
+  parentItem?: Prisma.OrderItemUpdateOneWithoutChildItemsNestedInput
+  childItems?: Prisma.OrderItemUpdateManyWithoutParentItemNestedInput
+  selectedOptions?: Prisma.OrderItemOptionUpdateManyWithoutOrderItemNestedInput
+}
+
+export type OrderItemUncheckedUpdateWithoutSharedAssetInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderId?: Prisma.StringFieldUpdateOperationsInput | string
+  accommodationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  guestCount?: Prisma.IntFieldUpdateOperationsInput | number
+  startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  blockStartTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  blockEndTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  childItems?: Prisma.OrderItemUncheckedUpdateManyWithoutParentItemNestedInput
+  selectedOptions?: Prisma.OrderItemOptionUncheckedUpdateManyWithoutOrderItemNestedInput
+}
+
+export type OrderItemUncheckedUpdateManyWithoutSharedAssetInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderId?: Prisma.StringFieldUpdateOperationsInput | string
+  accommodationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  guestCount?: Prisma.IntFieldUpdateOperationsInput | number
+  startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  blockStartTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  blockEndTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type OrderItemCreateManyAccommodationInput = {
   id?: string
   orderId: string
   serviceId?: string | null
+  sharedAssetId?: string | null
   parentItemId?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: number
-  guestCount?: number | null
+  guestCount?: number
   startTime: Date | string
   endTime: Date | string
   blockStartTime: Date | string
@@ -1182,14 +1338,14 @@ export type OrderItemCreateManyAccommodationInput = {
 export type OrderItemUpdateWithoutAccommodationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  guestCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  guestCount?: Prisma.IntFieldUpdateOperationsInput | number
   startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   blockStartTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   blockEndTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   order?: Prisma.OrderUpdateOneRequiredWithoutItemsNestedInput
   service?: Prisma.ServiceUpdateOneWithoutOrderItemsNestedInput
+  sharedAsset?: Prisma.SharedAssetUpdateOneWithoutOrderItemsNestedInput
   parentItem?: Prisma.OrderItemUpdateOneWithoutChildItemsNestedInput
   childItems?: Prisma.OrderItemUpdateManyWithoutParentItemNestedInput
   selectedOptions?: Prisma.OrderItemOptionUpdateManyWithoutOrderItemNestedInput
@@ -1199,10 +1355,10 @@ export type OrderItemUncheckedUpdateWithoutAccommodationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderId?: Prisma.StringFieldUpdateOperationsInput | string
   serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  guestCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  guestCount?: Prisma.IntFieldUpdateOperationsInput | number
   startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   blockStartTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1215,10 +1371,10 @@ export type OrderItemUncheckedUpdateManyWithoutAccommodationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderId?: Prisma.StringFieldUpdateOperationsInput | string
   serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  guestCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  guestCount?: Prisma.IntFieldUpdateOperationsInput | number
   startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   blockStartTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1229,10 +1385,10 @@ export type OrderItemCreateManyServiceInput = {
   id?: string
   orderId: string
   accommodationId?: string | null
+  sharedAssetId?: string | null
   parentItemId?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: number
-  guestCount?: number | null
+  guestCount?: number
   startTime: Date | string
   endTime: Date | string
   blockStartTime: Date | string
@@ -1242,14 +1398,14 @@ export type OrderItemCreateManyServiceInput = {
 export type OrderItemUpdateWithoutServiceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  guestCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  guestCount?: Prisma.IntFieldUpdateOperationsInput | number
   startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   blockStartTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   blockEndTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   order?: Prisma.OrderUpdateOneRequiredWithoutItemsNestedInput
   accommodation?: Prisma.AccommodationUpdateOneWithoutOrderItemsNestedInput
+  sharedAsset?: Prisma.SharedAssetUpdateOneWithoutOrderItemsNestedInput
   parentItem?: Prisma.OrderItemUpdateOneWithoutChildItemsNestedInput
   childItems?: Prisma.OrderItemUpdateManyWithoutParentItemNestedInput
   selectedOptions?: Prisma.OrderItemOptionUpdateManyWithoutOrderItemNestedInput
@@ -1259,10 +1415,10 @@ export type OrderItemUncheckedUpdateWithoutServiceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderId?: Prisma.StringFieldUpdateOperationsInput | string
   accommodationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  guestCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  guestCount?: Prisma.IntFieldUpdateOperationsInput | number
   startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   blockStartTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1275,10 +1431,10 @@ export type OrderItemUncheckedUpdateManyWithoutServiceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderId?: Prisma.StringFieldUpdateOperationsInput | string
   accommodationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  guestCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  guestCount?: Prisma.IntFieldUpdateOperationsInput | number
   startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   blockStartTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1289,10 +1445,10 @@ export type OrderItemCreateManyOrderInput = {
   id?: string
   accommodationId?: string | null
   serviceId?: string | null
+  sharedAssetId?: string | null
   parentItemId?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: number
-  guestCount?: number | null
+  guestCount?: number
   startTime: Date | string
   endTime: Date | string
   blockStartTime: Date | string
@@ -1302,14 +1458,14 @@ export type OrderItemCreateManyOrderInput = {
 export type OrderItemUpdateWithoutOrderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  guestCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  guestCount?: Prisma.IntFieldUpdateOperationsInput | number
   startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   blockStartTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   blockEndTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accommodation?: Prisma.AccommodationUpdateOneWithoutOrderItemsNestedInput
   service?: Prisma.ServiceUpdateOneWithoutOrderItemsNestedInput
+  sharedAsset?: Prisma.SharedAssetUpdateOneWithoutOrderItemsNestedInput
   parentItem?: Prisma.OrderItemUpdateOneWithoutChildItemsNestedInput
   childItems?: Prisma.OrderItemUpdateManyWithoutParentItemNestedInput
   selectedOptions?: Prisma.OrderItemOptionUpdateManyWithoutOrderItemNestedInput
@@ -1319,10 +1475,10 @@ export type OrderItemUncheckedUpdateWithoutOrderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   accommodationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  guestCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  guestCount?: Prisma.IntFieldUpdateOperationsInput | number
   startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   blockStartTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1335,10 +1491,10 @@ export type OrderItemUncheckedUpdateManyWithoutOrderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   accommodationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   parentItemId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  guestCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  guestCount?: Prisma.IntFieldUpdateOperationsInput | number
   startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   blockStartTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1350,9 +1506,9 @@ export type OrderItemCreateManyParentItemInput = {
   orderId: string
   accommodationId?: string | null
   serviceId?: string | null
+  sharedAssetId?: string | null
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: number
-  guestCount?: number | null
+  guestCount?: number
   startTime: Date | string
   endTime: Date | string
   blockStartTime: Date | string
@@ -1362,8 +1518,7 @@ export type OrderItemCreateManyParentItemInput = {
 export type OrderItemUpdateWithoutParentItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  guestCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  guestCount?: Prisma.IntFieldUpdateOperationsInput | number
   startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   blockStartTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1371,6 +1526,7 @@ export type OrderItemUpdateWithoutParentItemInput = {
   order?: Prisma.OrderUpdateOneRequiredWithoutItemsNestedInput
   accommodation?: Prisma.AccommodationUpdateOneWithoutOrderItemsNestedInput
   service?: Prisma.ServiceUpdateOneWithoutOrderItemsNestedInput
+  sharedAsset?: Prisma.SharedAssetUpdateOneWithoutOrderItemsNestedInput
   childItems?: Prisma.OrderItemUpdateManyWithoutParentItemNestedInput
   selectedOptions?: Prisma.OrderItemOptionUpdateManyWithoutOrderItemNestedInput
 }
@@ -1380,9 +1536,9 @@ export type OrderItemUncheckedUpdateWithoutParentItemInput = {
   orderId?: Prisma.StringFieldUpdateOperationsInput | string
   accommodationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  guestCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  guestCount?: Prisma.IntFieldUpdateOperationsInput | number
   startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   blockStartTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1396,9 +1552,9 @@ export type OrderItemUncheckedUpdateManyWithoutParentItemInput = {
   orderId?: Prisma.StringFieldUpdateOperationsInput | string
   accommodationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  guestCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  guestCount?: Prisma.IntFieldUpdateOperationsInput | number
   startTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   blockStartTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1450,9 +1606,9 @@ export type OrderItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   orderId?: boolean
   accommodationId?: boolean
   serviceId?: boolean
+  sharedAssetId?: boolean
   parentItemId?: boolean
   price?: boolean
-  quantity?: boolean
   guestCount?: boolean
   startTime?: boolean
   endTime?: boolean
@@ -1461,6 +1617,7 @@ export type OrderItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
   accommodation?: boolean | Prisma.OrderItem$accommodationArgs<ExtArgs>
   service?: boolean | Prisma.OrderItem$serviceArgs<ExtArgs>
+  sharedAsset?: boolean | Prisma.OrderItem$sharedAssetArgs<ExtArgs>
   parentItem?: boolean | Prisma.OrderItem$parentItemArgs<ExtArgs>
   childItems?: boolean | Prisma.OrderItem$childItemsArgs<ExtArgs>
   selectedOptions?: boolean | Prisma.OrderItem$selectedOptionsArgs<ExtArgs>
@@ -1472,9 +1629,9 @@ export type OrderItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   orderId?: boolean
   accommodationId?: boolean
   serviceId?: boolean
+  sharedAssetId?: boolean
   parentItemId?: boolean
   price?: boolean
-  quantity?: boolean
   guestCount?: boolean
   startTime?: boolean
   endTime?: boolean
@@ -1483,6 +1640,7 @@ export type OrderItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
   accommodation?: boolean | Prisma.OrderItem$accommodationArgs<ExtArgs>
   service?: boolean | Prisma.OrderItem$serviceArgs<ExtArgs>
+  sharedAsset?: boolean | Prisma.OrderItem$sharedAssetArgs<ExtArgs>
   parentItem?: boolean | Prisma.OrderItem$parentItemArgs<ExtArgs>
 }, ExtArgs["result"]["orderItem"]>
 
@@ -1491,9 +1649,9 @@ export type OrderItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   orderId?: boolean
   accommodationId?: boolean
   serviceId?: boolean
+  sharedAssetId?: boolean
   parentItemId?: boolean
   price?: boolean
-  quantity?: boolean
   guestCount?: boolean
   startTime?: boolean
   endTime?: boolean
@@ -1502,6 +1660,7 @@ export type OrderItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
   accommodation?: boolean | Prisma.OrderItem$accommodationArgs<ExtArgs>
   service?: boolean | Prisma.OrderItem$serviceArgs<ExtArgs>
+  sharedAsset?: boolean | Prisma.OrderItem$sharedAssetArgs<ExtArgs>
   parentItem?: boolean | Prisma.OrderItem$parentItemArgs<ExtArgs>
 }, ExtArgs["result"]["orderItem"]>
 
@@ -1510,9 +1669,9 @@ export type OrderItemSelectScalar = {
   orderId?: boolean
   accommodationId?: boolean
   serviceId?: boolean
+  sharedAssetId?: boolean
   parentItemId?: boolean
   price?: boolean
-  quantity?: boolean
   guestCount?: boolean
   startTime?: boolean
   endTime?: boolean
@@ -1520,11 +1679,12 @@ export type OrderItemSelectScalar = {
   blockEndTime?: boolean
 }
 
-export type OrderItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderId" | "accommodationId" | "serviceId" | "parentItemId" | "price" | "quantity" | "guestCount" | "startTime" | "endTime" | "blockStartTime" | "blockEndTime", ExtArgs["result"]["orderItem"]>
+export type OrderItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderId" | "accommodationId" | "serviceId" | "sharedAssetId" | "parentItemId" | "price" | "guestCount" | "startTime" | "endTime" | "blockStartTime" | "blockEndTime", ExtArgs["result"]["orderItem"]>
 export type OrderItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
   accommodation?: boolean | Prisma.OrderItem$accommodationArgs<ExtArgs>
   service?: boolean | Prisma.OrderItem$serviceArgs<ExtArgs>
+  sharedAsset?: boolean | Prisma.OrderItem$sharedAssetArgs<ExtArgs>
   parentItem?: boolean | Prisma.OrderItem$parentItemArgs<ExtArgs>
   childItems?: boolean | Prisma.OrderItem$childItemsArgs<ExtArgs>
   selectedOptions?: boolean | Prisma.OrderItem$selectedOptionsArgs<ExtArgs>
@@ -1534,12 +1694,14 @@ export type OrderItemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
   accommodation?: boolean | Prisma.OrderItem$accommodationArgs<ExtArgs>
   service?: boolean | Prisma.OrderItem$serviceArgs<ExtArgs>
+  sharedAsset?: boolean | Prisma.OrderItem$sharedAssetArgs<ExtArgs>
   parentItem?: boolean | Prisma.OrderItem$parentItemArgs<ExtArgs>
 }
 export type OrderItemIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
   accommodation?: boolean | Prisma.OrderItem$accommodationArgs<ExtArgs>
   service?: boolean | Prisma.OrderItem$serviceArgs<ExtArgs>
+  sharedAsset?: boolean | Prisma.OrderItem$sharedAssetArgs<ExtArgs>
   parentItem?: boolean | Prisma.OrderItem$parentItemArgs<ExtArgs>
 }
 
@@ -1549,6 +1711,7 @@ export type $OrderItemPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     order: Prisma.$OrderPayload<ExtArgs>
     accommodation: Prisma.$AccommodationPayload<ExtArgs> | null
     service: Prisma.$ServicePayload<ExtArgs> | null
+    sharedAsset: Prisma.$SharedAssetPayload<ExtArgs> | null
     parentItem: Prisma.$OrderItemPayload<ExtArgs> | null
     childItems: Prisma.$OrderItemPayload<ExtArgs>[]
     selectedOptions: Prisma.$OrderItemOptionPayload<ExtArgs>[]
@@ -1558,10 +1721,10 @@ export type $OrderItemPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     orderId: string
     accommodationId: string | null
     serviceId: string | null
+    sharedAssetId: string | null
     parentItemId: string | null
     price: runtime.Decimal
-    quantity: number
-    guestCount: number | null
+    guestCount: number
     startTime: Date
     endTime: Date
     blockStartTime: Date
@@ -1963,6 +2126,7 @@ export interface Prisma__OrderItemClient<T, Null = never, ExtArgs extends runtim
   order<T extends Prisma.OrderDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrderDefaultArgs<ExtArgs>>): Prisma.Prisma__OrderClient<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   accommodation<T extends Prisma.OrderItem$accommodationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrderItem$accommodationArgs<ExtArgs>>): Prisma.Prisma__AccommodationClient<runtime.Types.Result.GetResult<Prisma.$AccommodationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   service<T extends Prisma.OrderItem$serviceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrderItem$serviceArgs<ExtArgs>>): Prisma.Prisma__ServiceClient<runtime.Types.Result.GetResult<Prisma.$ServicePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  sharedAsset<T extends Prisma.OrderItem$sharedAssetArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrderItem$sharedAssetArgs<ExtArgs>>): Prisma.Prisma__SharedAssetClient<runtime.Types.Result.GetResult<Prisma.$SharedAssetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   parentItem<T extends Prisma.OrderItem$parentItemArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrderItem$parentItemArgs<ExtArgs>>): Prisma.Prisma__OrderItemClient<runtime.Types.Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   childItems<T extends Prisma.OrderItem$childItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrderItem$childItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   selectedOptions<T extends Prisma.OrderItem$selectedOptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrderItem$selectedOptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderItemOptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1999,9 +2163,9 @@ export interface OrderItemFieldRefs {
   readonly orderId: Prisma.FieldRef<"OrderItem", 'String'>
   readonly accommodationId: Prisma.FieldRef<"OrderItem", 'String'>
   readonly serviceId: Prisma.FieldRef<"OrderItem", 'String'>
+  readonly sharedAssetId: Prisma.FieldRef<"OrderItem", 'String'>
   readonly parentItemId: Prisma.FieldRef<"OrderItem", 'String'>
   readonly price: Prisma.FieldRef<"OrderItem", 'Decimal'>
-  readonly quantity: Prisma.FieldRef<"OrderItem", 'Int'>
   readonly guestCount: Prisma.FieldRef<"OrderItem", 'Int'>
   readonly startTime: Prisma.FieldRef<"OrderItem", 'DateTime'>
   readonly endTime: Prisma.FieldRef<"OrderItem", 'DateTime'>
@@ -2443,6 +2607,25 @@ export type OrderItem$serviceArgs<ExtArgs extends runtime.Types.Extensions.Inter
    */
   include?: Prisma.ServiceInclude<ExtArgs> | null
   where?: Prisma.ServiceWhereInput
+}
+
+/**
+ * OrderItem.sharedAsset
+ */
+export type OrderItem$sharedAssetArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SharedAsset
+   */
+  select?: Prisma.SharedAssetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SharedAsset
+   */
+  omit?: Prisma.SharedAssetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SharedAssetInclude<ExtArgs> | null
+  where?: Prisma.SharedAssetWhereInput
 }
 
 /**

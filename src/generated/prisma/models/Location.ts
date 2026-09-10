@@ -27,15 +27,17 @@ export type AggregateLocation = {
 }
 
 export type LocationAvgAggregateOutputType = {
-  maxDaysInAdvance: number | null
   workStartHour: number | null
   workEndHour: number | null
+  maxDaysInAdvance: number | null
+  depositPercent: number | null
 }
 
 export type LocationSumAggregateOutputType = {
-  maxDaysInAdvance: number | null
   workStartHour: number | null
   workEndHour: number | null
+  maxDaysInAdvance: number | null
+  depositPercent: number | null
 }
 
 export type LocationMinAggregateOutputType = {
@@ -44,11 +46,18 @@ export type LocationMinAggregateOutputType = {
   name: string | null
   description: string | null
   address: string | null
-  maxDaysInAdvance: number | null
+  city: string | null
+  phone: string | null
+  isPublished: boolean | null
   timezone: string | null
+  currency: string | null
   workStartHour: number | null
   workEndHour: number | null
-  constrainBuffersToWorkHours: boolean | null
+  maxDaysInAdvance: number | null
+  allowManualBooking: boolean | null
+  allowDeposit: boolean | null
+  depositPercent: number | null
+  paymentMerchantToken: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -59,11 +68,18 @@ export type LocationMaxAggregateOutputType = {
   name: string | null
   description: string | null
   address: string | null
-  maxDaysInAdvance: number | null
+  city: string | null
+  phone: string | null
+  isPublished: boolean | null
   timezone: string | null
+  currency: string | null
   workStartHour: number | null
   workEndHour: number | null
-  constrainBuffersToWorkHours: boolean | null
+  maxDaysInAdvance: number | null
+  allowManualBooking: boolean | null
+  allowDeposit: boolean | null
+  depositPercent: number | null
+  paymentMerchantToken: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -74,12 +90,19 @@ export type LocationCountAggregateOutputType = {
   name: number
   description: number
   address: number
-  siteConfig: number
-  maxDaysInAdvance: number
+  city: number
+  phone: number
+  images: number
+  isPublished: number
   timezone: number
+  currency: number
   workStartHour: number
   workEndHour: number
-  constrainBuffersToWorkHours: number
+  maxDaysInAdvance: number
+  allowManualBooking: number
+  allowDeposit: number
+  depositPercent: number
+  paymentMerchantToken: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -87,15 +110,17 @@ export type LocationCountAggregateOutputType = {
 
 
 export type LocationAvgAggregateInputType = {
-  maxDaysInAdvance?: true
   workStartHour?: true
   workEndHour?: true
+  maxDaysInAdvance?: true
+  depositPercent?: true
 }
 
 export type LocationSumAggregateInputType = {
-  maxDaysInAdvance?: true
   workStartHour?: true
   workEndHour?: true
+  maxDaysInAdvance?: true
+  depositPercent?: true
 }
 
 export type LocationMinAggregateInputType = {
@@ -104,11 +129,18 @@ export type LocationMinAggregateInputType = {
   name?: true
   description?: true
   address?: true
-  maxDaysInAdvance?: true
+  city?: true
+  phone?: true
+  isPublished?: true
   timezone?: true
+  currency?: true
   workStartHour?: true
   workEndHour?: true
-  constrainBuffersToWorkHours?: true
+  maxDaysInAdvance?: true
+  allowManualBooking?: true
+  allowDeposit?: true
+  depositPercent?: true
+  paymentMerchantToken?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -119,11 +151,18 @@ export type LocationMaxAggregateInputType = {
   name?: true
   description?: true
   address?: true
-  maxDaysInAdvance?: true
+  city?: true
+  phone?: true
+  isPublished?: true
   timezone?: true
+  currency?: true
   workStartHour?: true
   workEndHour?: true
-  constrainBuffersToWorkHours?: true
+  maxDaysInAdvance?: true
+  allowManualBooking?: true
+  allowDeposit?: true
+  depositPercent?: true
+  paymentMerchantToken?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -134,12 +173,19 @@ export type LocationCountAggregateInputType = {
   name?: true
   description?: true
   address?: true
-  siteConfig?: true
-  maxDaysInAdvance?: true
+  city?: true
+  phone?: true
+  images?: true
+  isPublished?: true
   timezone?: true
+  currency?: true
   workStartHour?: true
   workEndHour?: true
-  constrainBuffersToWorkHours?: true
+  maxDaysInAdvance?: true
+  allowManualBooking?: true
+  allowDeposit?: true
+  depositPercent?: true
+  paymentMerchantToken?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -237,12 +283,19 @@ export type LocationGroupByOutputType = {
   name: string
   description: string | null
   address: string | null
-  siteConfig: runtime.JsonValue | null
-  maxDaysInAdvance: number | null
+  city: string | null
+  phone: string | null
+  images: string[]
+  isPublished: boolean
   timezone: string
+  currency: string
   workStartHour: number
   workEndHour: number
-  constrainBuffersToWorkHours: boolean
+  maxDaysInAdvance: number
+  allowManualBooking: boolean
+  allowDeposit: boolean
+  depositPercent: number | null
+  paymentMerchantToken: string | null
   createdAt: Date
   updatedAt: Date
   _count: LocationCountAggregateOutputType | null
@@ -276,22 +329,29 @@ export type LocationWhereInput = {
   name?: Prisma.StringFilter<"Location"> | string
   description?: Prisma.StringNullableFilter<"Location"> | string | null
   address?: Prisma.StringNullableFilter<"Location"> | string | null
-  siteConfig?: Prisma.JsonNullableFilter<"Location">
-  maxDaysInAdvance?: Prisma.IntNullableFilter<"Location"> | number | null
+  city?: Prisma.StringNullableFilter<"Location"> | string | null
+  phone?: Prisma.StringNullableFilter<"Location"> | string | null
+  images?: Prisma.StringNullableListFilter<"Location">
+  isPublished?: Prisma.BoolFilter<"Location"> | boolean
   timezone?: Prisma.StringFilter<"Location"> | string
+  currency?: Prisma.StringFilter<"Location"> | string
   workStartHour?: Prisma.IntFilter<"Location"> | number
   workEndHour?: Prisma.IntFilter<"Location"> | number
-  constrainBuffersToWorkHours?: Prisma.BoolFilter<"Location"> | boolean
+  maxDaysInAdvance?: Prisma.IntFilter<"Location"> | number
+  allowManualBooking?: Prisma.BoolFilter<"Location"> | boolean
+  allowDeposit?: Prisma.BoolFilter<"Location"> | boolean
+  depositPercent?: Prisma.IntNullableFilter<"Location"> | number | null
+  paymentMerchantToken?: Prisma.StringNullableFilter<"Location"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Location"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Location"> | Date | string
   owner?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   accommodations?: Prisma.AccommodationListRelationFilter
   services?: Prisma.ServiceListRelationFilter
-  blockingRules?: Prisma.BlockingRuleListRelationFilter
-  dateBlocks?: Prisma.DateBlockListRelationFilter
-  orders?: Prisma.OrderListRelationFilter
   pricingTemplates?: Prisma.PricingTemplateListRelationFilter
-  staff?: Prisma.LocationStaffListRelationFilter
+  sharedAssets?: Prisma.SharedAssetListRelationFilter
+  discounts?: Prisma.DiscountRuleListRelationFilter
+  blackouts?: Prisma.BlackoutDateListRelationFilter
+  orders?: Prisma.OrderListRelationFilter
 }
 
 export type LocationOrderByWithRelationInput = {
@@ -300,22 +360,29 @@ export type LocationOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
-  siteConfig?: Prisma.SortOrderInput | Prisma.SortOrder
-  maxDaysInAdvance?: Prisma.SortOrderInput | Prisma.SortOrder
+  city?: Prisma.SortOrderInput | Prisma.SortOrder
+  phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  images?: Prisma.SortOrder
+  isPublished?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
   workStartHour?: Prisma.SortOrder
   workEndHour?: Prisma.SortOrder
-  constrainBuffersToWorkHours?: Prisma.SortOrder
+  maxDaysInAdvance?: Prisma.SortOrder
+  allowManualBooking?: Prisma.SortOrder
+  allowDeposit?: Prisma.SortOrder
+  depositPercent?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentMerchantToken?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   owner?: Prisma.UserOrderByWithRelationInput
   accommodations?: Prisma.AccommodationOrderByRelationAggregateInput
   services?: Prisma.ServiceOrderByRelationAggregateInput
-  blockingRules?: Prisma.BlockingRuleOrderByRelationAggregateInput
-  dateBlocks?: Prisma.DateBlockOrderByRelationAggregateInput
-  orders?: Prisma.OrderOrderByRelationAggregateInput
   pricingTemplates?: Prisma.PricingTemplateOrderByRelationAggregateInput
-  staff?: Prisma.LocationStaffOrderByRelationAggregateInput
+  sharedAssets?: Prisma.SharedAssetOrderByRelationAggregateInput
+  discounts?: Prisma.DiscountRuleOrderByRelationAggregateInput
+  blackouts?: Prisma.BlackoutDateOrderByRelationAggregateInput
+  orders?: Prisma.OrderOrderByRelationAggregateInput
 }
 
 export type LocationWhereUniqueInput = Prisma.AtLeast<{
@@ -327,22 +394,29 @@ export type LocationWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"Location"> | string
   description?: Prisma.StringNullableFilter<"Location"> | string | null
   address?: Prisma.StringNullableFilter<"Location"> | string | null
-  siteConfig?: Prisma.JsonNullableFilter<"Location">
-  maxDaysInAdvance?: Prisma.IntNullableFilter<"Location"> | number | null
+  city?: Prisma.StringNullableFilter<"Location"> | string | null
+  phone?: Prisma.StringNullableFilter<"Location"> | string | null
+  images?: Prisma.StringNullableListFilter<"Location">
+  isPublished?: Prisma.BoolFilter<"Location"> | boolean
   timezone?: Prisma.StringFilter<"Location"> | string
+  currency?: Prisma.StringFilter<"Location"> | string
   workStartHour?: Prisma.IntFilter<"Location"> | number
   workEndHour?: Prisma.IntFilter<"Location"> | number
-  constrainBuffersToWorkHours?: Prisma.BoolFilter<"Location"> | boolean
+  maxDaysInAdvance?: Prisma.IntFilter<"Location"> | number
+  allowManualBooking?: Prisma.BoolFilter<"Location"> | boolean
+  allowDeposit?: Prisma.BoolFilter<"Location"> | boolean
+  depositPercent?: Prisma.IntNullableFilter<"Location"> | number | null
+  paymentMerchantToken?: Prisma.StringNullableFilter<"Location"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Location"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Location"> | Date | string
   owner?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   accommodations?: Prisma.AccommodationListRelationFilter
   services?: Prisma.ServiceListRelationFilter
-  blockingRules?: Prisma.BlockingRuleListRelationFilter
-  dateBlocks?: Prisma.DateBlockListRelationFilter
-  orders?: Prisma.OrderListRelationFilter
   pricingTemplates?: Prisma.PricingTemplateListRelationFilter
-  staff?: Prisma.LocationStaffListRelationFilter
+  sharedAssets?: Prisma.SharedAssetListRelationFilter
+  discounts?: Prisma.DiscountRuleListRelationFilter
+  blackouts?: Prisma.BlackoutDateListRelationFilter
+  orders?: Prisma.OrderListRelationFilter
 }, "id">
 
 export type LocationOrderByWithAggregationInput = {
@@ -351,12 +425,19 @@ export type LocationOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
-  siteConfig?: Prisma.SortOrderInput | Prisma.SortOrder
-  maxDaysInAdvance?: Prisma.SortOrderInput | Prisma.SortOrder
+  city?: Prisma.SortOrderInput | Prisma.SortOrder
+  phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  images?: Prisma.SortOrder
+  isPublished?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
   workStartHour?: Prisma.SortOrder
   workEndHour?: Prisma.SortOrder
-  constrainBuffersToWorkHours?: Prisma.SortOrder
+  maxDaysInAdvance?: Prisma.SortOrder
+  allowManualBooking?: Prisma.SortOrder
+  allowDeposit?: Prisma.SortOrder
+  depositPercent?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentMerchantToken?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.LocationCountOrderByAggregateInput
@@ -375,12 +456,19 @@ export type LocationScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Location"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Location"> | string | null
   address?: Prisma.StringNullableWithAggregatesFilter<"Location"> | string | null
-  siteConfig?: Prisma.JsonNullableWithAggregatesFilter<"Location">
-  maxDaysInAdvance?: Prisma.IntNullableWithAggregatesFilter<"Location"> | number | null
+  city?: Prisma.StringNullableWithAggregatesFilter<"Location"> | string | null
+  phone?: Prisma.StringNullableWithAggregatesFilter<"Location"> | string | null
+  images?: Prisma.StringNullableListFilter<"Location">
+  isPublished?: Prisma.BoolWithAggregatesFilter<"Location"> | boolean
   timezone?: Prisma.StringWithAggregatesFilter<"Location"> | string
+  currency?: Prisma.StringWithAggregatesFilter<"Location"> | string
   workStartHour?: Prisma.IntWithAggregatesFilter<"Location"> | number
   workEndHour?: Prisma.IntWithAggregatesFilter<"Location"> | number
-  constrainBuffersToWorkHours?: Prisma.BoolWithAggregatesFilter<"Location"> | boolean
+  maxDaysInAdvance?: Prisma.IntWithAggregatesFilter<"Location"> | number
+  allowManualBooking?: Prisma.BoolWithAggregatesFilter<"Location"> | boolean
+  allowDeposit?: Prisma.BoolWithAggregatesFilter<"Location"> | boolean
+  depositPercent?: Prisma.IntNullableWithAggregatesFilter<"Location"> | number | null
+  paymentMerchantToken?: Prisma.StringNullableWithAggregatesFilter<"Location"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Location"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Location"> | Date | string
 }
@@ -390,22 +478,29 @@ export type LocationCreateInput = {
   name: string
   description?: string | null
   address?: string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: number | null
+  city?: string | null
+  phone?: string | null
+  images?: Prisma.LocationCreateimagesInput | string[]
+  isPublished?: boolean
   timezone?: string
+  currency?: string
   workStartHour?: number
   workEndHour?: number
-  constrainBuffersToWorkHours?: boolean
+  maxDaysInAdvance?: number
+  allowManualBooking?: boolean
+  allowDeposit?: boolean
+  depositPercent?: number | null
+  paymentMerchantToken?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutLocationsInput
   accommodations?: Prisma.AccommodationCreateNestedManyWithoutLocationInput
   services?: Prisma.ServiceCreateNestedManyWithoutLocationInput
-  blockingRules?: Prisma.BlockingRuleCreateNestedManyWithoutLocationInput
-  dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutLocationInput
-  orders?: Prisma.OrderCreateNestedManyWithoutLocationInput
   pricingTemplates?: Prisma.PricingTemplateCreateNestedManyWithoutLocationInput
-  staff?: Prisma.LocationStaffCreateNestedManyWithoutLocationInput
+  sharedAssets?: Prisma.SharedAssetCreateNestedManyWithoutLocationInput
+  discounts?: Prisma.DiscountRuleCreateNestedManyWithoutLocationInput
+  blackouts?: Prisma.BlackoutDateCreateNestedManyWithoutLocationInput
+  orders?: Prisma.OrderCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateInput = {
@@ -414,21 +509,28 @@ export type LocationUncheckedCreateInput = {
   name: string
   description?: string | null
   address?: string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: number | null
+  city?: string | null
+  phone?: string | null
+  images?: Prisma.LocationCreateimagesInput | string[]
+  isPublished?: boolean
   timezone?: string
+  currency?: string
   workStartHour?: number
   workEndHour?: number
-  constrainBuffersToWorkHours?: boolean
+  maxDaysInAdvance?: number
+  allowManualBooking?: boolean
+  allowDeposit?: boolean
+  depositPercent?: number | null
+  paymentMerchantToken?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   accommodations?: Prisma.AccommodationUncheckedCreateNestedManyWithoutLocationInput
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutLocationInput
-  blockingRules?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutLocationInput
-  dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutLocationInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutLocationInput
   pricingTemplates?: Prisma.PricingTemplateUncheckedCreateNestedManyWithoutLocationInput
-  staff?: Prisma.LocationStaffUncheckedCreateNestedManyWithoutLocationInput
+  sharedAssets?: Prisma.SharedAssetUncheckedCreateNestedManyWithoutLocationInput
+  discounts?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutLocationInput
+  blackouts?: Prisma.BlackoutDateUncheckedCreateNestedManyWithoutLocationInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUpdateInput = {
@@ -436,22 +538,29 @@ export type LocationUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.LocationUpdateimagesInput | string[]
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
-  constrainBuffersToWorkHours?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutLocationsNestedInput
   accommodations?: Prisma.AccommodationUpdateManyWithoutLocationNestedInput
   services?: Prisma.ServiceUpdateManyWithoutLocationNestedInput
-  blockingRules?: Prisma.BlockingRuleUpdateManyWithoutLocationNestedInput
-  dateBlocks?: Prisma.DateBlockUpdateManyWithoutLocationNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutLocationNestedInput
   pricingTemplates?: Prisma.PricingTemplateUpdateManyWithoutLocationNestedInput
-  staff?: Prisma.LocationStaffUpdateManyWithoutLocationNestedInput
+  sharedAssets?: Prisma.SharedAssetUpdateManyWithoutLocationNestedInput
+  discounts?: Prisma.DiscountRuleUpdateManyWithoutLocationNestedInput
+  blackouts?: Prisma.BlackoutDateUpdateManyWithoutLocationNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateInput = {
@@ -460,21 +569,28 @@ export type LocationUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.LocationUpdateimagesInput | string[]
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
-  constrainBuffersToWorkHours?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accommodations?: Prisma.AccommodationUncheckedUpdateManyWithoutLocationNestedInput
   services?: Prisma.ServiceUncheckedUpdateManyWithoutLocationNestedInput
-  blockingRules?: Prisma.BlockingRuleUncheckedUpdateManyWithoutLocationNestedInput
-  dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutLocationNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutLocationNestedInput
   pricingTemplates?: Prisma.PricingTemplateUncheckedUpdateManyWithoutLocationNestedInput
-  staff?: Prisma.LocationStaffUncheckedUpdateManyWithoutLocationNestedInput
+  sharedAssets?: Prisma.SharedAssetUncheckedUpdateManyWithoutLocationNestedInput
+  discounts?: Prisma.DiscountRuleUncheckedUpdateManyWithoutLocationNestedInput
+  blackouts?: Prisma.BlackoutDateUncheckedUpdateManyWithoutLocationNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateManyInput = {
@@ -483,12 +599,19 @@ export type LocationCreateManyInput = {
   name: string
   description?: string | null
   address?: string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: number | null
+  city?: string | null
+  phone?: string | null
+  images?: Prisma.LocationCreateimagesInput | string[]
+  isPublished?: boolean
   timezone?: string
+  currency?: string
   workStartHour?: number
   workEndHour?: number
-  constrainBuffersToWorkHours?: boolean
+  maxDaysInAdvance?: number
+  allowManualBooking?: boolean
+  allowDeposit?: boolean
+  depositPercent?: number | null
+  paymentMerchantToken?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -498,12 +621,19 @@ export type LocationUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.LocationUpdateimagesInput | string[]
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
-  constrainBuffersToWorkHours?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -514,12 +644,19 @@ export type LocationUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.LocationUpdateimagesInput | string[]
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
-  constrainBuffersToWorkHours?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -534,26 +671,42 @@ export type LocationOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type StringNullableListFilter<$PrismaModel = never> = {
+  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
+}
+
 export type LocationCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
   address?: Prisma.SortOrder
-  siteConfig?: Prisma.SortOrder
-  maxDaysInAdvance?: Prisma.SortOrder
+  city?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
+  images?: Prisma.SortOrder
+  isPublished?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
   workStartHour?: Prisma.SortOrder
   workEndHour?: Prisma.SortOrder
-  constrainBuffersToWorkHours?: Prisma.SortOrder
+  maxDaysInAdvance?: Prisma.SortOrder
+  allowManualBooking?: Prisma.SortOrder
+  allowDeposit?: Prisma.SortOrder
+  depositPercent?: Prisma.SortOrder
+  paymentMerchantToken?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type LocationAvgOrderByAggregateInput = {
-  maxDaysInAdvance?: Prisma.SortOrder
   workStartHour?: Prisma.SortOrder
   workEndHour?: Prisma.SortOrder
+  maxDaysInAdvance?: Prisma.SortOrder
+  depositPercent?: Prisma.SortOrder
 }
 
 export type LocationMaxOrderByAggregateInput = {
@@ -562,11 +715,18 @@ export type LocationMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
   address?: Prisma.SortOrder
-  maxDaysInAdvance?: Prisma.SortOrder
+  city?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
+  isPublished?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
   workStartHour?: Prisma.SortOrder
   workEndHour?: Prisma.SortOrder
-  constrainBuffersToWorkHours?: Prisma.SortOrder
+  maxDaysInAdvance?: Prisma.SortOrder
+  allowManualBooking?: Prisma.SortOrder
+  allowDeposit?: Prisma.SortOrder
+  depositPercent?: Prisma.SortOrder
+  paymentMerchantToken?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -577,19 +737,27 @@ export type LocationMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
   address?: Prisma.SortOrder
-  maxDaysInAdvance?: Prisma.SortOrder
+  city?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
+  isPublished?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
+  currency?: Prisma.SortOrder
   workStartHour?: Prisma.SortOrder
   workEndHour?: Prisma.SortOrder
-  constrainBuffersToWorkHours?: Prisma.SortOrder
+  maxDaysInAdvance?: Prisma.SortOrder
+  allowManualBooking?: Prisma.SortOrder
+  allowDeposit?: Prisma.SortOrder
+  depositPercent?: Prisma.SortOrder
+  paymentMerchantToken?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type LocationSumOrderByAggregateInput = {
-  maxDaysInAdvance?: Prisma.SortOrder
   workStartHour?: Prisma.SortOrder
   workEndHour?: Prisma.SortOrder
+  maxDaysInAdvance?: Prisma.SortOrder
+  depositPercent?: Prisma.SortOrder
 }
 
 export type LocationScalarRelationFilter = {
@@ -639,12 +807,17 @@ export type LocationUncheckedUpdateManyWithoutOwnerNestedInput = {
   deleteMany?: Prisma.LocationScalarWhereInput | Prisma.LocationScalarWhereInput[]
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
+export type LocationCreateimagesInput = {
+  set: string[]
+}
+
+export type LocationUpdateimagesInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
 }
 
 export type IntFieldUpdateOperationsInput = {
@@ -655,22 +828,40 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
-export type LocationCreateNestedOneWithoutStaffInput = {
-  create?: Prisma.XOR<Prisma.LocationCreateWithoutStaffInput, Prisma.LocationUncheckedCreateWithoutStaffInput>
-  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutStaffInput
+export type LocationCreateNestedOneWithoutSharedAssetsInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutSharedAssetsInput, Prisma.LocationUncheckedCreateWithoutSharedAssetsInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutSharedAssetsInput
   connect?: Prisma.LocationWhereUniqueInput
 }
 
-export type LocationUpdateOneRequiredWithoutStaffNestedInput = {
-  create?: Prisma.XOR<Prisma.LocationCreateWithoutStaffInput, Prisma.LocationUncheckedCreateWithoutStaffInput>
-  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutStaffInput
-  upsert?: Prisma.LocationUpsertWithoutStaffInput
+export type LocationUpdateOneRequiredWithoutSharedAssetsNestedInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutSharedAssetsInput, Prisma.LocationUncheckedCreateWithoutSharedAssetsInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutSharedAssetsInput
+  upsert?: Prisma.LocationUpsertWithoutSharedAssetsInput
   connect?: Prisma.LocationWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.LocationUpdateToOneWithWhereWithoutStaffInput, Prisma.LocationUpdateWithoutStaffInput>, Prisma.LocationUncheckedUpdateWithoutStaffInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LocationUpdateToOneWithWhereWithoutSharedAssetsInput, Prisma.LocationUpdateWithoutSharedAssetsInput>, Prisma.LocationUncheckedUpdateWithoutSharedAssetsInput>
+}
+
+export type LocationCreateNestedOneWithoutPricingTemplatesInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutPricingTemplatesInput, Prisma.LocationUncheckedCreateWithoutPricingTemplatesInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutPricingTemplatesInput
+  connect?: Prisma.LocationWhereUniqueInput
+}
+
+export type LocationUpdateOneRequiredWithoutPricingTemplatesNestedInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutPricingTemplatesInput, Prisma.LocationUncheckedCreateWithoutPricingTemplatesInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutPricingTemplatesInput
+  upsert?: Prisma.LocationUpsertWithoutPricingTemplatesInput
+  connect?: Prisma.LocationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LocationUpdateToOneWithWhereWithoutPricingTemplatesInput, Prisma.LocationUpdateWithoutPricingTemplatesInput>, Prisma.LocationUncheckedUpdateWithoutPricingTemplatesInput>
 }
 
 export type LocationCreateNestedOneWithoutAccommodationsInput = {
@@ -701,18 +892,32 @@ export type LocationUpdateOneRequiredWithoutServicesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LocationUpdateToOneWithWhereWithoutServicesInput, Prisma.LocationUpdateWithoutServicesInput>, Prisma.LocationUncheckedUpdateWithoutServicesInput>
 }
 
-export type LocationCreateNestedOneWithoutBlockingRulesInput = {
-  create?: Prisma.XOR<Prisma.LocationCreateWithoutBlockingRulesInput, Prisma.LocationUncheckedCreateWithoutBlockingRulesInput>
-  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutBlockingRulesInput
+export type LocationCreateNestedOneWithoutDiscountsInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutDiscountsInput, Prisma.LocationUncheckedCreateWithoutDiscountsInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutDiscountsInput
   connect?: Prisma.LocationWhereUniqueInput
 }
 
-export type LocationUpdateOneRequiredWithoutBlockingRulesNestedInput = {
-  create?: Prisma.XOR<Prisma.LocationCreateWithoutBlockingRulesInput, Prisma.LocationUncheckedCreateWithoutBlockingRulesInput>
-  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutBlockingRulesInput
-  upsert?: Prisma.LocationUpsertWithoutBlockingRulesInput
+export type LocationUpdateOneRequiredWithoutDiscountsNestedInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutDiscountsInput, Prisma.LocationUncheckedCreateWithoutDiscountsInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutDiscountsInput
+  upsert?: Prisma.LocationUpsertWithoutDiscountsInput
   connect?: Prisma.LocationWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.LocationUpdateToOneWithWhereWithoutBlockingRulesInput, Prisma.LocationUpdateWithoutBlockingRulesInput>, Prisma.LocationUncheckedUpdateWithoutBlockingRulesInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LocationUpdateToOneWithWhereWithoutDiscountsInput, Prisma.LocationUpdateWithoutDiscountsInput>, Prisma.LocationUncheckedUpdateWithoutDiscountsInput>
+}
+
+export type LocationCreateNestedOneWithoutBlackoutsInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutBlackoutsInput, Prisma.LocationUncheckedCreateWithoutBlackoutsInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutBlackoutsInput
+  connect?: Prisma.LocationWhereUniqueInput
+}
+
+export type LocationUpdateOneRequiredWithoutBlackoutsNestedInput = {
+  create?: Prisma.XOR<Prisma.LocationCreateWithoutBlackoutsInput, Prisma.LocationUncheckedCreateWithoutBlackoutsInput>
+  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutBlackoutsInput
+  upsert?: Prisma.LocationUpsertWithoutBlackoutsInput
+  connect?: Prisma.LocationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LocationUpdateToOneWithWhereWithoutBlackoutsInput, Prisma.LocationUpdateWithoutBlackoutsInput>, Prisma.LocationUncheckedUpdateWithoutBlackoutsInput>
 }
 
 export type LocationCreateNestedOneWithoutOrdersInput = {
@@ -729,54 +934,33 @@ export type LocationUpdateOneRequiredWithoutOrdersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LocationUpdateToOneWithWhereWithoutOrdersInput, Prisma.LocationUpdateWithoutOrdersInput>, Prisma.LocationUncheckedUpdateWithoutOrdersInput>
 }
 
-export type LocationCreateNestedOneWithoutPricingTemplatesInput = {
-  create?: Prisma.XOR<Prisma.LocationCreateWithoutPricingTemplatesInput, Prisma.LocationUncheckedCreateWithoutPricingTemplatesInput>
-  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutPricingTemplatesInput
-  connect?: Prisma.LocationWhereUniqueInput
-}
-
-export type LocationUpdateOneRequiredWithoutPricingTemplatesNestedInput = {
-  create?: Prisma.XOR<Prisma.LocationCreateWithoutPricingTemplatesInput, Prisma.LocationUncheckedCreateWithoutPricingTemplatesInput>
-  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutPricingTemplatesInput
-  upsert?: Prisma.LocationUpsertWithoutPricingTemplatesInput
-  connect?: Prisma.LocationWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.LocationUpdateToOneWithWhereWithoutPricingTemplatesInput, Prisma.LocationUpdateWithoutPricingTemplatesInput>, Prisma.LocationUncheckedUpdateWithoutPricingTemplatesInput>
-}
-
-export type LocationCreateNestedOneWithoutDateBlocksInput = {
-  create?: Prisma.XOR<Prisma.LocationCreateWithoutDateBlocksInput, Prisma.LocationUncheckedCreateWithoutDateBlocksInput>
-  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutDateBlocksInput
-  connect?: Prisma.LocationWhereUniqueInput
-}
-
-export type LocationUpdateOneRequiredWithoutDateBlocksNestedInput = {
-  create?: Prisma.XOR<Prisma.LocationCreateWithoutDateBlocksInput, Prisma.LocationUncheckedCreateWithoutDateBlocksInput>
-  connectOrCreate?: Prisma.LocationCreateOrConnectWithoutDateBlocksInput
-  upsert?: Prisma.LocationUpsertWithoutDateBlocksInput
-  connect?: Prisma.LocationWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.LocationUpdateToOneWithWhereWithoutDateBlocksInput, Prisma.LocationUpdateWithoutDateBlocksInput>, Prisma.LocationUncheckedUpdateWithoutDateBlocksInput>
-}
-
 export type LocationCreateWithoutOwnerInput = {
   id?: string
   name: string
   description?: string | null
   address?: string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: number | null
+  city?: string | null
+  phone?: string | null
+  images?: Prisma.LocationCreateimagesInput | string[]
+  isPublished?: boolean
   timezone?: string
+  currency?: string
   workStartHour?: number
   workEndHour?: number
-  constrainBuffersToWorkHours?: boolean
+  maxDaysInAdvance?: number
+  allowManualBooking?: boolean
+  allowDeposit?: boolean
+  depositPercent?: number | null
+  paymentMerchantToken?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   accommodations?: Prisma.AccommodationCreateNestedManyWithoutLocationInput
   services?: Prisma.ServiceCreateNestedManyWithoutLocationInput
-  blockingRules?: Prisma.BlockingRuleCreateNestedManyWithoutLocationInput
-  dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutLocationInput
-  orders?: Prisma.OrderCreateNestedManyWithoutLocationInput
   pricingTemplates?: Prisma.PricingTemplateCreateNestedManyWithoutLocationInput
-  staff?: Prisma.LocationStaffCreateNestedManyWithoutLocationInput
+  sharedAssets?: Prisma.SharedAssetCreateNestedManyWithoutLocationInput
+  discounts?: Prisma.DiscountRuleCreateNestedManyWithoutLocationInput
+  blackouts?: Prisma.BlackoutDateCreateNestedManyWithoutLocationInput
+  orders?: Prisma.OrderCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutOwnerInput = {
@@ -784,21 +968,28 @@ export type LocationUncheckedCreateWithoutOwnerInput = {
   name: string
   description?: string | null
   address?: string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: number | null
+  city?: string | null
+  phone?: string | null
+  images?: Prisma.LocationCreateimagesInput | string[]
+  isPublished?: boolean
   timezone?: string
+  currency?: string
   workStartHour?: number
   workEndHour?: number
-  constrainBuffersToWorkHours?: boolean
+  maxDaysInAdvance?: number
+  allowManualBooking?: boolean
+  allowDeposit?: boolean
+  depositPercent?: number | null
+  paymentMerchantToken?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   accommodations?: Prisma.AccommodationUncheckedCreateNestedManyWithoutLocationInput
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutLocationInput
-  blockingRules?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutLocationInput
-  dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutLocationInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutLocationInput
   pricingTemplates?: Prisma.PricingTemplateUncheckedCreateNestedManyWithoutLocationInput
-  staff?: Prisma.LocationStaffUncheckedCreateNestedManyWithoutLocationInput
+  sharedAssets?: Prisma.SharedAssetUncheckedCreateNestedManyWithoutLocationInput
+  discounts?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutLocationInput
+  blackouts?: Prisma.BlackoutDateUncheckedCreateNestedManyWithoutLocationInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutOwnerInput = {
@@ -836,534 +1027,153 @@ export type LocationScalarWhereInput = {
   name?: Prisma.StringFilter<"Location"> | string
   description?: Prisma.StringNullableFilter<"Location"> | string | null
   address?: Prisma.StringNullableFilter<"Location"> | string | null
-  siteConfig?: Prisma.JsonNullableFilter<"Location">
-  maxDaysInAdvance?: Prisma.IntNullableFilter<"Location"> | number | null
+  city?: Prisma.StringNullableFilter<"Location"> | string | null
+  phone?: Prisma.StringNullableFilter<"Location"> | string | null
+  images?: Prisma.StringNullableListFilter<"Location">
+  isPublished?: Prisma.BoolFilter<"Location"> | boolean
   timezone?: Prisma.StringFilter<"Location"> | string
+  currency?: Prisma.StringFilter<"Location"> | string
   workStartHour?: Prisma.IntFilter<"Location"> | number
   workEndHour?: Prisma.IntFilter<"Location"> | number
-  constrainBuffersToWorkHours?: Prisma.BoolFilter<"Location"> | boolean
+  maxDaysInAdvance?: Prisma.IntFilter<"Location"> | number
+  allowManualBooking?: Prisma.BoolFilter<"Location"> | boolean
+  allowDeposit?: Prisma.BoolFilter<"Location"> | boolean
+  depositPercent?: Prisma.IntNullableFilter<"Location"> | number | null
+  paymentMerchantToken?: Prisma.StringNullableFilter<"Location"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Location"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Location"> | Date | string
 }
 
-export type LocationCreateWithoutStaffInput = {
+export type LocationCreateWithoutSharedAssetsInput = {
   id?: string
   name: string
   description?: string | null
   address?: string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: number | null
+  city?: string | null
+  phone?: string | null
+  images?: Prisma.LocationCreateimagesInput | string[]
+  isPublished?: boolean
   timezone?: string
+  currency?: string
   workStartHour?: number
   workEndHour?: number
-  constrainBuffersToWorkHours?: boolean
+  maxDaysInAdvance?: number
+  allowManualBooking?: boolean
+  allowDeposit?: boolean
+  depositPercent?: number | null
+  paymentMerchantToken?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutLocationsInput
   accommodations?: Prisma.AccommodationCreateNestedManyWithoutLocationInput
   services?: Prisma.ServiceCreateNestedManyWithoutLocationInput
-  blockingRules?: Prisma.BlockingRuleCreateNestedManyWithoutLocationInput
-  dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutLocationInput
-  orders?: Prisma.OrderCreateNestedManyWithoutLocationInput
   pricingTemplates?: Prisma.PricingTemplateCreateNestedManyWithoutLocationInput
+  discounts?: Prisma.DiscountRuleCreateNestedManyWithoutLocationInput
+  blackouts?: Prisma.BlackoutDateCreateNestedManyWithoutLocationInput
+  orders?: Prisma.OrderCreateNestedManyWithoutLocationInput
 }
 
-export type LocationUncheckedCreateWithoutStaffInput = {
+export type LocationUncheckedCreateWithoutSharedAssetsInput = {
   id?: string
   ownerId: string
   name: string
   description?: string | null
   address?: string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: number | null
+  city?: string | null
+  phone?: string | null
+  images?: Prisma.LocationCreateimagesInput | string[]
+  isPublished?: boolean
   timezone?: string
+  currency?: string
   workStartHour?: number
   workEndHour?: number
-  constrainBuffersToWorkHours?: boolean
+  maxDaysInAdvance?: number
+  allowManualBooking?: boolean
+  allowDeposit?: boolean
+  depositPercent?: number | null
+  paymentMerchantToken?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   accommodations?: Prisma.AccommodationUncheckedCreateNestedManyWithoutLocationInput
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutLocationInput
-  blockingRules?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutLocationInput
-  dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutLocationInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutLocationInput
   pricingTemplates?: Prisma.PricingTemplateUncheckedCreateNestedManyWithoutLocationInput
+  discounts?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutLocationInput
+  blackouts?: Prisma.BlackoutDateUncheckedCreateNestedManyWithoutLocationInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutLocationInput
 }
 
-export type LocationCreateOrConnectWithoutStaffInput = {
+export type LocationCreateOrConnectWithoutSharedAssetsInput = {
   where: Prisma.LocationWhereUniqueInput
-  create: Prisma.XOR<Prisma.LocationCreateWithoutStaffInput, Prisma.LocationUncheckedCreateWithoutStaffInput>
+  create: Prisma.XOR<Prisma.LocationCreateWithoutSharedAssetsInput, Prisma.LocationUncheckedCreateWithoutSharedAssetsInput>
 }
 
-export type LocationUpsertWithoutStaffInput = {
-  update: Prisma.XOR<Prisma.LocationUpdateWithoutStaffInput, Prisma.LocationUncheckedUpdateWithoutStaffInput>
-  create: Prisma.XOR<Prisma.LocationCreateWithoutStaffInput, Prisma.LocationUncheckedCreateWithoutStaffInput>
+export type LocationUpsertWithoutSharedAssetsInput = {
+  update: Prisma.XOR<Prisma.LocationUpdateWithoutSharedAssetsInput, Prisma.LocationUncheckedUpdateWithoutSharedAssetsInput>
+  create: Prisma.XOR<Prisma.LocationCreateWithoutSharedAssetsInput, Prisma.LocationUncheckedCreateWithoutSharedAssetsInput>
   where?: Prisma.LocationWhereInput
 }
 
-export type LocationUpdateToOneWithWhereWithoutStaffInput = {
+export type LocationUpdateToOneWithWhereWithoutSharedAssetsInput = {
   where?: Prisma.LocationWhereInput
-  data: Prisma.XOR<Prisma.LocationUpdateWithoutStaffInput, Prisma.LocationUncheckedUpdateWithoutStaffInput>
+  data: Prisma.XOR<Prisma.LocationUpdateWithoutSharedAssetsInput, Prisma.LocationUncheckedUpdateWithoutSharedAssetsInput>
 }
 
-export type LocationUpdateWithoutStaffInput = {
+export type LocationUpdateWithoutSharedAssetsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.LocationUpdateimagesInput | string[]
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
-  constrainBuffersToWorkHours?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutLocationsNestedInput
   accommodations?: Prisma.AccommodationUpdateManyWithoutLocationNestedInput
   services?: Prisma.ServiceUpdateManyWithoutLocationNestedInput
-  blockingRules?: Prisma.BlockingRuleUpdateManyWithoutLocationNestedInput
-  dateBlocks?: Prisma.DateBlockUpdateManyWithoutLocationNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutLocationNestedInput
   pricingTemplates?: Prisma.PricingTemplateUpdateManyWithoutLocationNestedInput
+  discounts?: Prisma.DiscountRuleUpdateManyWithoutLocationNestedInput
+  blackouts?: Prisma.BlackoutDateUpdateManyWithoutLocationNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutLocationNestedInput
 }
 
-export type LocationUncheckedUpdateWithoutStaffInput = {
+export type LocationUncheckedUpdateWithoutSharedAssetsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.LocationUpdateimagesInput | string[]
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
-  constrainBuffersToWorkHours?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accommodations?: Prisma.AccommodationUncheckedUpdateManyWithoutLocationNestedInput
   services?: Prisma.ServiceUncheckedUpdateManyWithoutLocationNestedInput
-  blockingRules?: Prisma.BlockingRuleUncheckedUpdateManyWithoutLocationNestedInput
-  dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutLocationNestedInput
+  pricingTemplates?: Prisma.PricingTemplateUncheckedUpdateManyWithoutLocationNestedInput
+  discounts?: Prisma.DiscountRuleUncheckedUpdateManyWithoutLocationNestedInput
+  blackouts?: Prisma.BlackoutDateUncheckedUpdateManyWithoutLocationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutLocationNestedInput
-  pricingTemplates?: Prisma.PricingTemplateUncheckedUpdateManyWithoutLocationNestedInput
-}
-
-export type LocationCreateWithoutAccommodationsInput = {
-  id?: string
-  name: string
-  description?: string | null
-  address?: string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: number | null
-  timezone?: string
-  workStartHour?: number
-  workEndHour?: number
-  constrainBuffersToWorkHours?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  owner: Prisma.UserCreateNestedOneWithoutLocationsInput
-  services?: Prisma.ServiceCreateNestedManyWithoutLocationInput
-  blockingRules?: Prisma.BlockingRuleCreateNestedManyWithoutLocationInput
-  dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutLocationInput
-  orders?: Prisma.OrderCreateNestedManyWithoutLocationInput
-  pricingTemplates?: Prisma.PricingTemplateCreateNestedManyWithoutLocationInput
-  staff?: Prisma.LocationStaffCreateNestedManyWithoutLocationInput
-}
-
-export type LocationUncheckedCreateWithoutAccommodationsInput = {
-  id?: string
-  ownerId: string
-  name: string
-  description?: string | null
-  address?: string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: number | null
-  timezone?: string
-  workStartHour?: number
-  workEndHour?: number
-  constrainBuffersToWorkHours?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  services?: Prisma.ServiceUncheckedCreateNestedManyWithoutLocationInput
-  blockingRules?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutLocationInput
-  dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutLocationInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutLocationInput
-  pricingTemplates?: Prisma.PricingTemplateUncheckedCreateNestedManyWithoutLocationInput
-  staff?: Prisma.LocationStaffUncheckedCreateNestedManyWithoutLocationInput
-}
-
-export type LocationCreateOrConnectWithoutAccommodationsInput = {
-  where: Prisma.LocationWhereUniqueInput
-  create: Prisma.XOR<Prisma.LocationCreateWithoutAccommodationsInput, Prisma.LocationUncheckedCreateWithoutAccommodationsInput>
-}
-
-export type LocationUpsertWithoutAccommodationsInput = {
-  update: Prisma.XOR<Prisma.LocationUpdateWithoutAccommodationsInput, Prisma.LocationUncheckedUpdateWithoutAccommodationsInput>
-  create: Prisma.XOR<Prisma.LocationCreateWithoutAccommodationsInput, Prisma.LocationUncheckedCreateWithoutAccommodationsInput>
-  where?: Prisma.LocationWhereInput
-}
-
-export type LocationUpdateToOneWithWhereWithoutAccommodationsInput = {
-  where?: Prisma.LocationWhereInput
-  data: Prisma.XOR<Prisma.LocationUpdateWithoutAccommodationsInput, Prisma.LocationUncheckedUpdateWithoutAccommodationsInput>
-}
-
-export type LocationUpdateWithoutAccommodationsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
-  workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
-  constrainBuffersToWorkHours?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  owner?: Prisma.UserUpdateOneRequiredWithoutLocationsNestedInput
-  services?: Prisma.ServiceUpdateManyWithoutLocationNestedInput
-  blockingRules?: Prisma.BlockingRuleUpdateManyWithoutLocationNestedInput
-  dateBlocks?: Prisma.DateBlockUpdateManyWithoutLocationNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutLocationNestedInput
-  pricingTemplates?: Prisma.PricingTemplateUpdateManyWithoutLocationNestedInput
-  staff?: Prisma.LocationStaffUpdateManyWithoutLocationNestedInput
-}
-
-export type LocationUncheckedUpdateWithoutAccommodationsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
-  workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
-  constrainBuffersToWorkHours?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  services?: Prisma.ServiceUncheckedUpdateManyWithoutLocationNestedInput
-  blockingRules?: Prisma.BlockingRuleUncheckedUpdateManyWithoutLocationNestedInput
-  dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutLocationNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutLocationNestedInput
-  pricingTemplates?: Prisma.PricingTemplateUncheckedUpdateManyWithoutLocationNestedInput
-  staff?: Prisma.LocationStaffUncheckedUpdateManyWithoutLocationNestedInput
-}
-
-export type LocationCreateWithoutServicesInput = {
-  id?: string
-  name: string
-  description?: string | null
-  address?: string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: number | null
-  timezone?: string
-  workStartHour?: number
-  workEndHour?: number
-  constrainBuffersToWorkHours?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  owner: Prisma.UserCreateNestedOneWithoutLocationsInput
-  accommodations?: Prisma.AccommodationCreateNestedManyWithoutLocationInput
-  blockingRules?: Prisma.BlockingRuleCreateNestedManyWithoutLocationInput
-  dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutLocationInput
-  orders?: Prisma.OrderCreateNestedManyWithoutLocationInput
-  pricingTemplates?: Prisma.PricingTemplateCreateNestedManyWithoutLocationInput
-  staff?: Prisma.LocationStaffCreateNestedManyWithoutLocationInput
-}
-
-export type LocationUncheckedCreateWithoutServicesInput = {
-  id?: string
-  ownerId: string
-  name: string
-  description?: string | null
-  address?: string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: number | null
-  timezone?: string
-  workStartHour?: number
-  workEndHour?: number
-  constrainBuffersToWorkHours?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  accommodations?: Prisma.AccommodationUncheckedCreateNestedManyWithoutLocationInput
-  blockingRules?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutLocationInput
-  dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutLocationInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutLocationInput
-  pricingTemplates?: Prisma.PricingTemplateUncheckedCreateNestedManyWithoutLocationInput
-  staff?: Prisma.LocationStaffUncheckedCreateNestedManyWithoutLocationInput
-}
-
-export type LocationCreateOrConnectWithoutServicesInput = {
-  where: Prisma.LocationWhereUniqueInput
-  create: Prisma.XOR<Prisma.LocationCreateWithoutServicesInput, Prisma.LocationUncheckedCreateWithoutServicesInput>
-}
-
-export type LocationUpsertWithoutServicesInput = {
-  update: Prisma.XOR<Prisma.LocationUpdateWithoutServicesInput, Prisma.LocationUncheckedUpdateWithoutServicesInput>
-  create: Prisma.XOR<Prisma.LocationCreateWithoutServicesInput, Prisma.LocationUncheckedCreateWithoutServicesInput>
-  where?: Prisma.LocationWhereInput
-}
-
-export type LocationUpdateToOneWithWhereWithoutServicesInput = {
-  where?: Prisma.LocationWhereInput
-  data: Prisma.XOR<Prisma.LocationUpdateWithoutServicesInput, Prisma.LocationUncheckedUpdateWithoutServicesInput>
-}
-
-export type LocationUpdateWithoutServicesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
-  workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
-  constrainBuffersToWorkHours?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  owner?: Prisma.UserUpdateOneRequiredWithoutLocationsNestedInput
-  accommodations?: Prisma.AccommodationUpdateManyWithoutLocationNestedInput
-  blockingRules?: Prisma.BlockingRuleUpdateManyWithoutLocationNestedInput
-  dateBlocks?: Prisma.DateBlockUpdateManyWithoutLocationNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutLocationNestedInput
-  pricingTemplates?: Prisma.PricingTemplateUpdateManyWithoutLocationNestedInput
-  staff?: Prisma.LocationStaffUpdateManyWithoutLocationNestedInput
-}
-
-export type LocationUncheckedUpdateWithoutServicesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
-  workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
-  constrainBuffersToWorkHours?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  accommodations?: Prisma.AccommodationUncheckedUpdateManyWithoutLocationNestedInput
-  blockingRules?: Prisma.BlockingRuleUncheckedUpdateManyWithoutLocationNestedInput
-  dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutLocationNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutLocationNestedInput
-  pricingTemplates?: Prisma.PricingTemplateUncheckedUpdateManyWithoutLocationNestedInput
-  staff?: Prisma.LocationStaffUncheckedUpdateManyWithoutLocationNestedInput
-}
-
-export type LocationCreateWithoutBlockingRulesInput = {
-  id?: string
-  name: string
-  description?: string | null
-  address?: string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: number | null
-  timezone?: string
-  workStartHour?: number
-  workEndHour?: number
-  constrainBuffersToWorkHours?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  owner: Prisma.UserCreateNestedOneWithoutLocationsInput
-  accommodations?: Prisma.AccommodationCreateNestedManyWithoutLocationInput
-  services?: Prisma.ServiceCreateNestedManyWithoutLocationInput
-  dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutLocationInput
-  orders?: Prisma.OrderCreateNestedManyWithoutLocationInput
-  pricingTemplates?: Prisma.PricingTemplateCreateNestedManyWithoutLocationInput
-  staff?: Prisma.LocationStaffCreateNestedManyWithoutLocationInput
-}
-
-export type LocationUncheckedCreateWithoutBlockingRulesInput = {
-  id?: string
-  ownerId: string
-  name: string
-  description?: string | null
-  address?: string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: number | null
-  timezone?: string
-  workStartHour?: number
-  workEndHour?: number
-  constrainBuffersToWorkHours?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  accommodations?: Prisma.AccommodationUncheckedCreateNestedManyWithoutLocationInput
-  services?: Prisma.ServiceUncheckedCreateNestedManyWithoutLocationInput
-  dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutLocationInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutLocationInput
-  pricingTemplates?: Prisma.PricingTemplateUncheckedCreateNestedManyWithoutLocationInput
-  staff?: Prisma.LocationStaffUncheckedCreateNestedManyWithoutLocationInput
-}
-
-export type LocationCreateOrConnectWithoutBlockingRulesInput = {
-  where: Prisma.LocationWhereUniqueInput
-  create: Prisma.XOR<Prisma.LocationCreateWithoutBlockingRulesInput, Prisma.LocationUncheckedCreateWithoutBlockingRulesInput>
-}
-
-export type LocationUpsertWithoutBlockingRulesInput = {
-  update: Prisma.XOR<Prisma.LocationUpdateWithoutBlockingRulesInput, Prisma.LocationUncheckedUpdateWithoutBlockingRulesInput>
-  create: Prisma.XOR<Prisma.LocationCreateWithoutBlockingRulesInput, Prisma.LocationUncheckedCreateWithoutBlockingRulesInput>
-  where?: Prisma.LocationWhereInput
-}
-
-export type LocationUpdateToOneWithWhereWithoutBlockingRulesInput = {
-  where?: Prisma.LocationWhereInput
-  data: Prisma.XOR<Prisma.LocationUpdateWithoutBlockingRulesInput, Prisma.LocationUncheckedUpdateWithoutBlockingRulesInput>
-}
-
-export type LocationUpdateWithoutBlockingRulesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
-  workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
-  constrainBuffersToWorkHours?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  owner?: Prisma.UserUpdateOneRequiredWithoutLocationsNestedInput
-  accommodations?: Prisma.AccommodationUpdateManyWithoutLocationNestedInput
-  services?: Prisma.ServiceUpdateManyWithoutLocationNestedInput
-  dateBlocks?: Prisma.DateBlockUpdateManyWithoutLocationNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutLocationNestedInput
-  pricingTemplates?: Prisma.PricingTemplateUpdateManyWithoutLocationNestedInput
-  staff?: Prisma.LocationStaffUpdateManyWithoutLocationNestedInput
-}
-
-export type LocationUncheckedUpdateWithoutBlockingRulesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
-  workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
-  constrainBuffersToWorkHours?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  accommodations?: Prisma.AccommodationUncheckedUpdateManyWithoutLocationNestedInput
-  services?: Prisma.ServiceUncheckedUpdateManyWithoutLocationNestedInput
-  dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutLocationNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutLocationNestedInput
-  pricingTemplates?: Prisma.PricingTemplateUncheckedUpdateManyWithoutLocationNestedInput
-  staff?: Prisma.LocationStaffUncheckedUpdateManyWithoutLocationNestedInput
-}
-
-export type LocationCreateWithoutOrdersInput = {
-  id?: string
-  name: string
-  description?: string | null
-  address?: string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: number | null
-  timezone?: string
-  workStartHour?: number
-  workEndHour?: number
-  constrainBuffersToWorkHours?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  owner: Prisma.UserCreateNestedOneWithoutLocationsInput
-  accommodations?: Prisma.AccommodationCreateNestedManyWithoutLocationInput
-  services?: Prisma.ServiceCreateNestedManyWithoutLocationInput
-  blockingRules?: Prisma.BlockingRuleCreateNestedManyWithoutLocationInput
-  dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutLocationInput
-  pricingTemplates?: Prisma.PricingTemplateCreateNestedManyWithoutLocationInput
-  staff?: Prisma.LocationStaffCreateNestedManyWithoutLocationInput
-}
-
-export type LocationUncheckedCreateWithoutOrdersInput = {
-  id?: string
-  ownerId: string
-  name: string
-  description?: string | null
-  address?: string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: number | null
-  timezone?: string
-  workStartHour?: number
-  workEndHour?: number
-  constrainBuffersToWorkHours?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  accommodations?: Prisma.AccommodationUncheckedCreateNestedManyWithoutLocationInput
-  services?: Prisma.ServiceUncheckedCreateNestedManyWithoutLocationInput
-  blockingRules?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutLocationInput
-  dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutLocationInput
-  pricingTemplates?: Prisma.PricingTemplateUncheckedCreateNestedManyWithoutLocationInput
-  staff?: Prisma.LocationStaffUncheckedCreateNestedManyWithoutLocationInput
-}
-
-export type LocationCreateOrConnectWithoutOrdersInput = {
-  where: Prisma.LocationWhereUniqueInput
-  create: Prisma.XOR<Prisma.LocationCreateWithoutOrdersInput, Prisma.LocationUncheckedCreateWithoutOrdersInput>
-}
-
-export type LocationUpsertWithoutOrdersInput = {
-  update: Prisma.XOR<Prisma.LocationUpdateWithoutOrdersInput, Prisma.LocationUncheckedUpdateWithoutOrdersInput>
-  create: Prisma.XOR<Prisma.LocationCreateWithoutOrdersInput, Prisma.LocationUncheckedCreateWithoutOrdersInput>
-  where?: Prisma.LocationWhereInput
-}
-
-export type LocationUpdateToOneWithWhereWithoutOrdersInput = {
-  where?: Prisma.LocationWhereInput
-  data: Prisma.XOR<Prisma.LocationUpdateWithoutOrdersInput, Prisma.LocationUncheckedUpdateWithoutOrdersInput>
-}
-
-export type LocationUpdateWithoutOrdersInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
-  workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
-  constrainBuffersToWorkHours?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  owner?: Prisma.UserUpdateOneRequiredWithoutLocationsNestedInput
-  accommodations?: Prisma.AccommodationUpdateManyWithoutLocationNestedInput
-  services?: Prisma.ServiceUpdateManyWithoutLocationNestedInput
-  blockingRules?: Prisma.BlockingRuleUpdateManyWithoutLocationNestedInput
-  dateBlocks?: Prisma.DateBlockUpdateManyWithoutLocationNestedInput
-  pricingTemplates?: Prisma.PricingTemplateUpdateManyWithoutLocationNestedInput
-  staff?: Prisma.LocationStaffUpdateManyWithoutLocationNestedInput
-}
-
-export type LocationUncheckedUpdateWithoutOrdersInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  timezone?: Prisma.StringFieldUpdateOperationsInput | string
-  workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
-  workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
-  constrainBuffersToWorkHours?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  accommodations?: Prisma.AccommodationUncheckedUpdateManyWithoutLocationNestedInput
-  services?: Prisma.ServiceUncheckedUpdateManyWithoutLocationNestedInput
-  blockingRules?: Prisma.BlockingRuleUncheckedUpdateManyWithoutLocationNestedInput
-  dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutLocationNestedInput
-  pricingTemplates?: Prisma.PricingTemplateUncheckedUpdateManyWithoutLocationNestedInput
-  staff?: Prisma.LocationStaffUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateWithoutPricingTemplatesInput = {
@@ -1371,21 +1181,28 @@ export type LocationCreateWithoutPricingTemplatesInput = {
   name: string
   description?: string | null
   address?: string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: number | null
+  city?: string | null
+  phone?: string | null
+  images?: Prisma.LocationCreateimagesInput | string[]
+  isPublished?: boolean
   timezone?: string
+  currency?: string
   workStartHour?: number
   workEndHour?: number
-  constrainBuffersToWorkHours?: boolean
+  maxDaysInAdvance?: number
+  allowManualBooking?: boolean
+  allowDeposit?: boolean
+  depositPercent?: number | null
+  paymentMerchantToken?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutLocationsInput
   accommodations?: Prisma.AccommodationCreateNestedManyWithoutLocationInput
   services?: Prisma.ServiceCreateNestedManyWithoutLocationInput
-  blockingRules?: Prisma.BlockingRuleCreateNestedManyWithoutLocationInput
-  dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutLocationInput
+  sharedAssets?: Prisma.SharedAssetCreateNestedManyWithoutLocationInput
+  discounts?: Prisma.DiscountRuleCreateNestedManyWithoutLocationInput
+  blackouts?: Prisma.BlackoutDateCreateNestedManyWithoutLocationInput
   orders?: Prisma.OrderCreateNestedManyWithoutLocationInput
-  staff?: Prisma.LocationStaffCreateNestedManyWithoutLocationInput
 }
 
 export type LocationUncheckedCreateWithoutPricingTemplatesInput = {
@@ -1394,20 +1211,27 @@ export type LocationUncheckedCreateWithoutPricingTemplatesInput = {
   name: string
   description?: string | null
   address?: string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: number | null
+  city?: string | null
+  phone?: string | null
+  images?: Prisma.LocationCreateimagesInput | string[]
+  isPublished?: boolean
   timezone?: string
+  currency?: string
   workStartHour?: number
   workEndHour?: number
-  constrainBuffersToWorkHours?: boolean
+  maxDaysInAdvance?: number
+  allowManualBooking?: boolean
+  allowDeposit?: boolean
+  depositPercent?: number | null
+  paymentMerchantToken?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   accommodations?: Prisma.AccommodationUncheckedCreateNestedManyWithoutLocationInput
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutLocationInput
-  blockingRules?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutLocationInput
-  dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutLocationInput
+  sharedAssets?: Prisma.SharedAssetUncheckedCreateNestedManyWithoutLocationInput
+  discounts?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutLocationInput
+  blackouts?: Prisma.BlackoutDateUncheckedCreateNestedManyWithoutLocationInput
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutLocationInput
-  staff?: Prisma.LocationStaffUncheckedCreateNestedManyWithoutLocationInput
 }
 
 export type LocationCreateOrConnectWithoutPricingTemplatesInput = {
@@ -1431,21 +1255,28 @@ export type LocationUpdateWithoutPricingTemplatesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.LocationUpdateimagesInput | string[]
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
-  constrainBuffersToWorkHours?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutLocationsNestedInput
   accommodations?: Prisma.AccommodationUpdateManyWithoutLocationNestedInput
   services?: Prisma.ServiceUpdateManyWithoutLocationNestedInput
-  blockingRules?: Prisma.BlockingRuleUpdateManyWithoutLocationNestedInput
-  dateBlocks?: Prisma.DateBlockUpdateManyWithoutLocationNestedInput
+  sharedAssets?: Prisma.SharedAssetUpdateManyWithoutLocationNestedInput
+  discounts?: Prisma.DiscountRuleUpdateManyWithoutLocationNestedInput
+  blackouts?: Prisma.BlackoutDateUpdateManyWithoutLocationNestedInput
   orders?: Prisma.OrderUpdateManyWithoutLocationNestedInput
-  staff?: Prisma.LocationStaffUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutPricingTemplatesInput = {
@@ -1454,124 +1285,687 @@ export type LocationUncheckedUpdateWithoutPricingTemplatesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.LocationUpdateimagesInput | string[]
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
-  constrainBuffersToWorkHours?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accommodations?: Prisma.AccommodationUncheckedUpdateManyWithoutLocationNestedInput
   services?: Prisma.ServiceUncheckedUpdateManyWithoutLocationNestedInput
-  blockingRules?: Prisma.BlockingRuleUncheckedUpdateManyWithoutLocationNestedInput
-  dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutLocationNestedInput
+  sharedAssets?: Prisma.SharedAssetUncheckedUpdateManyWithoutLocationNestedInput
+  discounts?: Prisma.DiscountRuleUncheckedUpdateManyWithoutLocationNestedInput
+  blackouts?: Prisma.BlackoutDateUncheckedUpdateManyWithoutLocationNestedInput
   orders?: Prisma.OrderUncheckedUpdateManyWithoutLocationNestedInput
-  staff?: Prisma.LocationStaffUncheckedUpdateManyWithoutLocationNestedInput
 }
 
-export type LocationCreateWithoutDateBlocksInput = {
+export type LocationCreateWithoutAccommodationsInput = {
   id?: string
   name: string
   description?: string | null
   address?: string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: number | null
+  city?: string | null
+  phone?: string | null
+  images?: Prisma.LocationCreateimagesInput | string[]
+  isPublished?: boolean
   timezone?: string
+  currency?: string
   workStartHour?: number
   workEndHour?: number
-  constrainBuffersToWorkHours?: boolean
+  maxDaysInAdvance?: number
+  allowManualBooking?: boolean
+  allowDeposit?: boolean
+  depositPercent?: number | null
+  paymentMerchantToken?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutLocationsInput
-  accommodations?: Prisma.AccommodationCreateNestedManyWithoutLocationInput
   services?: Prisma.ServiceCreateNestedManyWithoutLocationInput
-  blockingRules?: Prisma.BlockingRuleCreateNestedManyWithoutLocationInput
-  orders?: Prisma.OrderCreateNestedManyWithoutLocationInput
   pricingTemplates?: Prisma.PricingTemplateCreateNestedManyWithoutLocationInput
-  staff?: Prisma.LocationStaffCreateNestedManyWithoutLocationInput
+  sharedAssets?: Prisma.SharedAssetCreateNestedManyWithoutLocationInput
+  discounts?: Prisma.DiscountRuleCreateNestedManyWithoutLocationInput
+  blackouts?: Prisma.BlackoutDateCreateNestedManyWithoutLocationInput
+  orders?: Prisma.OrderCreateNestedManyWithoutLocationInput
 }
 
-export type LocationUncheckedCreateWithoutDateBlocksInput = {
+export type LocationUncheckedCreateWithoutAccommodationsInput = {
   id?: string
   ownerId: string
   name: string
   description?: string | null
   address?: string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: number | null
+  city?: string | null
+  phone?: string | null
+  images?: Prisma.LocationCreateimagesInput | string[]
+  isPublished?: boolean
   timezone?: string
+  currency?: string
   workStartHour?: number
   workEndHour?: number
-  constrainBuffersToWorkHours?: boolean
+  maxDaysInAdvance?: number
+  allowManualBooking?: boolean
+  allowDeposit?: boolean
+  depositPercent?: number | null
+  paymentMerchantToken?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  accommodations?: Prisma.AccommodationUncheckedCreateNestedManyWithoutLocationInput
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutLocationInput
-  blockingRules?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutLocationInput
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutLocationInput
   pricingTemplates?: Prisma.PricingTemplateUncheckedCreateNestedManyWithoutLocationInput
-  staff?: Prisma.LocationStaffUncheckedCreateNestedManyWithoutLocationInput
+  sharedAssets?: Prisma.SharedAssetUncheckedCreateNestedManyWithoutLocationInput
+  discounts?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutLocationInput
+  blackouts?: Prisma.BlackoutDateUncheckedCreateNestedManyWithoutLocationInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutLocationInput
 }
 
-export type LocationCreateOrConnectWithoutDateBlocksInput = {
+export type LocationCreateOrConnectWithoutAccommodationsInput = {
   where: Prisma.LocationWhereUniqueInput
-  create: Prisma.XOR<Prisma.LocationCreateWithoutDateBlocksInput, Prisma.LocationUncheckedCreateWithoutDateBlocksInput>
+  create: Prisma.XOR<Prisma.LocationCreateWithoutAccommodationsInput, Prisma.LocationUncheckedCreateWithoutAccommodationsInput>
 }
 
-export type LocationUpsertWithoutDateBlocksInput = {
-  update: Prisma.XOR<Prisma.LocationUpdateWithoutDateBlocksInput, Prisma.LocationUncheckedUpdateWithoutDateBlocksInput>
-  create: Prisma.XOR<Prisma.LocationCreateWithoutDateBlocksInput, Prisma.LocationUncheckedCreateWithoutDateBlocksInput>
+export type LocationUpsertWithoutAccommodationsInput = {
+  update: Prisma.XOR<Prisma.LocationUpdateWithoutAccommodationsInput, Prisma.LocationUncheckedUpdateWithoutAccommodationsInput>
+  create: Prisma.XOR<Prisma.LocationCreateWithoutAccommodationsInput, Prisma.LocationUncheckedCreateWithoutAccommodationsInput>
   where?: Prisma.LocationWhereInput
 }
 
-export type LocationUpdateToOneWithWhereWithoutDateBlocksInput = {
+export type LocationUpdateToOneWithWhereWithoutAccommodationsInput = {
   where?: Prisma.LocationWhereInput
-  data: Prisma.XOR<Prisma.LocationUpdateWithoutDateBlocksInput, Prisma.LocationUncheckedUpdateWithoutDateBlocksInput>
+  data: Prisma.XOR<Prisma.LocationUpdateWithoutAccommodationsInput, Prisma.LocationUncheckedUpdateWithoutAccommodationsInput>
 }
 
-export type LocationUpdateWithoutDateBlocksInput = {
+export type LocationUpdateWithoutAccommodationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.LocationUpdateimagesInput | string[]
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
-  constrainBuffersToWorkHours?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutLocationsNestedInput
-  accommodations?: Prisma.AccommodationUpdateManyWithoutLocationNestedInput
   services?: Prisma.ServiceUpdateManyWithoutLocationNestedInput
-  blockingRules?: Prisma.BlockingRuleUpdateManyWithoutLocationNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutLocationNestedInput
   pricingTemplates?: Prisma.PricingTemplateUpdateManyWithoutLocationNestedInput
-  staff?: Prisma.LocationStaffUpdateManyWithoutLocationNestedInput
+  sharedAssets?: Prisma.SharedAssetUpdateManyWithoutLocationNestedInput
+  discounts?: Prisma.DiscountRuleUpdateManyWithoutLocationNestedInput
+  blackouts?: Prisma.BlackoutDateUpdateManyWithoutLocationNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutLocationNestedInput
 }
 
-export type LocationUncheckedUpdateWithoutDateBlocksInput = {
+export type LocationUncheckedUpdateWithoutAccommodationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.LocationUpdateimagesInput | string[]
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
-  constrainBuffersToWorkHours?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  services?: Prisma.ServiceUncheckedUpdateManyWithoutLocationNestedInput
+  pricingTemplates?: Prisma.PricingTemplateUncheckedUpdateManyWithoutLocationNestedInput
+  sharedAssets?: Prisma.SharedAssetUncheckedUpdateManyWithoutLocationNestedInput
+  discounts?: Prisma.DiscountRuleUncheckedUpdateManyWithoutLocationNestedInput
+  blackouts?: Prisma.BlackoutDateUncheckedUpdateManyWithoutLocationNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationCreateWithoutServicesInput = {
+  id?: string
+  name: string
+  description?: string | null
+  address?: string | null
+  city?: string | null
+  phone?: string | null
+  images?: Prisma.LocationCreateimagesInput | string[]
+  isPublished?: boolean
+  timezone?: string
+  currency?: string
+  workStartHour?: number
+  workEndHour?: number
+  maxDaysInAdvance?: number
+  allowManualBooking?: boolean
+  allowDeposit?: boolean
+  depositPercent?: number | null
+  paymentMerchantToken?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  owner: Prisma.UserCreateNestedOneWithoutLocationsInput
+  accommodations?: Prisma.AccommodationCreateNestedManyWithoutLocationInput
+  pricingTemplates?: Prisma.PricingTemplateCreateNestedManyWithoutLocationInput
+  sharedAssets?: Prisma.SharedAssetCreateNestedManyWithoutLocationInput
+  discounts?: Prisma.DiscountRuleCreateNestedManyWithoutLocationInput
+  blackouts?: Prisma.BlackoutDateCreateNestedManyWithoutLocationInput
+  orders?: Prisma.OrderCreateNestedManyWithoutLocationInput
+}
+
+export type LocationUncheckedCreateWithoutServicesInput = {
+  id?: string
+  ownerId: string
+  name: string
+  description?: string | null
+  address?: string | null
+  city?: string | null
+  phone?: string | null
+  images?: Prisma.LocationCreateimagesInput | string[]
+  isPublished?: boolean
+  timezone?: string
+  currency?: string
+  workStartHour?: number
+  workEndHour?: number
+  maxDaysInAdvance?: number
+  allowManualBooking?: boolean
+  allowDeposit?: boolean
+  depositPercent?: number | null
+  paymentMerchantToken?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accommodations?: Prisma.AccommodationUncheckedCreateNestedManyWithoutLocationInput
+  pricingTemplates?: Prisma.PricingTemplateUncheckedCreateNestedManyWithoutLocationInput
+  sharedAssets?: Prisma.SharedAssetUncheckedCreateNestedManyWithoutLocationInput
+  discounts?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutLocationInput
+  blackouts?: Prisma.BlackoutDateUncheckedCreateNestedManyWithoutLocationInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutLocationInput
+}
+
+export type LocationCreateOrConnectWithoutServicesInput = {
+  where: Prisma.LocationWhereUniqueInput
+  create: Prisma.XOR<Prisma.LocationCreateWithoutServicesInput, Prisma.LocationUncheckedCreateWithoutServicesInput>
+}
+
+export type LocationUpsertWithoutServicesInput = {
+  update: Prisma.XOR<Prisma.LocationUpdateWithoutServicesInput, Prisma.LocationUncheckedUpdateWithoutServicesInput>
+  create: Prisma.XOR<Prisma.LocationCreateWithoutServicesInput, Prisma.LocationUncheckedCreateWithoutServicesInput>
+  where?: Prisma.LocationWhereInput
+}
+
+export type LocationUpdateToOneWithWhereWithoutServicesInput = {
+  where?: Prisma.LocationWhereInput
+  data: Prisma.XOR<Prisma.LocationUpdateWithoutServicesInput, Prisma.LocationUncheckedUpdateWithoutServicesInput>
+}
+
+export type LocationUpdateWithoutServicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.LocationUpdateimagesInput | string[]
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
+  workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
+  maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  owner?: Prisma.UserUpdateOneRequiredWithoutLocationsNestedInput
+  accommodations?: Prisma.AccommodationUpdateManyWithoutLocationNestedInput
+  pricingTemplates?: Prisma.PricingTemplateUpdateManyWithoutLocationNestedInput
+  sharedAssets?: Prisma.SharedAssetUpdateManyWithoutLocationNestedInput
+  discounts?: Prisma.DiscountRuleUpdateManyWithoutLocationNestedInput
+  blackouts?: Prisma.BlackoutDateUpdateManyWithoutLocationNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationUncheckedUpdateWithoutServicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.LocationUpdateimagesInput | string[]
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
+  workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
+  maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accommodations?: Prisma.AccommodationUncheckedUpdateManyWithoutLocationNestedInput
+  pricingTemplates?: Prisma.PricingTemplateUncheckedUpdateManyWithoutLocationNestedInput
+  sharedAssets?: Prisma.SharedAssetUncheckedUpdateManyWithoutLocationNestedInput
+  discounts?: Prisma.DiscountRuleUncheckedUpdateManyWithoutLocationNestedInput
+  blackouts?: Prisma.BlackoutDateUncheckedUpdateManyWithoutLocationNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationCreateWithoutDiscountsInput = {
+  id?: string
+  name: string
+  description?: string | null
+  address?: string | null
+  city?: string | null
+  phone?: string | null
+  images?: Prisma.LocationCreateimagesInput | string[]
+  isPublished?: boolean
+  timezone?: string
+  currency?: string
+  workStartHour?: number
+  workEndHour?: number
+  maxDaysInAdvance?: number
+  allowManualBooking?: boolean
+  allowDeposit?: boolean
+  depositPercent?: number | null
+  paymentMerchantToken?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  owner: Prisma.UserCreateNestedOneWithoutLocationsInput
+  accommodations?: Prisma.AccommodationCreateNestedManyWithoutLocationInput
+  services?: Prisma.ServiceCreateNestedManyWithoutLocationInput
+  pricingTemplates?: Prisma.PricingTemplateCreateNestedManyWithoutLocationInput
+  sharedAssets?: Prisma.SharedAssetCreateNestedManyWithoutLocationInput
+  blackouts?: Prisma.BlackoutDateCreateNestedManyWithoutLocationInput
+  orders?: Prisma.OrderCreateNestedManyWithoutLocationInput
+}
+
+export type LocationUncheckedCreateWithoutDiscountsInput = {
+  id?: string
+  ownerId: string
+  name: string
+  description?: string | null
+  address?: string | null
+  city?: string | null
+  phone?: string | null
+  images?: Prisma.LocationCreateimagesInput | string[]
+  isPublished?: boolean
+  timezone?: string
+  currency?: string
+  workStartHour?: number
+  workEndHour?: number
+  maxDaysInAdvance?: number
+  allowManualBooking?: boolean
+  allowDeposit?: boolean
+  depositPercent?: number | null
+  paymentMerchantToken?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accommodations?: Prisma.AccommodationUncheckedCreateNestedManyWithoutLocationInput
+  services?: Prisma.ServiceUncheckedCreateNestedManyWithoutLocationInput
+  pricingTemplates?: Prisma.PricingTemplateUncheckedCreateNestedManyWithoutLocationInput
+  sharedAssets?: Prisma.SharedAssetUncheckedCreateNestedManyWithoutLocationInput
+  blackouts?: Prisma.BlackoutDateUncheckedCreateNestedManyWithoutLocationInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutLocationInput
+}
+
+export type LocationCreateOrConnectWithoutDiscountsInput = {
+  where: Prisma.LocationWhereUniqueInput
+  create: Prisma.XOR<Prisma.LocationCreateWithoutDiscountsInput, Prisma.LocationUncheckedCreateWithoutDiscountsInput>
+}
+
+export type LocationUpsertWithoutDiscountsInput = {
+  update: Prisma.XOR<Prisma.LocationUpdateWithoutDiscountsInput, Prisma.LocationUncheckedUpdateWithoutDiscountsInput>
+  create: Prisma.XOR<Prisma.LocationCreateWithoutDiscountsInput, Prisma.LocationUncheckedCreateWithoutDiscountsInput>
+  where?: Prisma.LocationWhereInput
+}
+
+export type LocationUpdateToOneWithWhereWithoutDiscountsInput = {
+  where?: Prisma.LocationWhereInput
+  data: Prisma.XOR<Prisma.LocationUpdateWithoutDiscountsInput, Prisma.LocationUncheckedUpdateWithoutDiscountsInput>
+}
+
+export type LocationUpdateWithoutDiscountsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.LocationUpdateimagesInput | string[]
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
+  workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
+  maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  owner?: Prisma.UserUpdateOneRequiredWithoutLocationsNestedInput
+  accommodations?: Prisma.AccommodationUpdateManyWithoutLocationNestedInput
+  services?: Prisma.ServiceUpdateManyWithoutLocationNestedInput
+  pricingTemplates?: Prisma.PricingTemplateUpdateManyWithoutLocationNestedInput
+  sharedAssets?: Prisma.SharedAssetUpdateManyWithoutLocationNestedInput
+  blackouts?: Prisma.BlackoutDateUpdateManyWithoutLocationNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationUncheckedUpdateWithoutDiscountsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.LocationUpdateimagesInput | string[]
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
+  workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
+  maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accommodations?: Prisma.AccommodationUncheckedUpdateManyWithoutLocationNestedInput
   services?: Prisma.ServiceUncheckedUpdateManyWithoutLocationNestedInput
-  blockingRules?: Prisma.BlockingRuleUncheckedUpdateManyWithoutLocationNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutLocationNestedInput
   pricingTemplates?: Prisma.PricingTemplateUncheckedUpdateManyWithoutLocationNestedInput
-  staff?: Prisma.LocationStaffUncheckedUpdateManyWithoutLocationNestedInput
+  sharedAssets?: Prisma.SharedAssetUncheckedUpdateManyWithoutLocationNestedInput
+  blackouts?: Prisma.BlackoutDateUncheckedUpdateManyWithoutLocationNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationCreateWithoutBlackoutsInput = {
+  id?: string
+  name: string
+  description?: string | null
+  address?: string | null
+  city?: string | null
+  phone?: string | null
+  images?: Prisma.LocationCreateimagesInput | string[]
+  isPublished?: boolean
+  timezone?: string
+  currency?: string
+  workStartHour?: number
+  workEndHour?: number
+  maxDaysInAdvance?: number
+  allowManualBooking?: boolean
+  allowDeposit?: boolean
+  depositPercent?: number | null
+  paymentMerchantToken?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  owner: Prisma.UserCreateNestedOneWithoutLocationsInput
+  accommodations?: Prisma.AccommodationCreateNestedManyWithoutLocationInput
+  services?: Prisma.ServiceCreateNestedManyWithoutLocationInput
+  pricingTemplates?: Prisma.PricingTemplateCreateNestedManyWithoutLocationInput
+  sharedAssets?: Prisma.SharedAssetCreateNestedManyWithoutLocationInput
+  discounts?: Prisma.DiscountRuleCreateNestedManyWithoutLocationInput
+  orders?: Prisma.OrderCreateNestedManyWithoutLocationInput
+}
+
+export type LocationUncheckedCreateWithoutBlackoutsInput = {
+  id?: string
+  ownerId: string
+  name: string
+  description?: string | null
+  address?: string | null
+  city?: string | null
+  phone?: string | null
+  images?: Prisma.LocationCreateimagesInput | string[]
+  isPublished?: boolean
+  timezone?: string
+  currency?: string
+  workStartHour?: number
+  workEndHour?: number
+  maxDaysInAdvance?: number
+  allowManualBooking?: boolean
+  allowDeposit?: boolean
+  depositPercent?: number | null
+  paymentMerchantToken?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accommodations?: Prisma.AccommodationUncheckedCreateNestedManyWithoutLocationInput
+  services?: Prisma.ServiceUncheckedCreateNestedManyWithoutLocationInput
+  pricingTemplates?: Prisma.PricingTemplateUncheckedCreateNestedManyWithoutLocationInput
+  sharedAssets?: Prisma.SharedAssetUncheckedCreateNestedManyWithoutLocationInput
+  discounts?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutLocationInput
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutLocationInput
+}
+
+export type LocationCreateOrConnectWithoutBlackoutsInput = {
+  where: Prisma.LocationWhereUniqueInput
+  create: Prisma.XOR<Prisma.LocationCreateWithoutBlackoutsInput, Prisma.LocationUncheckedCreateWithoutBlackoutsInput>
+}
+
+export type LocationUpsertWithoutBlackoutsInput = {
+  update: Prisma.XOR<Prisma.LocationUpdateWithoutBlackoutsInput, Prisma.LocationUncheckedUpdateWithoutBlackoutsInput>
+  create: Prisma.XOR<Prisma.LocationCreateWithoutBlackoutsInput, Prisma.LocationUncheckedCreateWithoutBlackoutsInput>
+  where?: Prisma.LocationWhereInput
+}
+
+export type LocationUpdateToOneWithWhereWithoutBlackoutsInput = {
+  where?: Prisma.LocationWhereInput
+  data: Prisma.XOR<Prisma.LocationUpdateWithoutBlackoutsInput, Prisma.LocationUncheckedUpdateWithoutBlackoutsInput>
+}
+
+export type LocationUpdateWithoutBlackoutsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.LocationUpdateimagesInput | string[]
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
+  workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
+  maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  owner?: Prisma.UserUpdateOneRequiredWithoutLocationsNestedInput
+  accommodations?: Prisma.AccommodationUpdateManyWithoutLocationNestedInput
+  services?: Prisma.ServiceUpdateManyWithoutLocationNestedInput
+  pricingTemplates?: Prisma.PricingTemplateUpdateManyWithoutLocationNestedInput
+  sharedAssets?: Prisma.SharedAssetUpdateManyWithoutLocationNestedInput
+  discounts?: Prisma.DiscountRuleUpdateManyWithoutLocationNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationUncheckedUpdateWithoutBlackoutsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.LocationUpdateimagesInput | string[]
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
+  workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
+  maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accommodations?: Prisma.AccommodationUncheckedUpdateManyWithoutLocationNestedInput
+  services?: Prisma.ServiceUncheckedUpdateManyWithoutLocationNestedInput
+  pricingTemplates?: Prisma.PricingTemplateUncheckedUpdateManyWithoutLocationNestedInput
+  sharedAssets?: Prisma.SharedAssetUncheckedUpdateManyWithoutLocationNestedInput
+  discounts?: Prisma.DiscountRuleUncheckedUpdateManyWithoutLocationNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationCreateWithoutOrdersInput = {
+  id?: string
+  name: string
+  description?: string | null
+  address?: string | null
+  city?: string | null
+  phone?: string | null
+  images?: Prisma.LocationCreateimagesInput | string[]
+  isPublished?: boolean
+  timezone?: string
+  currency?: string
+  workStartHour?: number
+  workEndHour?: number
+  maxDaysInAdvance?: number
+  allowManualBooking?: boolean
+  allowDeposit?: boolean
+  depositPercent?: number | null
+  paymentMerchantToken?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  owner: Prisma.UserCreateNestedOneWithoutLocationsInput
+  accommodations?: Prisma.AccommodationCreateNestedManyWithoutLocationInput
+  services?: Prisma.ServiceCreateNestedManyWithoutLocationInput
+  pricingTemplates?: Prisma.PricingTemplateCreateNestedManyWithoutLocationInput
+  sharedAssets?: Prisma.SharedAssetCreateNestedManyWithoutLocationInput
+  discounts?: Prisma.DiscountRuleCreateNestedManyWithoutLocationInput
+  blackouts?: Prisma.BlackoutDateCreateNestedManyWithoutLocationInput
+}
+
+export type LocationUncheckedCreateWithoutOrdersInput = {
+  id?: string
+  ownerId: string
+  name: string
+  description?: string | null
+  address?: string | null
+  city?: string | null
+  phone?: string | null
+  images?: Prisma.LocationCreateimagesInput | string[]
+  isPublished?: boolean
+  timezone?: string
+  currency?: string
+  workStartHour?: number
+  workEndHour?: number
+  maxDaysInAdvance?: number
+  allowManualBooking?: boolean
+  allowDeposit?: boolean
+  depositPercent?: number | null
+  paymentMerchantToken?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accommodations?: Prisma.AccommodationUncheckedCreateNestedManyWithoutLocationInput
+  services?: Prisma.ServiceUncheckedCreateNestedManyWithoutLocationInput
+  pricingTemplates?: Prisma.PricingTemplateUncheckedCreateNestedManyWithoutLocationInput
+  sharedAssets?: Prisma.SharedAssetUncheckedCreateNestedManyWithoutLocationInput
+  discounts?: Prisma.DiscountRuleUncheckedCreateNestedManyWithoutLocationInput
+  blackouts?: Prisma.BlackoutDateUncheckedCreateNestedManyWithoutLocationInput
+}
+
+export type LocationCreateOrConnectWithoutOrdersInput = {
+  where: Prisma.LocationWhereUniqueInput
+  create: Prisma.XOR<Prisma.LocationCreateWithoutOrdersInput, Prisma.LocationUncheckedCreateWithoutOrdersInput>
+}
+
+export type LocationUpsertWithoutOrdersInput = {
+  update: Prisma.XOR<Prisma.LocationUpdateWithoutOrdersInput, Prisma.LocationUncheckedUpdateWithoutOrdersInput>
+  create: Prisma.XOR<Prisma.LocationCreateWithoutOrdersInput, Prisma.LocationUncheckedCreateWithoutOrdersInput>
+  where?: Prisma.LocationWhereInput
+}
+
+export type LocationUpdateToOneWithWhereWithoutOrdersInput = {
+  where?: Prisma.LocationWhereInput
+  data: Prisma.XOR<Prisma.LocationUpdateWithoutOrdersInput, Prisma.LocationUncheckedUpdateWithoutOrdersInput>
+}
+
+export type LocationUpdateWithoutOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.LocationUpdateimagesInput | string[]
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
+  workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
+  maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  owner?: Prisma.UserUpdateOneRequiredWithoutLocationsNestedInput
+  accommodations?: Prisma.AccommodationUpdateManyWithoutLocationNestedInput
+  services?: Prisma.ServiceUpdateManyWithoutLocationNestedInput
+  pricingTemplates?: Prisma.PricingTemplateUpdateManyWithoutLocationNestedInput
+  sharedAssets?: Prisma.SharedAssetUpdateManyWithoutLocationNestedInput
+  discounts?: Prisma.DiscountRuleUpdateManyWithoutLocationNestedInput
+  blackouts?: Prisma.BlackoutDateUpdateManyWithoutLocationNestedInput
+}
+
+export type LocationUncheckedUpdateWithoutOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.LocationUpdateimagesInput | string[]
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
+  workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
+  maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accommodations?: Prisma.AccommodationUncheckedUpdateManyWithoutLocationNestedInput
+  services?: Prisma.ServiceUncheckedUpdateManyWithoutLocationNestedInput
+  pricingTemplates?: Prisma.PricingTemplateUncheckedUpdateManyWithoutLocationNestedInput
+  sharedAssets?: Prisma.SharedAssetUncheckedUpdateManyWithoutLocationNestedInput
+  discounts?: Prisma.DiscountRuleUncheckedUpdateManyWithoutLocationNestedInput
+  blackouts?: Prisma.BlackoutDateUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationCreateManyOwnerInput = {
@@ -1579,12 +1973,19 @@ export type LocationCreateManyOwnerInput = {
   name: string
   description?: string | null
   address?: string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: number | null
+  city?: string | null
+  phone?: string | null
+  images?: Prisma.LocationCreateimagesInput | string[]
+  isPublished?: boolean
   timezone?: string
+  currency?: string
   workStartHour?: number
   workEndHour?: number
-  constrainBuffersToWorkHours?: boolean
+  maxDaysInAdvance?: number
+  allowManualBooking?: boolean
+  allowDeposit?: boolean
+  depositPercent?: number | null
+  paymentMerchantToken?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1594,21 +1995,28 @@ export type LocationUpdateWithoutOwnerInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.LocationUpdateimagesInput | string[]
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
-  constrainBuffersToWorkHours?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accommodations?: Prisma.AccommodationUpdateManyWithoutLocationNestedInput
   services?: Prisma.ServiceUpdateManyWithoutLocationNestedInput
-  blockingRules?: Prisma.BlockingRuleUpdateManyWithoutLocationNestedInput
-  dateBlocks?: Prisma.DateBlockUpdateManyWithoutLocationNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutLocationNestedInput
   pricingTemplates?: Prisma.PricingTemplateUpdateManyWithoutLocationNestedInput
-  staff?: Prisma.LocationStaffUpdateManyWithoutLocationNestedInput
+  sharedAssets?: Prisma.SharedAssetUpdateManyWithoutLocationNestedInput
+  discounts?: Prisma.DiscountRuleUpdateManyWithoutLocationNestedInput
+  blackouts?: Prisma.BlackoutDateUpdateManyWithoutLocationNestedInput
+  orders?: Prisma.OrderUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateWithoutOwnerInput = {
@@ -1616,21 +2024,28 @@ export type LocationUncheckedUpdateWithoutOwnerInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.LocationUpdateimagesInput | string[]
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
-  constrainBuffersToWorkHours?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accommodations?: Prisma.AccommodationUncheckedUpdateManyWithoutLocationNestedInput
   services?: Prisma.ServiceUncheckedUpdateManyWithoutLocationNestedInput
-  blockingRules?: Prisma.BlockingRuleUncheckedUpdateManyWithoutLocationNestedInput
-  dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutLocationNestedInput
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutLocationNestedInput
   pricingTemplates?: Prisma.PricingTemplateUncheckedUpdateManyWithoutLocationNestedInput
-  staff?: Prisma.LocationStaffUncheckedUpdateManyWithoutLocationNestedInput
+  sharedAssets?: Prisma.SharedAssetUncheckedUpdateManyWithoutLocationNestedInput
+  discounts?: Prisma.DiscountRuleUncheckedUpdateManyWithoutLocationNestedInput
+  blackouts?: Prisma.BlackoutDateUncheckedUpdateManyWithoutLocationNestedInput
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutLocationNestedInput
 }
 
 export type LocationUncheckedUpdateManyWithoutOwnerInput = {
@@ -1638,12 +2053,19 @@ export type LocationUncheckedUpdateManyWithoutOwnerInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  siteConfig?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  maxDaysInAdvance?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.LocationUpdateimagesInput | string[]
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
-  constrainBuffersToWorkHours?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1656,21 +2078,21 @@ export type LocationUncheckedUpdateManyWithoutOwnerInput = {
 export type LocationCountOutputType = {
   accommodations: number
   services: number
-  blockingRules: number
-  dateBlocks: number
-  orders: number
   pricingTemplates: number
-  staff: number
+  sharedAssets: number
+  discounts: number
+  blackouts: number
+  orders: number
 }
 
 export type LocationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   accommodations?: boolean | LocationCountOutputTypeCountAccommodationsArgs
   services?: boolean | LocationCountOutputTypeCountServicesArgs
-  blockingRules?: boolean | LocationCountOutputTypeCountBlockingRulesArgs
-  dateBlocks?: boolean | LocationCountOutputTypeCountDateBlocksArgs
-  orders?: boolean | LocationCountOutputTypeCountOrdersArgs
   pricingTemplates?: boolean | LocationCountOutputTypeCountPricingTemplatesArgs
-  staff?: boolean | LocationCountOutputTypeCountStaffArgs
+  sharedAssets?: boolean | LocationCountOutputTypeCountSharedAssetsArgs
+  discounts?: boolean | LocationCountOutputTypeCountDiscountsArgs
+  blackouts?: boolean | LocationCountOutputTypeCountBlackoutsArgs
+  orders?: boolean | LocationCountOutputTypeCountOrdersArgs
 }
 
 /**
@@ -1700,15 +2122,29 @@ export type LocationCountOutputTypeCountServicesArgs<ExtArgs extends runtime.Typ
 /**
  * LocationCountOutputType without action
  */
-export type LocationCountOutputTypeCountBlockingRulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.BlockingRuleWhereInput
+export type LocationCountOutputTypeCountPricingTemplatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PricingTemplateWhereInput
 }
 
 /**
  * LocationCountOutputType without action
  */
-export type LocationCountOutputTypeCountDateBlocksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.DateBlockWhereInput
+export type LocationCountOutputTypeCountSharedAssetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SharedAssetWhereInput
+}
+
+/**
+ * LocationCountOutputType without action
+ */
+export type LocationCountOutputTypeCountDiscountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DiscountRuleWhereInput
+}
+
+/**
+ * LocationCountOutputType without action
+ */
+export type LocationCountOutputTypeCountBlackoutsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BlackoutDateWhereInput
 }
 
 /**
@@ -1718,20 +2154,6 @@ export type LocationCountOutputTypeCountOrdersArgs<ExtArgs extends runtime.Types
   where?: Prisma.OrderWhereInput
 }
 
-/**
- * LocationCountOutputType without action
- */
-export type LocationCountOutputTypeCountPricingTemplatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.PricingTemplateWhereInput
-}
-
-/**
- * LocationCountOutputType without action
- */
-export type LocationCountOutputTypeCountStaffArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.LocationStaffWhereInput
-}
-
 
 export type LocationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1739,22 +2161,29 @@ export type LocationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   name?: boolean
   description?: boolean
   address?: boolean
-  siteConfig?: boolean
-  maxDaysInAdvance?: boolean
+  city?: boolean
+  phone?: boolean
+  images?: boolean
+  isPublished?: boolean
   timezone?: boolean
+  currency?: boolean
   workStartHour?: boolean
   workEndHour?: boolean
-  constrainBuffersToWorkHours?: boolean
+  maxDaysInAdvance?: boolean
+  allowManualBooking?: boolean
+  allowDeposit?: boolean
+  depositPercent?: boolean
+  paymentMerchantToken?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   accommodations?: boolean | Prisma.Location$accommodationsArgs<ExtArgs>
   services?: boolean | Prisma.Location$servicesArgs<ExtArgs>
-  blockingRules?: boolean | Prisma.Location$blockingRulesArgs<ExtArgs>
-  dateBlocks?: boolean | Prisma.Location$dateBlocksArgs<ExtArgs>
-  orders?: boolean | Prisma.Location$ordersArgs<ExtArgs>
   pricingTemplates?: boolean | Prisma.Location$pricingTemplatesArgs<ExtArgs>
-  staff?: boolean | Prisma.Location$staffArgs<ExtArgs>
+  sharedAssets?: boolean | Prisma.Location$sharedAssetsArgs<ExtArgs>
+  discounts?: boolean | Prisma.Location$discountsArgs<ExtArgs>
+  blackouts?: boolean | Prisma.Location$blackoutsArgs<ExtArgs>
+  orders?: boolean | Prisma.Location$ordersArgs<ExtArgs>
   _count?: boolean | Prisma.LocationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["location"]>
 
@@ -1764,12 +2193,19 @@ export type LocationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   name?: boolean
   description?: boolean
   address?: boolean
-  siteConfig?: boolean
-  maxDaysInAdvance?: boolean
+  city?: boolean
+  phone?: boolean
+  images?: boolean
+  isPublished?: boolean
   timezone?: boolean
+  currency?: boolean
   workStartHour?: boolean
   workEndHour?: boolean
-  constrainBuffersToWorkHours?: boolean
+  maxDaysInAdvance?: boolean
+  allowManualBooking?: boolean
+  allowDeposit?: boolean
+  depositPercent?: boolean
+  paymentMerchantToken?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1781,12 +2217,19 @@ export type LocationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   name?: boolean
   description?: boolean
   address?: boolean
-  siteConfig?: boolean
-  maxDaysInAdvance?: boolean
+  city?: boolean
+  phone?: boolean
+  images?: boolean
+  isPublished?: boolean
   timezone?: boolean
+  currency?: boolean
   workStartHour?: boolean
   workEndHour?: boolean
-  constrainBuffersToWorkHours?: boolean
+  maxDaysInAdvance?: boolean
+  allowManualBooking?: boolean
+  allowDeposit?: boolean
+  depositPercent?: boolean
+  paymentMerchantToken?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1798,26 +2241,33 @@ export type LocationSelectScalar = {
   name?: boolean
   description?: boolean
   address?: boolean
-  siteConfig?: boolean
-  maxDaysInAdvance?: boolean
+  city?: boolean
+  phone?: boolean
+  images?: boolean
+  isPublished?: boolean
   timezone?: boolean
+  currency?: boolean
   workStartHour?: boolean
   workEndHour?: boolean
-  constrainBuffersToWorkHours?: boolean
+  maxDaysInAdvance?: boolean
+  allowManualBooking?: boolean
+  allowDeposit?: boolean
+  depositPercent?: boolean
+  paymentMerchantToken?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type LocationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ownerId" | "name" | "description" | "address" | "siteConfig" | "maxDaysInAdvance" | "timezone" | "workStartHour" | "workEndHour" | "constrainBuffersToWorkHours" | "createdAt" | "updatedAt", ExtArgs["result"]["location"]>
+export type LocationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ownerId" | "name" | "description" | "address" | "city" | "phone" | "images" | "isPublished" | "timezone" | "currency" | "workStartHour" | "workEndHour" | "maxDaysInAdvance" | "allowManualBooking" | "allowDeposit" | "depositPercent" | "paymentMerchantToken" | "createdAt" | "updatedAt", ExtArgs["result"]["location"]>
 export type LocationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   accommodations?: boolean | Prisma.Location$accommodationsArgs<ExtArgs>
   services?: boolean | Prisma.Location$servicesArgs<ExtArgs>
-  blockingRules?: boolean | Prisma.Location$blockingRulesArgs<ExtArgs>
-  dateBlocks?: boolean | Prisma.Location$dateBlocksArgs<ExtArgs>
-  orders?: boolean | Prisma.Location$ordersArgs<ExtArgs>
   pricingTemplates?: boolean | Prisma.Location$pricingTemplatesArgs<ExtArgs>
-  staff?: boolean | Prisma.Location$staffArgs<ExtArgs>
+  sharedAssets?: boolean | Prisma.Location$sharedAssetsArgs<ExtArgs>
+  discounts?: boolean | Prisma.Location$discountsArgs<ExtArgs>
+  blackouts?: boolean | Prisma.Location$blackoutsArgs<ExtArgs>
+  orders?: boolean | Prisma.Location$ordersArgs<ExtArgs>
   _count?: boolean | Prisma.LocationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type LocationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1833,11 +2283,11 @@ export type $LocationPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     owner: Prisma.$UserPayload<ExtArgs>
     accommodations: Prisma.$AccommodationPayload<ExtArgs>[]
     services: Prisma.$ServicePayload<ExtArgs>[]
-    blockingRules: Prisma.$BlockingRulePayload<ExtArgs>[]
-    dateBlocks: Prisma.$DateBlockPayload<ExtArgs>[]
-    orders: Prisma.$OrderPayload<ExtArgs>[]
     pricingTemplates: Prisma.$PricingTemplatePayload<ExtArgs>[]
-    staff: Prisma.$LocationStaffPayload<ExtArgs>[]
+    sharedAssets: Prisma.$SharedAssetPayload<ExtArgs>[]
+    discounts: Prisma.$DiscountRulePayload<ExtArgs>[]
+    blackouts: Prisma.$BlackoutDatePayload<ExtArgs>[]
+    orders: Prisma.$OrderPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1845,12 +2295,19 @@ export type $LocationPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     name: string
     description: string | null
     address: string | null
-    siteConfig: runtime.JsonValue | null
-    maxDaysInAdvance: number | null
+    city: string | null
+    phone: string | null
+    images: string[]
+    isPublished: boolean
     timezone: string
+    currency: string
     workStartHour: number
     workEndHour: number
-    constrainBuffersToWorkHours: boolean
+    maxDaysInAdvance: number
+    allowManualBooking: boolean
+    allowDeposit: boolean
+    depositPercent: number | null
+    paymentMerchantToken: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["location"]>
@@ -2250,11 +2707,11 @@ export interface Prisma__LocationClient<T, Null = never, ExtArgs extends runtime
   owner<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   accommodations<T extends Prisma.Location$accommodationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$accommodationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccommodationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   services<T extends Prisma.Location$servicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$servicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ServicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  blockingRules<T extends Prisma.Location$blockingRulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$blockingRulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BlockingRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  dateBlocks<T extends Prisma.Location$dateBlocksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$dateBlocksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DateBlockPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  orders<T extends Prisma.Location$ordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   pricingTemplates<T extends Prisma.Location$pricingTemplatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$pricingTemplatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PricingTemplatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  staff<T extends Prisma.Location$staffArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$staffArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LocationStaffPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sharedAssets<T extends Prisma.Location$sharedAssetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$sharedAssetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SharedAssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  discounts<T extends Prisma.Location$discountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$discountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DiscountRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  blackouts<T extends Prisma.Location$blackoutsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$blackoutsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BlackoutDatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  orders<T extends Prisma.Location$ordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Location$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2289,12 +2746,19 @@ export interface LocationFieldRefs {
   readonly name: Prisma.FieldRef<"Location", 'String'>
   readonly description: Prisma.FieldRef<"Location", 'String'>
   readonly address: Prisma.FieldRef<"Location", 'String'>
-  readonly siteConfig: Prisma.FieldRef<"Location", 'Json'>
-  readonly maxDaysInAdvance: Prisma.FieldRef<"Location", 'Int'>
+  readonly city: Prisma.FieldRef<"Location", 'String'>
+  readonly phone: Prisma.FieldRef<"Location", 'String'>
+  readonly images: Prisma.FieldRef<"Location", 'String[]'>
+  readonly isPublished: Prisma.FieldRef<"Location", 'Boolean'>
   readonly timezone: Prisma.FieldRef<"Location", 'String'>
+  readonly currency: Prisma.FieldRef<"Location", 'String'>
   readonly workStartHour: Prisma.FieldRef<"Location", 'Int'>
   readonly workEndHour: Prisma.FieldRef<"Location", 'Int'>
-  readonly constrainBuffersToWorkHours: Prisma.FieldRef<"Location", 'Boolean'>
+  readonly maxDaysInAdvance: Prisma.FieldRef<"Location", 'Int'>
+  readonly allowManualBooking: Prisma.FieldRef<"Location", 'Boolean'>
+  readonly allowDeposit: Prisma.FieldRef<"Location", 'Boolean'>
+  readonly depositPercent: Prisma.FieldRef<"Location", 'Int'>
+  readonly paymentMerchantToken: Prisma.FieldRef<"Location", 'String'>
   readonly createdAt: Prisma.FieldRef<"Location", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Location", 'DateTime'>
 }
@@ -2746,78 +3210,6 @@ export type Location$servicesArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
- * Location.blockingRules
- */
-export type Location$blockingRulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the BlockingRule
-   */
-  select?: Prisma.BlockingRuleSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the BlockingRule
-   */
-  omit?: Prisma.BlockingRuleOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.BlockingRuleInclude<ExtArgs> | null
-  where?: Prisma.BlockingRuleWhereInput
-  orderBy?: Prisma.BlockingRuleOrderByWithRelationInput | Prisma.BlockingRuleOrderByWithRelationInput[]
-  cursor?: Prisma.BlockingRuleWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.BlockingRuleScalarFieldEnum | Prisma.BlockingRuleScalarFieldEnum[]
-}
-
-/**
- * Location.dateBlocks
- */
-export type Location$dateBlocksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the DateBlock
-   */
-  select?: Prisma.DateBlockSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the DateBlock
-   */
-  omit?: Prisma.DateBlockOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.DateBlockInclude<ExtArgs> | null
-  where?: Prisma.DateBlockWhereInput
-  orderBy?: Prisma.DateBlockOrderByWithRelationInput | Prisma.DateBlockOrderByWithRelationInput[]
-  cursor?: Prisma.DateBlockWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.DateBlockScalarFieldEnum | Prisma.DateBlockScalarFieldEnum[]
-}
-
-/**
- * Location.orders
- */
-export type Location$ordersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Order
-   */
-  select?: Prisma.OrderSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Order
-   */
-  omit?: Prisma.OrderOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.OrderInclude<ExtArgs> | null
-  where?: Prisma.OrderWhereInput
-  orderBy?: Prisma.OrderOrderByWithRelationInput | Prisma.OrderOrderByWithRelationInput[]
-  cursor?: Prisma.OrderWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.OrderScalarFieldEnum | Prisma.OrderScalarFieldEnum[]
-}
-
-/**
  * Location.pricingTemplates
  */
 export type Location$pricingTemplatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2842,27 +3234,99 @@ export type Location$pricingTemplatesArgs<ExtArgs extends runtime.Types.Extensio
 }
 
 /**
- * Location.staff
+ * Location.sharedAssets
  */
-export type Location$staffArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Location$sharedAssetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the LocationStaff
+   * Select specific fields to fetch from the SharedAsset
    */
-  select?: Prisma.LocationStaffSelect<ExtArgs> | null
+  select?: Prisma.SharedAssetSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the LocationStaff
+   * Omit specific fields from the SharedAsset
    */
-  omit?: Prisma.LocationStaffOmit<ExtArgs> | null
+  omit?: Prisma.SharedAssetOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.LocationStaffInclude<ExtArgs> | null
-  where?: Prisma.LocationStaffWhereInput
-  orderBy?: Prisma.LocationStaffOrderByWithRelationInput | Prisma.LocationStaffOrderByWithRelationInput[]
-  cursor?: Prisma.LocationStaffWhereUniqueInput
+  include?: Prisma.SharedAssetInclude<ExtArgs> | null
+  where?: Prisma.SharedAssetWhereInput
+  orderBy?: Prisma.SharedAssetOrderByWithRelationInput | Prisma.SharedAssetOrderByWithRelationInput[]
+  cursor?: Prisma.SharedAssetWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.LocationStaffScalarFieldEnum | Prisma.LocationStaffScalarFieldEnum[]
+  distinct?: Prisma.SharedAssetScalarFieldEnum | Prisma.SharedAssetScalarFieldEnum[]
+}
+
+/**
+ * Location.discounts
+ */
+export type Location$discountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DiscountRule
+   */
+  select?: Prisma.DiscountRuleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DiscountRule
+   */
+  omit?: Prisma.DiscountRuleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DiscountRuleInclude<ExtArgs> | null
+  where?: Prisma.DiscountRuleWhereInput
+  orderBy?: Prisma.DiscountRuleOrderByWithRelationInput | Prisma.DiscountRuleOrderByWithRelationInput[]
+  cursor?: Prisma.DiscountRuleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DiscountRuleScalarFieldEnum | Prisma.DiscountRuleScalarFieldEnum[]
+}
+
+/**
+ * Location.blackouts
+ */
+export type Location$blackoutsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BlackoutDate
+   */
+  select?: Prisma.BlackoutDateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BlackoutDate
+   */
+  omit?: Prisma.BlackoutDateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BlackoutDateInclude<ExtArgs> | null
+  where?: Prisma.BlackoutDateWhereInput
+  orderBy?: Prisma.BlackoutDateOrderByWithRelationInput | Prisma.BlackoutDateOrderByWithRelationInput[]
+  cursor?: Prisma.BlackoutDateWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BlackoutDateScalarFieldEnum | Prisma.BlackoutDateScalarFieldEnum[]
+}
+
+/**
+ * Location.orders
+ */
+export type Location$ordersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Order
+   */
+  select?: Prisma.OrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Order
+   */
+  omit?: Prisma.OrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrderInclude<ExtArgs> | null
+  where?: Prisma.OrderWhereInput
+  orderBy?: Prisma.OrderOrderByWithRelationInput | Prisma.OrderOrderByWithRelationInput[]
+  cursor?: Prisma.OrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OrderScalarFieldEnum | Prisma.OrderScalarFieldEnum[]
 }
 
 /**

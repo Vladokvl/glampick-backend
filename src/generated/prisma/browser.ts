@@ -33,10 +33,15 @@ export type Session = Prisma.SessionModel
  */
 export type Location = Prisma.LocationModel
 /**
- * Model LocationStaff
+ * Model SharedAsset
  * 
  */
-export type LocationStaff = Prisma.LocationStaffModel
+export type SharedAsset = Prisma.SharedAssetModel
+/**
+ * Model PricingTemplate
+ * 
+ */
+export type PricingTemplate = Prisma.PricingTemplateModel
 /**
  * Model Accommodation
  * 
@@ -58,10 +63,20 @@ export type ServiceOption = Prisma.ServiceOptionModel
  */
 export type AccommodationService = Prisma.AccommodationServiceModel
 /**
- * Model BlockingRule
+ * Model SeasonalRate
  * 
  */
-export type BlockingRule = Prisma.BlockingRuleModel
+export type SeasonalRate = Prisma.SeasonalRateModel
+/**
+ * Model DiscountRule
+ * 
+ */
+export type DiscountRule = Prisma.DiscountRuleModel
+/**
+ * Model BlackoutDate
+ * 
+ */
+export type BlackoutDate = Prisma.BlackoutDateModel
 /**
  * Model Order
  * 
@@ -77,23 +92,3 @@ export type OrderItem = Prisma.OrderItemModel
  * 
  */
 export type OrderItemOption = Prisma.OrderItemOptionModel
-/**
- * Model PricingTemplate
- * 
- */
-export type PricingTemplate = Prisma.PricingTemplateModel
-/**
- * Model PricingConfig
- * 
- */
-export type PricingConfig = Prisma.PricingConfigModel
-/**
- * Model Season
- * 
- */
-export type Season = Prisma.SeasonModel
-/**
- * Model DateBlock
- * 
- */
-export type DateBlock = Prisma.DateBlockModel

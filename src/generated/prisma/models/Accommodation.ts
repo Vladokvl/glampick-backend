@@ -27,27 +27,29 @@ export type AggregateAccommodation = {
 }
 
 export type AccommodationAvgAggregateOutputType = {
-  basePrice: runtime.Decimal | null
+  area: number | null
+  bedrooms: number | null
+  pricePerNight: runtime.Decimal | null
+  weekendPrice: runtime.Decimal | null
   capacityIncluded: number | null
   capacityMax: number | null
   extraGuestFee: runtime.Decimal | null
-  area: number | null
-  bedrooms: number | null
+  cleaningBufferMin: number | null
   minNights: number | null
   minNoticeHours: number | null
-  bufferAfterMinutes: number | null
 }
 
 export type AccommodationSumAggregateOutputType = {
-  basePrice: runtime.Decimal | null
+  area: number | null
+  bedrooms: number | null
+  pricePerNight: runtime.Decimal | null
+  weekendPrice: runtime.Decimal | null
   capacityIncluded: number | null
   capacityMax: number | null
   extraGuestFee: runtime.Decimal | null
-  area: number | null
-  bedrooms: number | null
+  cleaningBufferMin: number | null
   minNights: number | null
   minNoticeHours: number | null
-  bufferAfterMinutes: number | null
 }
 
 export type AccommodationMinAggregateOutputType = {
@@ -55,21 +57,23 @@ export type AccommodationMinAggregateOutputType = {
   locationId: string | null
   name: string | null
   description: string | null
-  basePrice: runtime.Decimal | null
+  area: number | null
+  bedrooms: number | null
+  pricingTemplateId: string | null
+  pricePerNight: runtime.Decimal | null
+  weekendPrice: runtime.Decimal | null
   capacityIncluded: number | null
   capacityMax: number | null
   extraGuestFee: runtime.Decimal | null
-  area: number | null
-  bedrooms: number | null
-  minNights: number | null
-  minNoticeHours: number | null
+  sharedAssetId: string | null
   checkInTime: string | null
   checkOutTime: string | null
-  bufferAfterMinutes: number | null
+  cleaningBufferMin: number | null
+  minNights: number | null
+  minNoticeHours: number | null
   isActive: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
-  pricingTemplateId: string | null
 }
 
 export type AccommodationMaxAggregateOutputType = {
@@ -77,21 +81,23 @@ export type AccommodationMaxAggregateOutputType = {
   locationId: string | null
   name: string | null
   description: string | null
-  basePrice: runtime.Decimal | null
+  area: number | null
+  bedrooms: number | null
+  pricingTemplateId: string | null
+  pricePerNight: runtime.Decimal | null
+  weekendPrice: runtime.Decimal | null
   capacityIncluded: number | null
   capacityMax: number | null
   extraGuestFee: runtime.Decimal | null
-  area: number | null
-  bedrooms: number | null
-  minNights: number | null
-  minNoticeHours: number | null
+  sharedAssetId: string | null
   checkInTime: string | null
   checkOutTime: string | null
-  bufferAfterMinutes: number | null
+  cleaningBufferMin: number | null
+  minNights: number | null
+  minNoticeHours: number | null
   isActive: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
-  pricingTemplateId: string | null
 }
 
 export type AccommodationCountAggregateOutputType = {
@@ -99,48 +105,52 @@ export type AccommodationCountAggregateOutputType = {
   locationId: number
   name: number
   description: number
-  basePrice: number
+  images: number
+  area: number
+  bedrooms: number
+  pricingTemplateId: number
+  pricePerNight: number
+  weekendPrice: number
   capacityIncluded: number
   capacityMax: number
   extraGuestFee: number
-  area: number
-  bedrooms: number
-  minNights: number
-  minNoticeHours: number
+  sharedAssetId: number
   checkInTime: number
   checkOutTime: number
-  bufferAfterMinutes: number
+  cleaningBufferMin: number
+  minNights: number
+  minNoticeHours: number
   isActive: number
-  images: number
   createdAt: number
   updatedAt: number
-  pricingTemplateId: number
   _all: number
 }
 
 
 export type AccommodationAvgAggregateInputType = {
-  basePrice?: true
+  area?: true
+  bedrooms?: true
+  pricePerNight?: true
+  weekendPrice?: true
   capacityIncluded?: true
   capacityMax?: true
   extraGuestFee?: true
-  area?: true
-  bedrooms?: true
+  cleaningBufferMin?: true
   minNights?: true
   minNoticeHours?: true
-  bufferAfterMinutes?: true
 }
 
 export type AccommodationSumAggregateInputType = {
-  basePrice?: true
+  area?: true
+  bedrooms?: true
+  pricePerNight?: true
+  weekendPrice?: true
   capacityIncluded?: true
   capacityMax?: true
   extraGuestFee?: true
-  area?: true
-  bedrooms?: true
+  cleaningBufferMin?: true
   minNights?: true
   minNoticeHours?: true
-  bufferAfterMinutes?: true
 }
 
 export type AccommodationMinAggregateInputType = {
@@ -148,21 +158,23 @@ export type AccommodationMinAggregateInputType = {
   locationId?: true
   name?: true
   description?: true
-  basePrice?: true
+  area?: true
+  bedrooms?: true
+  pricingTemplateId?: true
+  pricePerNight?: true
+  weekendPrice?: true
   capacityIncluded?: true
   capacityMax?: true
   extraGuestFee?: true
-  area?: true
-  bedrooms?: true
-  minNights?: true
-  minNoticeHours?: true
+  sharedAssetId?: true
   checkInTime?: true
   checkOutTime?: true
-  bufferAfterMinutes?: true
+  cleaningBufferMin?: true
+  minNights?: true
+  minNoticeHours?: true
   isActive?: true
   createdAt?: true
   updatedAt?: true
-  pricingTemplateId?: true
 }
 
 export type AccommodationMaxAggregateInputType = {
@@ -170,21 +182,23 @@ export type AccommodationMaxAggregateInputType = {
   locationId?: true
   name?: true
   description?: true
-  basePrice?: true
+  area?: true
+  bedrooms?: true
+  pricingTemplateId?: true
+  pricePerNight?: true
+  weekendPrice?: true
   capacityIncluded?: true
   capacityMax?: true
   extraGuestFee?: true
-  area?: true
-  bedrooms?: true
-  minNights?: true
-  minNoticeHours?: true
+  sharedAssetId?: true
   checkInTime?: true
   checkOutTime?: true
-  bufferAfterMinutes?: true
+  cleaningBufferMin?: true
+  minNights?: true
+  minNoticeHours?: true
   isActive?: true
   createdAt?: true
   updatedAt?: true
-  pricingTemplateId?: true
 }
 
 export type AccommodationCountAggregateInputType = {
@@ -192,22 +206,24 @@ export type AccommodationCountAggregateInputType = {
   locationId?: true
   name?: true
   description?: true
-  basePrice?: true
+  images?: true
+  area?: true
+  bedrooms?: true
+  pricingTemplateId?: true
+  pricePerNight?: true
+  weekendPrice?: true
   capacityIncluded?: true
   capacityMax?: true
   extraGuestFee?: true
-  area?: true
-  bedrooms?: true
-  minNights?: true
-  minNoticeHours?: true
+  sharedAssetId?: true
   checkInTime?: true
   checkOutTime?: true
-  bufferAfterMinutes?: true
+  cleaningBufferMin?: true
+  minNights?: true
+  minNoticeHours?: true
   isActive?: true
-  images?: true
   createdAt?: true
   updatedAt?: true
-  pricingTemplateId?: true
   _all?: true
 }
 
@@ -302,22 +318,24 @@ export type AccommodationGroupByOutputType = {
   locationId: string
   name: string
   description: string | null
-  basePrice: runtime.Decimal
+  images: string[]
+  area: number | null
+  bedrooms: number | null
+  pricingTemplateId: string | null
+  pricePerNight: runtime.Decimal | null
+  weekendPrice: runtime.Decimal | null
   capacityIncluded: number
   capacityMax: number
   extraGuestFee: runtime.Decimal
-  area: number | null
-  bedrooms: number | null
-  minNights: number
-  minNoticeHours: number
+  sharedAssetId: string | null
   checkInTime: string
   checkOutTime: string
-  bufferAfterMinutes: number
+  cleaningBufferMin: number
+  minNights: number
+  minNoticeHours: number
   isActive: boolean
-  images: string[]
   createdAt: Date
   updatedAt: Date
-  pricingTemplateId: string | null
   _count: AccommodationCountAggregateOutputType | null
   _avg: AccommodationAvgAggregateOutputType | null
   _sum: AccommodationSumAggregateOutputType | null
@@ -348,30 +366,31 @@ export type AccommodationWhereInput = {
   locationId?: Prisma.StringFilter<"Accommodation"> | string
   name?: Prisma.StringFilter<"Accommodation"> | string
   description?: Prisma.StringNullableFilter<"Accommodation"> | string | null
-  basePrice?: Prisma.DecimalFilter<"Accommodation"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.StringNullableListFilter<"Accommodation">
+  area?: Prisma.IntNullableFilter<"Accommodation"> | number | null
+  bedrooms?: Prisma.IntNullableFilter<"Accommodation"> | number | null
+  pricingTemplateId?: Prisma.StringNullableFilter<"Accommodation"> | string | null
+  pricePerNight?: Prisma.DecimalNullableFilter<"Accommodation"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: Prisma.DecimalNullableFilter<"Accommodation"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   capacityIncluded?: Prisma.IntFilter<"Accommodation"> | number
   capacityMax?: Prisma.IntFilter<"Accommodation"> | number
   extraGuestFee?: Prisma.DecimalFilter<"Accommodation"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: Prisma.IntNullableFilter<"Accommodation"> | number | null
-  bedrooms?: Prisma.IntNullableFilter<"Accommodation"> | number | null
-  minNights?: Prisma.IntFilter<"Accommodation"> | number
-  minNoticeHours?: Prisma.IntFilter<"Accommodation"> | number
+  sharedAssetId?: Prisma.StringNullableFilter<"Accommodation"> | string | null
   checkInTime?: Prisma.StringFilter<"Accommodation"> | string
   checkOutTime?: Prisma.StringFilter<"Accommodation"> | string
-  bufferAfterMinutes?: Prisma.IntFilter<"Accommodation"> | number
+  cleaningBufferMin?: Prisma.IntFilter<"Accommodation"> | number
+  minNights?: Prisma.IntFilter<"Accommodation"> | number
+  minNoticeHours?: Prisma.IntFilter<"Accommodation"> | number
   isActive?: Prisma.BoolFilter<"Accommodation"> | boolean
-  images?: Prisma.StringNullableListFilter<"Accommodation">
   createdAt?: Prisma.DateTimeFilter<"Accommodation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Accommodation"> | Date | string
-  pricingTemplateId?: Prisma.StringNullableFilter<"Accommodation"> | string | null
   location?: Prisma.XOR<Prisma.LocationScalarRelationFilter, Prisma.LocationWhereInput>
-  orderItems?: Prisma.OrderItemListRelationFilter
-  pricingConfig?: Prisma.XOR<Prisma.PricingConfigNullableScalarRelationFilter, Prisma.PricingConfigWhereInput> | null
   pricingTemplate?: Prisma.XOR<Prisma.PricingTemplateNullableScalarRelationFilter, Prisma.PricingTemplateWhereInput> | null
-  accommodationServices?: Prisma.AccommodationServiceListRelationFilter
-  blockingRulesA?: Prisma.BlockingRuleListRelationFilter
-  blockingRulesB?: Prisma.BlockingRuleListRelationFilter
-  dateBlocks?: Prisma.DateBlockListRelationFilter
+  sharedAsset?: Prisma.XOR<Prisma.SharedAssetNullableScalarRelationFilter, Prisma.SharedAssetWhereInput> | null
+  seasons?: Prisma.SeasonalRateListRelationFilter
+  services?: Prisma.AccommodationServiceListRelationFilter
+  blackouts?: Prisma.BlackoutDateListRelationFilter
+  orderItems?: Prisma.OrderItemListRelationFilter
 }
 
 export type AccommodationOrderByWithRelationInput = {
@@ -379,30 +398,31 @@ export type AccommodationOrderByWithRelationInput = {
   locationId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
-  basePrice?: Prisma.SortOrder
+  images?: Prisma.SortOrder
+  area?: Prisma.SortOrderInput | Prisma.SortOrder
+  bedrooms?: Prisma.SortOrderInput | Prisma.SortOrder
+  pricingTemplateId?: Prisma.SortOrderInput | Prisma.SortOrder
+  pricePerNight?: Prisma.SortOrderInput | Prisma.SortOrder
+  weekendPrice?: Prisma.SortOrderInput | Prisma.SortOrder
   capacityIncluded?: Prisma.SortOrder
   capacityMax?: Prisma.SortOrder
   extraGuestFee?: Prisma.SortOrder
-  area?: Prisma.SortOrderInput | Prisma.SortOrder
-  bedrooms?: Prisma.SortOrderInput | Prisma.SortOrder
-  minNights?: Prisma.SortOrder
-  minNoticeHours?: Prisma.SortOrder
+  sharedAssetId?: Prisma.SortOrderInput | Prisma.SortOrder
   checkInTime?: Prisma.SortOrder
   checkOutTime?: Prisma.SortOrder
-  bufferAfterMinutes?: Prisma.SortOrder
+  cleaningBufferMin?: Prisma.SortOrder
+  minNights?: Prisma.SortOrder
+  minNoticeHours?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
-  images?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  pricingTemplateId?: Prisma.SortOrderInput | Prisma.SortOrder
   location?: Prisma.LocationOrderByWithRelationInput
-  orderItems?: Prisma.OrderItemOrderByRelationAggregateInput
-  pricingConfig?: Prisma.PricingConfigOrderByWithRelationInput
   pricingTemplate?: Prisma.PricingTemplateOrderByWithRelationInput
-  accommodationServices?: Prisma.AccommodationServiceOrderByRelationAggregateInput
-  blockingRulesA?: Prisma.BlockingRuleOrderByRelationAggregateInput
-  blockingRulesB?: Prisma.BlockingRuleOrderByRelationAggregateInput
-  dateBlocks?: Prisma.DateBlockOrderByRelationAggregateInput
+  sharedAsset?: Prisma.SharedAssetOrderByWithRelationInput
+  seasons?: Prisma.SeasonalRateOrderByRelationAggregateInput
+  services?: Prisma.AccommodationServiceOrderByRelationAggregateInput
+  blackouts?: Prisma.BlackoutDateOrderByRelationAggregateInput
+  orderItems?: Prisma.OrderItemOrderByRelationAggregateInput
 }
 
 export type AccommodationWhereUniqueInput = Prisma.AtLeast<{
@@ -413,30 +433,31 @@ export type AccommodationWhereUniqueInput = Prisma.AtLeast<{
   locationId?: Prisma.StringFilter<"Accommodation"> | string
   name?: Prisma.StringFilter<"Accommodation"> | string
   description?: Prisma.StringNullableFilter<"Accommodation"> | string | null
-  basePrice?: Prisma.DecimalFilter<"Accommodation"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.StringNullableListFilter<"Accommodation">
+  area?: Prisma.IntNullableFilter<"Accommodation"> | number | null
+  bedrooms?: Prisma.IntNullableFilter<"Accommodation"> | number | null
+  pricingTemplateId?: Prisma.StringNullableFilter<"Accommodation"> | string | null
+  pricePerNight?: Prisma.DecimalNullableFilter<"Accommodation"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: Prisma.DecimalNullableFilter<"Accommodation"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   capacityIncluded?: Prisma.IntFilter<"Accommodation"> | number
   capacityMax?: Prisma.IntFilter<"Accommodation"> | number
   extraGuestFee?: Prisma.DecimalFilter<"Accommodation"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: Prisma.IntNullableFilter<"Accommodation"> | number | null
-  bedrooms?: Prisma.IntNullableFilter<"Accommodation"> | number | null
-  minNights?: Prisma.IntFilter<"Accommodation"> | number
-  minNoticeHours?: Prisma.IntFilter<"Accommodation"> | number
+  sharedAssetId?: Prisma.StringNullableFilter<"Accommodation"> | string | null
   checkInTime?: Prisma.StringFilter<"Accommodation"> | string
   checkOutTime?: Prisma.StringFilter<"Accommodation"> | string
-  bufferAfterMinutes?: Prisma.IntFilter<"Accommodation"> | number
+  cleaningBufferMin?: Prisma.IntFilter<"Accommodation"> | number
+  minNights?: Prisma.IntFilter<"Accommodation"> | number
+  minNoticeHours?: Prisma.IntFilter<"Accommodation"> | number
   isActive?: Prisma.BoolFilter<"Accommodation"> | boolean
-  images?: Prisma.StringNullableListFilter<"Accommodation">
   createdAt?: Prisma.DateTimeFilter<"Accommodation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Accommodation"> | Date | string
-  pricingTemplateId?: Prisma.StringNullableFilter<"Accommodation"> | string | null
   location?: Prisma.XOR<Prisma.LocationScalarRelationFilter, Prisma.LocationWhereInput>
-  orderItems?: Prisma.OrderItemListRelationFilter
-  pricingConfig?: Prisma.XOR<Prisma.PricingConfigNullableScalarRelationFilter, Prisma.PricingConfigWhereInput> | null
   pricingTemplate?: Prisma.XOR<Prisma.PricingTemplateNullableScalarRelationFilter, Prisma.PricingTemplateWhereInput> | null
-  accommodationServices?: Prisma.AccommodationServiceListRelationFilter
-  blockingRulesA?: Prisma.BlockingRuleListRelationFilter
-  blockingRulesB?: Prisma.BlockingRuleListRelationFilter
-  dateBlocks?: Prisma.DateBlockListRelationFilter
+  sharedAsset?: Prisma.XOR<Prisma.SharedAssetNullableScalarRelationFilter, Prisma.SharedAssetWhereInput> | null
+  seasons?: Prisma.SeasonalRateListRelationFilter
+  services?: Prisma.AccommodationServiceListRelationFilter
+  blackouts?: Prisma.BlackoutDateListRelationFilter
+  orderItems?: Prisma.OrderItemListRelationFilter
 }, "id">
 
 export type AccommodationOrderByWithAggregationInput = {
@@ -444,22 +465,24 @@ export type AccommodationOrderByWithAggregationInput = {
   locationId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
-  basePrice?: Prisma.SortOrder
+  images?: Prisma.SortOrder
+  area?: Prisma.SortOrderInput | Prisma.SortOrder
+  bedrooms?: Prisma.SortOrderInput | Prisma.SortOrder
+  pricingTemplateId?: Prisma.SortOrderInput | Prisma.SortOrder
+  pricePerNight?: Prisma.SortOrderInput | Prisma.SortOrder
+  weekendPrice?: Prisma.SortOrderInput | Prisma.SortOrder
   capacityIncluded?: Prisma.SortOrder
   capacityMax?: Prisma.SortOrder
   extraGuestFee?: Prisma.SortOrder
-  area?: Prisma.SortOrderInput | Prisma.SortOrder
-  bedrooms?: Prisma.SortOrderInput | Prisma.SortOrder
-  minNights?: Prisma.SortOrder
-  minNoticeHours?: Prisma.SortOrder
+  sharedAssetId?: Prisma.SortOrderInput | Prisma.SortOrder
   checkInTime?: Prisma.SortOrder
   checkOutTime?: Prisma.SortOrder
-  bufferAfterMinutes?: Prisma.SortOrder
+  cleaningBufferMin?: Prisma.SortOrder
+  minNights?: Prisma.SortOrder
+  minNoticeHours?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
-  images?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  pricingTemplateId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.AccommodationCountOrderByAggregateInput
   _avg?: Prisma.AccommodationAvgOrderByAggregateInput
   _max?: Prisma.AccommodationMaxOrderByAggregateInput
@@ -475,51 +498,53 @@ export type AccommodationScalarWhereWithAggregatesInput = {
   locationId?: Prisma.StringWithAggregatesFilter<"Accommodation"> | string
   name?: Prisma.StringWithAggregatesFilter<"Accommodation"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Accommodation"> | string | null
-  basePrice?: Prisma.DecimalWithAggregatesFilter<"Accommodation"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.StringNullableListFilter<"Accommodation">
+  area?: Prisma.IntNullableWithAggregatesFilter<"Accommodation"> | number | null
+  bedrooms?: Prisma.IntNullableWithAggregatesFilter<"Accommodation"> | number | null
+  pricingTemplateId?: Prisma.StringNullableWithAggregatesFilter<"Accommodation"> | string | null
+  pricePerNight?: Prisma.DecimalNullableWithAggregatesFilter<"Accommodation"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: Prisma.DecimalNullableWithAggregatesFilter<"Accommodation"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   capacityIncluded?: Prisma.IntWithAggregatesFilter<"Accommodation"> | number
   capacityMax?: Prisma.IntWithAggregatesFilter<"Accommodation"> | number
   extraGuestFee?: Prisma.DecimalWithAggregatesFilter<"Accommodation"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: Prisma.IntNullableWithAggregatesFilter<"Accommodation"> | number | null
-  bedrooms?: Prisma.IntNullableWithAggregatesFilter<"Accommodation"> | number | null
-  minNights?: Prisma.IntWithAggregatesFilter<"Accommodation"> | number
-  minNoticeHours?: Prisma.IntWithAggregatesFilter<"Accommodation"> | number
+  sharedAssetId?: Prisma.StringNullableWithAggregatesFilter<"Accommodation"> | string | null
   checkInTime?: Prisma.StringWithAggregatesFilter<"Accommodation"> | string
   checkOutTime?: Prisma.StringWithAggregatesFilter<"Accommodation"> | string
-  bufferAfterMinutes?: Prisma.IntWithAggregatesFilter<"Accommodation"> | number
+  cleaningBufferMin?: Prisma.IntWithAggregatesFilter<"Accommodation"> | number
+  minNights?: Prisma.IntWithAggregatesFilter<"Accommodation"> | number
+  minNoticeHours?: Prisma.IntWithAggregatesFilter<"Accommodation"> | number
   isActive?: Prisma.BoolWithAggregatesFilter<"Accommodation"> | boolean
-  images?: Prisma.StringNullableListFilter<"Accommodation">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Accommodation"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Accommodation"> | Date | string
-  pricingTemplateId?: Prisma.StringNullableWithAggregatesFilter<"Accommodation"> | string | null
 }
 
 export type AccommodationCreateInput = {
   id?: string
   name: string
   description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded: number
-  capacityMax: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.AccommodationCreateimagesInput | string[]
   area?: number | null
   bedrooms?: number | null
-  minNights?: number
-  minNoticeHours?: number
+  pricePerNight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  capacityMax?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   checkInTime?: string
   checkOutTime?: string
-  bufferAfterMinutes?: number
+  cleaningBufferMin?: number
+  minNights?: number
+  minNoticeHours?: number
   isActive?: boolean
-  images?: Prisma.AccommodationCreateimagesInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   location: Prisma.LocationCreateNestedOneWithoutAccommodationsInput
-  orderItems?: Prisma.OrderItemCreateNestedManyWithoutAccommodationInput
-  pricingConfig?: Prisma.PricingConfigCreateNestedOneWithoutAccommodationInput
   pricingTemplate?: Prisma.PricingTemplateCreateNestedOneWithoutAccommodationsInput
-  accommodationServices?: Prisma.AccommodationServiceCreateNestedManyWithoutAccommodationInput
-  blockingRulesA?: Prisma.BlockingRuleCreateNestedManyWithoutAccommodationAInput
-  blockingRulesB?: Prisma.BlockingRuleCreateNestedManyWithoutAccommodationBInput
-  dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutAccommodationInput
+  sharedAsset?: Prisma.SharedAssetCreateNestedOneWithoutAccommodationsInput
+  seasons?: Prisma.SeasonalRateCreateNestedManyWithoutAccommodationInput
+  services?: Prisma.AccommodationServiceCreateNestedManyWithoutAccommodationInput
+  blackouts?: Prisma.BlackoutDateCreateNestedManyWithoutAccommodationInput
+  orderItems?: Prisma.OrderItemCreateNestedManyWithoutAccommodationInput
 }
 
 export type AccommodationUncheckedCreateInput = {
@@ -527,57 +552,57 @@ export type AccommodationUncheckedCreateInput = {
   locationId: string
   name: string
   description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded: number
-  capacityMax: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.AccommodationCreateimagesInput | string[]
   area?: number | null
   bedrooms?: number | null
-  minNights?: number
-  minNoticeHours?: number
+  pricingTemplateId?: string | null
+  pricePerNight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  capacityMax?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  sharedAssetId?: string | null
   checkInTime?: string
   checkOutTime?: string
-  bufferAfterMinutes?: number
+  cleaningBufferMin?: number
+  minNights?: number
+  minNoticeHours?: number
   isActive?: boolean
-  images?: Prisma.AccommodationCreateimagesInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
-  pricingTemplateId?: string | null
+  seasons?: Prisma.SeasonalRateUncheckedCreateNestedManyWithoutAccommodationInput
+  services?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutAccommodationInput
+  blackouts?: Prisma.BlackoutDateUncheckedCreateNestedManyWithoutAccommodationInput
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutAccommodationInput
-  pricingConfig?: Prisma.PricingConfigUncheckedCreateNestedOneWithoutAccommodationInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutAccommodationInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutAccommodationAInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutAccommodationBInput
-  dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutAccommodationInput
 }
 
 export type AccommodationUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.AccommodationUpdateimagesInput | string[]
+  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricePerNight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
   capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
   extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNights?: Prisma.IntFieldUpdateOperationsInput | number
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
   checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
-  bufferAfterMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  cleaningBufferMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNights?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.AccommodationUpdateimagesInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.LocationUpdateOneRequiredWithoutAccommodationsNestedInput
-  orderItems?: Prisma.OrderItemUpdateManyWithoutAccommodationNestedInput
-  pricingConfig?: Prisma.PricingConfigUpdateOneWithoutAccommodationNestedInput
   pricingTemplate?: Prisma.PricingTemplateUpdateOneWithoutAccommodationsNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUpdateManyWithoutAccommodationNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUpdateManyWithoutAccommodationANestedInput
-  blockingRulesB?: Prisma.BlockingRuleUpdateManyWithoutAccommodationBNestedInput
-  dateBlocks?: Prisma.DateBlockUpdateManyWithoutAccommodationNestedInput
+  sharedAsset?: Prisma.SharedAssetUpdateOneWithoutAccommodationsNestedInput
+  seasons?: Prisma.SeasonalRateUpdateManyWithoutAccommodationNestedInput
+  services?: Prisma.AccommodationServiceUpdateManyWithoutAccommodationNestedInput
+  blackouts?: Prisma.BlackoutDateUpdateManyWithoutAccommodationNestedInput
+  orderItems?: Prisma.OrderItemUpdateManyWithoutAccommodationNestedInput
 }
 
 export type AccommodationUncheckedUpdateInput = {
@@ -585,28 +610,28 @@ export type AccommodationUncheckedUpdateInput = {
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.AccommodationUpdateimagesInput | string[]
+  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pricePerNight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
   capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
   extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNights?: Prisma.IntFieldUpdateOperationsInput | number
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
   checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
-  bufferAfterMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  cleaningBufferMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNights?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.AccommodationUpdateimagesInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seasons?: Prisma.SeasonalRateUncheckedUpdateManyWithoutAccommodationNestedInput
+  services?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutAccommodationNestedInput
+  blackouts?: Prisma.BlackoutDateUncheckedUpdateManyWithoutAccommodationNestedInput
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutAccommodationNestedInput
-  pricingConfig?: Prisma.PricingConfigUncheckedUpdateOneWithoutAccommodationNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutAccommodationNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedUpdateManyWithoutAccommodationANestedInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedUpdateManyWithoutAccommodationBNestedInput
-  dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutAccommodationNestedInput
 }
 
 export type AccommodationCreateManyInput = {
@@ -614,41 +639,44 @@ export type AccommodationCreateManyInput = {
   locationId: string
   name: string
   description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded: number
-  capacityMax: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.AccommodationCreateimagesInput | string[]
   area?: number | null
   bedrooms?: number | null
-  minNights?: number
-  minNoticeHours?: number
+  pricingTemplateId?: string | null
+  pricePerNight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  capacityMax?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  sharedAssetId?: string | null
   checkInTime?: string
   checkOutTime?: string
-  bufferAfterMinutes?: number
+  cleaningBufferMin?: number
+  minNights?: number
+  minNoticeHours?: number
   isActive?: boolean
-  images?: Prisma.AccommodationCreateimagesInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
-  pricingTemplateId?: string | null
 }
 
 export type AccommodationUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.AccommodationUpdateimagesInput | string[]
+  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricePerNight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
   capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
   extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNights?: Prisma.IntFieldUpdateOperationsInput | number
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
   checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
-  bufferAfterMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  cleaningBufferMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNights?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.AccommodationUpdateimagesInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -658,22 +686,24 @@ export type AccommodationUncheckedUpdateManyInput = {
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.AccommodationUpdateimagesInput | string[]
+  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pricePerNight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
   capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
   extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNights?: Prisma.IntFieldUpdateOperationsInput | number
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
   checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
-  bufferAfterMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  cleaningBufferMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNights?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.AccommodationUpdateimagesInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type AccommodationListRelationFilter = {
@@ -686,47 +716,42 @@ export type AccommodationOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type StringNullableListFilter<$PrismaModel = never> = {
-  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
-  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
-  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
-  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
-  isEmpty?: boolean
-}
-
 export type AccommodationCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
-  basePrice?: Prisma.SortOrder
+  images?: Prisma.SortOrder
+  area?: Prisma.SortOrder
+  bedrooms?: Prisma.SortOrder
+  pricingTemplateId?: Prisma.SortOrder
+  pricePerNight?: Prisma.SortOrder
+  weekendPrice?: Prisma.SortOrder
   capacityIncluded?: Prisma.SortOrder
   capacityMax?: Prisma.SortOrder
   extraGuestFee?: Prisma.SortOrder
-  area?: Prisma.SortOrder
-  bedrooms?: Prisma.SortOrder
-  minNights?: Prisma.SortOrder
-  minNoticeHours?: Prisma.SortOrder
+  sharedAssetId?: Prisma.SortOrder
   checkInTime?: Prisma.SortOrder
   checkOutTime?: Prisma.SortOrder
-  bufferAfterMinutes?: Prisma.SortOrder
+  cleaningBufferMin?: Prisma.SortOrder
+  minNights?: Prisma.SortOrder
+  minNoticeHours?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
-  images?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  pricingTemplateId?: Prisma.SortOrder
 }
 
 export type AccommodationAvgOrderByAggregateInput = {
-  basePrice?: Prisma.SortOrder
+  area?: Prisma.SortOrder
+  bedrooms?: Prisma.SortOrder
+  pricePerNight?: Prisma.SortOrder
+  weekendPrice?: Prisma.SortOrder
   capacityIncluded?: Prisma.SortOrder
   capacityMax?: Prisma.SortOrder
   extraGuestFee?: Prisma.SortOrder
-  area?: Prisma.SortOrder
-  bedrooms?: Prisma.SortOrder
+  cleaningBufferMin?: Prisma.SortOrder
   minNights?: Prisma.SortOrder
   minNoticeHours?: Prisma.SortOrder
-  bufferAfterMinutes?: Prisma.SortOrder
 }
 
 export type AccommodationMaxOrderByAggregateInput = {
@@ -734,21 +759,23 @@ export type AccommodationMaxOrderByAggregateInput = {
   locationId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
-  basePrice?: Prisma.SortOrder
+  area?: Prisma.SortOrder
+  bedrooms?: Prisma.SortOrder
+  pricingTemplateId?: Prisma.SortOrder
+  pricePerNight?: Prisma.SortOrder
+  weekendPrice?: Prisma.SortOrder
   capacityIncluded?: Prisma.SortOrder
   capacityMax?: Prisma.SortOrder
   extraGuestFee?: Prisma.SortOrder
-  area?: Prisma.SortOrder
-  bedrooms?: Prisma.SortOrder
-  minNights?: Prisma.SortOrder
-  minNoticeHours?: Prisma.SortOrder
+  sharedAssetId?: Prisma.SortOrder
   checkInTime?: Prisma.SortOrder
   checkOutTime?: Prisma.SortOrder
-  bufferAfterMinutes?: Prisma.SortOrder
+  cleaningBufferMin?: Prisma.SortOrder
+  minNights?: Prisma.SortOrder
+  minNoticeHours?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  pricingTemplateId?: Prisma.SortOrder
 }
 
 export type AccommodationMinOrderByAggregateInput = {
@@ -756,33 +783,36 @@ export type AccommodationMinOrderByAggregateInput = {
   locationId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
-  basePrice?: Prisma.SortOrder
+  area?: Prisma.SortOrder
+  bedrooms?: Prisma.SortOrder
+  pricingTemplateId?: Prisma.SortOrder
+  pricePerNight?: Prisma.SortOrder
+  weekendPrice?: Prisma.SortOrder
   capacityIncluded?: Prisma.SortOrder
   capacityMax?: Prisma.SortOrder
   extraGuestFee?: Prisma.SortOrder
-  area?: Prisma.SortOrder
-  bedrooms?: Prisma.SortOrder
-  minNights?: Prisma.SortOrder
-  minNoticeHours?: Prisma.SortOrder
+  sharedAssetId?: Prisma.SortOrder
   checkInTime?: Prisma.SortOrder
   checkOutTime?: Prisma.SortOrder
-  bufferAfterMinutes?: Prisma.SortOrder
+  cleaningBufferMin?: Prisma.SortOrder
+  minNights?: Prisma.SortOrder
+  minNoticeHours?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  pricingTemplateId?: Prisma.SortOrder
 }
 
 export type AccommodationSumOrderByAggregateInput = {
-  basePrice?: Prisma.SortOrder
+  area?: Prisma.SortOrder
+  bedrooms?: Prisma.SortOrder
+  pricePerNight?: Prisma.SortOrder
+  weekendPrice?: Prisma.SortOrder
   capacityIncluded?: Prisma.SortOrder
   capacityMax?: Prisma.SortOrder
   extraGuestFee?: Prisma.SortOrder
-  area?: Prisma.SortOrder
-  bedrooms?: Prisma.SortOrder
+  cleaningBufferMin?: Prisma.SortOrder
   minNights?: Prisma.SortOrder
   minNoticeHours?: Prisma.SortOrder
-  bufferAfterMinutes?: Prisma.SortOrder
 }
 
 export type AccommodationScalarRelationFilter = {
@@ -837,83 +867,46 @@ export type AccommodationUncheckedUpdateManyWithoutLocationNestedInput = {
   deleteMany?: Prisma.AccommodationScalarWhereInput | Prisma.AccommodationScalarWhereInput[]
 }
 
-export type AccommodationCreateimagesInput = {
-  set: string[]
+export type AccommodationCreateNestedManyWithoutSharedAssetInput = {
+  create?: Prisma.XOR<Prisma.AccommodationCreateWithoutSharedAssetInput, Prisma.AccommodationUncheckedCreateWithoutSharedAssetInput> | Prisma.AccommodationCreateWithoutSharedAssetInput[] | Prisma.AccommodationUncheckedCreateWithoutSharedAssetInput[]
+  connectOrCreate?: Prisma.AccommodationCreateOrConnectWithoutSharedAssetInput | Prisma.AccommodationCreateOrConnectWithoutSharedAssetInput[]
+  createMany?: Prisma.AccommodationCreateManySharedAssetInputEnvelope
+  connect?: Prisma.AccommodationWhereUniqueInput | Prisma.AccommodationWhereUniqueInput[]
 }
 
-export type DecimalFieldUpdateOperationsInput = {
-  set?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
+export type AccommodationUncheckedCreateNestedManyWithoutSharedAssetInput = {
+  create?: Prisma.XOR<Prisma.AccommodationCreateWithoutSharedAssetInput, Prisma.AccommodationUncheckedCreateWithoutSharedAssetInput> | Prisma.AccommodationCreateWithoutSharedAssetInput[] | Prisma.AccommodationUncheckedCreateWithoutSharedAssetInput[]
+  connectOrCreate?: Prisma.AccommodationCreateOrConnectWithoutSharedAssetInput | Prisma.AccommodationCreateOrConnectWithoutSharedAssetInput[]
+  createMany?: Prisma.AccommodationCreateManySharedAssetInputEnvelope
+  connect?: Prisma.AccommodationWhereUniqueInput | Prisma.AccommodationWhereUniqueInput[]
 }
 
-export type AccommodationUpdateimagesInput = {
-  set?: string[]
-  push?: string | string[]
+export type AccommodationUpdateManyWithoutSharedAssetNestedInput = {
+  create?: Prisma.XOR<Prisma.AccommodationCreateWithoutSharedAssetInput, Prisma.AccommodationUncheckedCreateWithoutSharedAssetInput> | Prisma.AccommodationCreateWithoutSharedAssetInput[] | Prisma.AccommodationUncheckedCreateWithoutSharedAssetInput[]
+  connectOrCreate?: Prisma.AccommodationCreateOrConnectWithoutSharedAssetInput | Prisma.AccommodationCreateOrConnectWithoutSharedAssetInput[]
+  upsert?: Prisma.AccommodationUpsertWithWhereUniqueWithoutSharedAssetInput | Prisma.AccommodationUpsertWithWhereUniqueWithoutSharedAssetInput[]
+  createMany?: Prisma.AccommodationCreateManySharedAssetInputEnvelope
+  set?: Prisma.AccommodationWhereUniqueInput | Prisma.AccommodationWhereUniqueInput[]
+  disconnect?: Prisma.AccommodationWhereUniqueInput | Prisma.AccommodationWhereUniqueInput[]
+  delete?: Prisma.AccommodationWhereUniqueInput | Prisma.AccommodationWhereUniqueInput[]
+  connect?: Prisma.AccommodationWhereUniqueInput | Prisma.AccommodationWhereUniqueInput[]
+  update?: Prisma.AccommodationUpdateWithWhereUniqueWithoutSharedAssetInput | Prisma.AccommodationUpdateWithWhereUniqueWithoutSharedAssetInput[]
+  updateMany?: Prisma.AccommodationUpdateManyWithWhereWithoutSharedAssetInput | Prisma.AccommodationUpdateManyWithWhereWithoutSharedAssetInput[]
+  deleteMany?: Prisma.AccommodationScalarWhereInput | Prisma.AccommodationScalarWhereInput[]
 }
 
-export type AccommodationCreateNestedOneWithoutAccommodationServicesInput = {
-  create?: Prisma.XOR<Prisma.AccommodationCreateWithoutAccommodationServicesInput, Prisma.AccommodationUncheckedCreateWithoutAccommodationServicesInput>
-  connectOrCreate?: Prisma.AccommodationCreateOrConnectWithoutAccommodationServicesInput
-  connect?: Prisma.AccommodationWhereUniqueInput
-}
-
-export type AccommodationUpdateOneRequiredWithoutAccommodationServicesNestedInput = {
-  create?: Prisma.XOR<Prisma.AccommodationCreateWithoutAccommodationServicesInput, Prisma.AccommodationUncheckedCreateWithoutAccommodationServicesInput>
-  connectOrCreate?: Prisma.AccommodationCreateOrConnectWithoutAccommodationServicesInput
-  upsert?: Prisma.AccommodationUpsertWithoutAccommodationServicesInput
-  connect?: Prisma.AccommodationWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.AccommodationUpdateToOneWithWhereWithoutAccommodationServicesInput, Prisma.AccommodationUpdateWithoutAccommodationServicesInput>, Prisma.AccommodationUncheckedUpdateWithoutAccommodationServicesInput>
-}
-
-export type AccommodationCreateNestedOneWithoutBlockingRulesAInput = {
-  create?: Prisma.XOR<Prisma.AccommodationCreateWithoutBlockingRulesAInput, Prisma.AccommodationUncheckedCreateWithoutBlockingRulesAInput>
-  connectOrCreate?: Prisma.AccommodationCreateOrConnectWithoutBlockingRulesAInput
-  connect?: Prisma.AccommodationWhereUniqueInput
-}
-
-export type AccommodationCreateNestedOneWithoutBlockingRulesBInput = {
-  create?: Prisma.XOR<Prisma.AccommodationCreateWithoutBlockingRulesBInput, Prisma.AccommodationUncheckedCreateWithoutBlockingRulesBInput>
-  connectOrCreate?: Prisma.AccommodationCreateOrConnectWithoutBlockingRulesBInput
-  connect?: Prisma.AccommodationWhereUniqueInput
-}
-
-export type AccommodationUpdateOneWithoutBlockingRulesANestedInput = {
-  create?: Prisma.XOR<Prisma.AccommodationCreateWithoutBlockingRulesAInput, Prisma.AccommodationUncheckedCreateWithoutBlockingRulesAInput>
-  connectOrCreate?: Prisma.AccommodationCreateOrConnectWithoutBlockingRulesAInput
-  upsert?: Prisma.AccommodationUpsertWithoutBlockingRulesAInput
-  disconnect?: Prisma.AccommodationWhereInput | boolean
-  delete?: Prisma.AccommodationWhereInput | boolean
-  connect?: Prisma.AccommodationWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.AccommodationUpdateToOneWithWhereWithoutBlockingRulesAInput, Prisma.AccommodationUpdateWithoutBlockingRulesAInput>, Prisma.AccommodationUncheckedUpdateWithoutBlockingRulesAInput>
-}
-
-export type AccommodationUpdateOneWithoutBlockingRulesBNestedInput = {
-  create?: Prisma.XOR<Prisma.AccommodationCreateWithoutBlockingRulesBInput, Prisma.AccommodationUncheckedCreateWithoutBlockingRulesBInput>
-  connectOrCreate?: Prisma.AccommodationCreateOrConnectWithoutBlockingRulesBInput
-  upsert?: Prisma.AccommodationUpsertWithoutBlockingRulesBInput
-  disconnect?: Prisma.AccommodationWhereInput | boolean
-  delete?: Prisma.AccommodationWhereInput | boolean
-  connect?: Prisma.AccommodationWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.AccommodationUpdateToOneWithWhereWithoutBlockingRulesBInput, Prisma.AccommodationUpdateWithoutBlockingRulesBInput>, Prisma.AccommodationUncheckedUpdateWithoutBlockingRulesBInput>
-}
-
-export type AccommodationCreateNestedOneWithoutOrderItemsInput = {
-  create?: Prisma.XOR<Prisma.AccommodationCreateWithoutOrderItemsInput, Prisma.AccommodationUncheckedCreateWithoutOrderItemsInput>
-  connectOrCreate?: Prisma.AccommodationCreateOrConnectWithoutOrderItemsInput
-  connect?: Prisma.AccommodationWhereUniqueInput
-}
-
-export type AccommodationUpdateOneWithoutOrderItemsNestedInput = {
-  create?: Prisma.XOR<Prisma.AccommodationCreateWithoutOrderItemsInput, Prisma.AccommodationUncheckedCreateWithoutOrderItemsInput>
-  connectOrCreate?: Prisma.AccommodationCreateOrConnectWithoutOrderItemsInput
-  upsert?: Prisma.AccommodationUpsertWithoutOrderItemsInput
-  disconnect?: Prisma.AccommodationWhereInput | boolean
-  delete?: Prisma.AccommodationWhereInput | boolean
-  connect?: Prisma.AccommodationWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.AccommodationUpdateToOneWithWhereWithoutOrderItemsInput, Prisma.AccommodationUpdateWithoutOrderItemsInput>, Prisma.AccommodationUncheckedUpdateWithoutOrderItemsInput>
+export type AccommodationUncheckedUpdateManyWithoutSharedAssetNestedInput = {
+  create?: Prisma.XOR<Prisma.AccommodationCreateWithoutSharedAssetInput, Prisma.AccommodationUncheckedCreateWithoutSharedAssetInput> | Prisma.AccommodationCreateWithoutSharedAssetInput[] | Prisma.AccommodationUncheckedCreateWithoutSharedAssetInput[]
+  connectOrCreate?: Prisma.AccommodationCreateOrConnectWithoutSharedAssetInput | Prisma.AccommodationCreateOrConnectWithoutSharedAssetInput[]
+  upsert?: Prisma.AccommodationUpsertWithWhereUniqueWithoutSharedAssetInput | Prisma.AccommodationUpsertWithWhereUniqueWithoutSharedAssetInput[]
+  createMany?: Prisma.AccommodationCreateManySharedAssetInputEnvelope
+  set?: Prisma.AccommodationWhereUniqueInput | Prisma.AccommodationWhereUniqueInput[]
+  disconnect?: Prisma.AccommodationWhereUniqueInput | Prisma.AccommodationWhereUniqueInput[]
+  delete?: Prisma.AccommodationWhereUniqueInput | Prisma.AccommodationWhereUniqueInput[]
+  connect?: Prisma.AccommodationWhereUniqueInput | Prisma.AccommodationWhereUniqueInput[]
+  update?: Prisma.AccommodationUpdateWithWhereUniqueWithoutSharedAssetInput | Prisma.AccommodationUpdateWithWhereUniqueWithoutSharedAssetInput[]
+  updateMany?: Prisma.AccommodationUpdateManyWithWhereWithoutSharedAssetInput | Prisma.AccommodationUpdateManyWithWhereWithoutSharedAssetInput[]
+  deleteMany?: Prisma.AccommodationScalarWhereInput | Prisma.AccommodationScalarWhereInput[]
 }
 
 export type AccommodationCreateNestedManyWithoutPricingTemplateInput = {
@@ -958,92 +951,131 @@ export type AccommodationUncheckedUpdateManyWithoutPricingTemplateNestedInput = 
   deleteMany?: Prisma.AccommodationScalarWhereInput | Prisma.AccommodationScalarWhereInput[]
 }
 
-export type AccommodationCreateNestedOneWithoutPricingConfigInput = {
-  create?: Prisma.XOR<Prisma.AccommodationCreateWithoutPricingConfigInput, Prisma.AccommodationUncheckedCreateWithoutPricingConfigInput>
-  connectOrCreate?: Prisma.AccommodationCreateOrConnectWithoutPricingConfigInput
+export type AccommodationCreateimagesInput = {
+  set: string[]
+}
+
+export type AccommodationUpdateimagesInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type AccommodationCreateNestedOneWithoutServicesInput = {
+  create?: Prisma.XOR<Prisma.AccommodationCreateWithoutServicesInput, Prisma.AccommodationUncheckedCreateWithoutServicesInput>
+  connectOrCreate?: Prisma.AccommodationCreateOrConnectWithoutServicesInput
   connect?: Prisma.AccommodationWhereUniqueInput
 }
 
-export type AccommodationUpdateOneWithoutPricingConfigNestedInput = {
-  create?: Prisma.XOR<Prisma.AccommodationCreateWithoutPricingConfigInput, Prisma.AccommodationUncheckedCreateWithoutPricingConfigInput>
-  connectOrCreate?: Prisma.AccommodationCreateOrConnectWithoutPricingConfigInput
-  upsert?: Prisma.AccommodationUpsertWithoutPricingConfigInput
+export type AccommodationUpdateOneRequiredWithoutServicesNestedInput = {
+  create?: Prisma.XOR<Prisma.AccommodationCreateWithoutServicesInput, Prisma.AccommodationUncheckedCreateWithoutServicesInput>
+  connectOrCreate?: Prisma.AccommodationCreateOrConnectWithoutServicesInput
+  upsert?: Prisma.AccommodationUpsertWithoutServicesInput
+  connect?: Prisma.AccommodationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AccommodationUpdateToOneWithWhereWithoutServicesInput, Prisma.AccommodationUpdateWithoutServicesInput>, Prisma.AccommodationUncheckedUpdateWithoutServicesInput>
+}
+
+export type AccommodationCreateNestedOneWithoutSeasonsInput = {
+  create?: Prisma.XOR<Prisma.AccommodationCreateWithoutSeasonsInput, Prisma.AccommodationUncheckedCreateWithoutSeasonsInput>
+  connectOrCreate?: Prisma.AccommodationCreateOrConnectWithoutSeasonsInput
+  connect?: Prisma.AccommodationWhereUniqueInput
+}
+
+export type AccommodationUpdateOneWithoutSeasonsNestedInput = {
+  create?: Prisma.XOR<Prisma.AccommodationCreateWithoutSeasonsInput, Prisma.AccommodationUncheckedCreateWithoutSeasonsInput>
+  connectOrCreate?: Prisma.AccommodationCreateOrConnectWithoutSeasonsInput
+  upsert?: Prisma.AccommodationUpsertWithoutSeasonsInput
   disconnect?: Prisma.AccommodationWhereInput | boolean
   delete?: Prisma.AccommodationWhereInput | boolean
   connect?: Prisma.AccommodationWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.AccommodationUpdateToOneWithWhereWithoutPricingConfigInput, Prisma.AccommodationUpdateWithoutPricingConfigInput>, Prisma.AccommodationUncheckedUpdateWithoutPricingConfigInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AccommodationUpdateToOneWithWhereWithoutSeasonsInput, Prisma.AccommodationUpdateWithoutSeasonsInput>, Prisma.AccommodationUncheckedUpdateWithoutSeasonsInput>
 }
 
-export type AccommodationCreateNestedOneWithoutDateBlocksInput = {
-  create?: Prisma.XOR<Prisma.AccommodationCreateWithoutDateBlocksInput, Prisma.AccommodationUncheckedCreateWithoutDateBlocksInput>
-  connectOrCreate?: Prisma.AccommodationCreateOrConnectWithoutDateBlocksInput
+export type AccommodationCreateNestedOneWithoutBlackoutsInput = {
+  create?: Prisma.XOR<Prisma.AccommodationCreateWithoutBlackoutsInput, Prisma.AccommodationUncheckedCreateWithoutBlackoutsInput>
+  connectOrCreate?: Prisma.AccommodationCreateOrConnectWithoutBlackoutsInput
   connect?: Prisma.AccommodationWhereUniqueInput
 }
 
-export type AccommodationUpdateOneWithoutDateBlocksNestedInput = {
-  create?: Prisma.XOR<Prisma.AccommodationCreateWithoutDateBlocksInput, Prisma.AccommodationUncheckedCreateWithoutDateBlocksInput>
-  connectOrCreate?: Prisma.AccommodationCreateOrConnectWithoutDateBlocksInput
-  upsert?: Prisma.AccommodationUpsertWithoutDateBlocksInput
+export type AccommodationUpdateOneWithoutBlackoutsNestedInput = {
+  create?: Prisma.XOR<Prisma.AccommodationCreateWithoutBlackoutsInput, Prisma.AccommodationUncheckedCreateWithoutBlackoutsInput>
+  connectOrCreate?: Prisma.AccommodationCreateOrConnectWithoutBlackoutsInput
+  upsert?: Prisma.AccommodationUpsertWithoutBlackoutsInput
   disconnect?: Prisma.AccommodationWhereInput | boolean
   delete?: Prisma.AccommodationWhereInput | boolean
   connect?: Prisma.AccommodationWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.AccommodationUpdateToOneWithWhereWithoutDateBlocksInput, Prisma.AccommodationUpdateWithoutDateBlocksInput>, Prisma.AccommodationUncheckedUpdateWithoutDateBlocksInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AccommodationUpdateToOneWithWhereWithoutBlackoutsInput, Prisma.AccommodationUpdateWithoutBlackoutsInput>, Prisma.AccommodationUncheckedUpdateWithoutBlackoutsInput>
+}
+
+export type AccommodationCreateNestedOneWithoutOrderItemsInput = {
+  create?: Prisma.XOR<Prisma.AccommodationCreateWithoutOrderItemsInput, Prisma.AccommodationUncheckedCreateWithoutOrderItemsInput>
+  connectOrCreate?: Prisma.AccommodationCreateOrConnectWithoutOrderItemsInput
+  connect?: Prisma.AccommodationWhereUniqueInput
+}
+
+export type AccommodationUpdateOneWithoutOrderItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.AccommodationCreateWithoutOrderItemsInput, Prisma.AccommodationUncheckedCreateWithoutOrderItemsInput>
+  connectOrCreate?: Prisma.AccommodationCreateOrConnectWithoutOrderItemsInput
+  upsert?: Prisma.AccommodationUpsertWithoutOrderItemsInput
+  disconnect?: Prisma.AccommodationWhereInput | boolean
+  delete?: Prisma.AccommodationWhereInput | boolean
+  connect?: Prisma.AccommodationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AccommodationUpdateToOneWithWhereWithoutOrderItemsInput, Prisma.AccommodationUpdateWithoutOrderItemsInput>, Prisma.AccommodationUncheckedUpdateWithoutOrderItemsInput>
 }
 
 export type AccommodationCreateWithoutLocationInput = {
   id?: string
   name: string
   description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded: number
-  capacityMax: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.AccommodationCreateimagesInput | string[]
   area?: number | null
   bedrooms?: number | null
-  minNights?: number
-  minNoticeHours?: number
+  pricePerNight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  capacityMax?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   checkInTime?: string
   checkOutTime?: string
-  bufferAfterMinutes?: number
+  cleaningBufferMin?: number
+  minNights?: number
+  minNoticeHours?: number
   isActive?: boolean
-  images?: Prisma.AccommodationCreateimagesInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
-  orderItems?: Prisma.OrderItemCreateNestedManyWithoutAccommodationInput
-  pricingConfig?: Prisma.PricingConfigCreateNestedOneWithoutAccommodationInput
   pricingTemplate?: Prisma.PricingTemplateCreateNestedOneWithoutAccommodationsInput
-  accommodationServices?: Prisma.AccommodationServiceCreateNestedManyWithoutAccommodationInput
-  blockingRulesA?: Prisma.BlockingRuleCreateNestedManyWithoutAccommodationAInput
-  blockingRulesB?: Prisma.BlockingRuleCreateNestedManyWithoutAccommodationBInput
-  dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutAccommodationInput
+  sharedAsset?: Prisma.SharedAssetCreateNestedOneWithoutAccommodationsInput
+  seasons?: Prisma.SeasonalRateCreateNestedManyWithoutAccommodationInput
+  services?: Prisma.AccommodationServiceCreateNestedManyWithoutAccommodationInput
+  blackouts?: Prisma.BlackoutDateCreateNestedManyWithoutAccommodationInput
+  orderItems?: Prisma.OrderItemCreateNestedManyWithoutAccommodationInput
 }
 
 export type AccommodationUncheckedCreateWithoutLocationInput = {
   id?: string
   name: string
   description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded: number
-  capacityMax: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.AccommodationCreateimagesInput | string[]
   area?: number | null
   bedrooms?: number | null
-  minNights?: number
-  minNoticeHours?: number
+  pricingTemplateId?: string | null
+  pricePerNight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  capacityMax?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  sharedAssetId?: string | null
   checkInTime?: string
   checkOutTime?: string
-  bufferAfterMinutes?: number
+  cleaningBufferMin?: number
+  minNights?: number
+  minNoticeHours?: number
   isActive?: boolean
-  images?: Prisma.AccommodationCreateimagesInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
-  pricingTemplateId?: string | null
+  seasons?: Prisma.SeasonalRateUncheckedCreateNestedManyWithoutAccommodationInput
+  services?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutAccommodationInput
+  blackouts?: Prisma.BlackoutDateUncheckedCreateNestedManyWithoutAccommodationInput
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutAccommodationInput
-  pricingConfig?: Prisma.PricingConfigUncheckedCreateNestedOneWithoutAccommodationInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutAccommodationInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutAccommodationAInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutAccommodationBInput
-  dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutAccommodationInput
 }
 
 export type AccommodationCreateOrConnectWithoutLocationInput = {
@@ -1080,562 +1112,134 @@ export type AccommodationScalarWhereInput = {
   locationId?: Prisma.StringFilter<"Accommodation"> | string
   name?: Prisma.StringFilter<"Accommodation"> | string
   description?: Prisma.StringNullableFilter<"Accommodation"> | string | null
-  basePrice?: Prisma.DecimalFilter<"Accommodation"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.StringNullableListFilter<"Accommodation">
+  area?: Prisma.IntNullableFilter<"Accommodation"> | number | null
+  bedrooms?: Prisma.IntNullableFilter<"Accommodation"> | number | null
+  pricingTemplateId?: Prisma.StringNullableFilter<"Accommodation"> | string | null
+  pricePerNight?: Prisma.DecimalNullableFilter<"Accommodation"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: Prisma.DecimalNullableFilter<"Accommodation"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   capacityIncluded?: Prisma.IntFilter<"Accommodation"> | number
   capacityMax?: Prisma.IntFilter<"Accommodation"> | number
   extraGuestFee?: Prisma.DecimalFilter<"Accommodation"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: Prisma.IntNullableFilter<"Accommodation"> | number | null
-  bedrooms?: Prisma.IntNullableFilter<"Accommodation"> | number | null
-  minNights?: Prisma.IntFilter<"Accommodation"> | number
-  minNoticeHours?: Prisma.IntFilter<"Accommodation"> | number
+  sharedAssetId?: Prisma.StringNullableFilter<"Accommodation"> | string | null
   checkInTime?: Prisma.StringFilter<"Accommodation"> | string
   checkOutTime?: Prisma.StringFilter<"Accommodation"> | string
-  bufferAfterMinutes?: Prisma.IntFilter<"Accommodation"> | number
+  cleaningBufferMin?: Prisma.IntFilter<"Accommodation"> | number
+  minNights?: Prisma.IntFilter<"Accommodation"> | number
+  minNoticeHours?: Prisma.IntFilter<"Accommodation"> | number
   isActive?: Prisma.BoolFilter<"Accommodation"> | boolean
-  images?: Prisma.StringNullableListFilter<"Accommodation">
   createdAt?: Prisma.DateTimeFilter<"Accommodation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Accommodation"> | Date | string
-  pricingTemplateId?: Prisma.StringNullableFilter<"Accommodation"> | string | null
 }
 
-export type AccommodationCreateWithoutAccommodationServicesInput = {
+export type AccommodationCreateWithoutSharedAssetInput = {
   id?: string
   name: string
   description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded: number
-  capacityMax: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.AccommodationCreateimagesInput | string[]
   area?: number | null
   bedrooms?: number | null
-  minNights?: number
-  minNoticeHours?: number
+  pricePerNight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  capacityMax?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   checkInTime?: string
   checkOutTime?: string
-  bufferAfterMinutes?: number
+  cleaningBufferMin?: number
+  minNights?: number
+  minNoticeHours?: number
   isActive?: boolean
-  images?: Prisma.AccommodationCreateimagesInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   location: Prisma.LocationCreateNestedOneWithoutAccommodationsInput
+  pricingTemplate?: Prisma.PricingTemplateCreateNestedOneWithoutAccommodationsInput
+  seasons?: Prisma.SeasonalRateCreateNestedManyWithoutAccommodationInput
+  services?: Prisma.AccommodationServiceCreateNestedManyWithoutAccommodationInput
+  blackouts?: Prisma.BlackoutDateCreateNestedManyWithoutAccommodationInput
   orderItems?: Prisma.OrderItemCreateNestedManyWithoutAccommodationInput
-  pricingConfig?: Prisma.PricingConfigCreateNestedOneWithoutAccommodationInput
-  pricingTemplate?: Prisma.PricingTemplateCreateNestedOneWithoutAccommodationsInput
-  blockingRulesA?: Prisma.BlockingRuleCreateNestedManyWithoutAccommodationAInput
-  blockingRulesB?: Prisma.BlockingRuleCreateNestedManyWithoutAccommodationBInput
-  dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutAccommodationInput
 }
 
-export type AccommodationUncheckedCreateWithoutAccommodationServicesInput = {
+export type AccommodationUncheckedCreateWithoutSharedAssetInput = {
   id?: string
   locationId: string
   name: string
   description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded: number
-  capacityMax: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.AccommodationCreateimagesInput | string[]
   area?: number | null
   bedrooms?: number | null
-  minNights?: number
-  minNoticeHours?: number
+  pricingTemplateId?: string | null
+  pricePerNight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  capacityMax?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   checkInTime?: string
   checkOutTime?: string
-  bufferAfterMinutes?: number
+  cleaningBufferMin?: number
+  minNights?: number
+  minNoticeHours?: number
   isActive?: boolean
-  images?: Prisma.AccommodationCreateimagesInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
-  pricingTemplateId?: string | null
+  seasons?: Prisma.SeasonalRateUncheckedCreateNestedManyWithoutAccommodationInput
+  services?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutAccommodationInput
+  blackouts?: Prisma.BlackoutDateUncheckedCreateNestedManyWithoutAccommodationInput
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutAccommodationInput
-  pricingConfig?: Prisma.PricingConfigUncheckedCreateNestedOneWithoutAccommodationInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutAccommodationAInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutAccommodationBInput
-  dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutAccommodationInput
 }
 
-export type AccommodationCreateOrConnectWithoutAccommodationServicesInput = {
+export type AccommodationCreateOrConnectWithoutSharedAssetInput = {
   where: Prisma.AccommodationWhereUniqueInput
-  create: Prisma.XOR<Prisma.AccommodationCreateWithoutAccommodationServicesInput, Prisma.AccommodationUncheckedCreateWithoutAccommodationServicesInput>
+  create: Prisma.XOR<Prisma.AccommodationCreateWithoutSharedAssetInput, Prisma.AccommodationUncheckedCreateWithoutSharedAssetInput>
 }
 
-export type AccommodationUpsertWithoutAccommodationServicesInput = {
-  update: Prisma.XOR<Prisma.AccommodationUpdateWithoutAccommodationServicesInput, Prisma.AccommodationUncheckedUpdateWithoutAccommodationServicesInput>
-  create: Prisma.XOR<Prisma.AccommodationCreateWithoutAccommodationServicesInput, Prisma.AccommodationUncheckedCreateWithoutAccommodationServicesInput>
-  where?: Prisma.AccommodationWhereInput
+export type AccommodationCreateManySharedAssetInputEnvelope = {
+  data: Prisma.AccommodationCreateManySharedAssetInput | Prisma.AccommodationCreateManySharedAssetInput[]
+  skipDuplicates?: boolean
 }
 
-export type AccommodationUpdateToOneWithWhereWithoutAccommodationServicesInput = {
-  where?: Prisma.AccommodationWhereInput
-  data: Prisma.XOR<Prisma.AccommodationUpdateWithoutAccommodationServicesInput, Prisma.AccommodationUncheckedUpdateWithoutAccommodationServicesInput>
-}
-
-export type AccommodationUpdateWithoutAccommodationServicesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNights?: Prisma.IntFieldUpdateOperationsInput | number
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
-  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
-  bufferAfterMinutes?: Prisma.IntFieldUpdateOperationsInput | number
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.AccommodationUpdateimagesInput | string[]
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  location?: Prisma.LocationUpdateOneRequiredWithoutAccommodationsNestedInput
-  orderItems?: Prisma.OrderItemUpdateManyWithoutAccommodationNestedInput
-  pricingConfig?: Prisma.PricingConfigUpdateOneWithoutAccommodationNestedInput
-  pricingTemplate?: Prisma.PricingTemplateUpdateOneWithoutAccommodationsNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUpdateManyWithoutAccommodationANestedInput
-  blockingRulesB?: Prisma.BlockingRuleUpdateManyWithoutAccommodationBNestedInput
-  dateBlocks?: Prisma.DateBlockUpdateManyWithoutAccommodationNestedInput
-}
-
-export type AccommodationUncheckedUpdateWithoutAccommodationServicesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNights?: Prisma.IntFieldUpdateOperationsInput | number
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
-  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
-  bufferAfterMinutes?: Prisma.IntFieldUpdateOperationsInput | number
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.AccommodationUpdateimagesInput | string[]
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutAccommodationNestedInput
-  pricingConfig?: Prisma.PricingConfigUncheckedUpdateOneWithoutAccommodationNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedUpdateManyWithoutAccommodationANestedInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedUpdateManyWithoutAccommodationBNestedInput
-  dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutAccommodationNestedInput
-}
-
-export type AccommodationCreateWithoutBlockingRulesAInput = {
-  id?: string
-  name: string
-  description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded: number
-  capacityMax: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: number | null
-  bedrooms?: number | null
-  minNights?: number
-  minNoticeHours?: number
-  checkInTime?: string
-  checkOutTime?: string
-  bufferAfterMinutes?: number
-  isActive?: boolean
-  images?: Prisma.AccommodationCreateimagesInput | string[]
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  location: Prisma.LocationCreateNestedOneWithoutAccommodationsInput
-  orderItems?: Prisma.OrderItemCreateNestedManyWithoutAccommodationInput
-  pricingConfig?: Prisma.PricingConfigCreateNestedOneWithoutAccommodationInput
-  pricingTemplate?: Prisma.PricingTemplateCreateNestedOneWithoutAccommodationsInput
-  accommodationServices?: Prisma.AccommodationServiceCreateNestedManyWithoutAccommodationInput
-  blockingRulesB?: Prisma.BlockingRuleCreateNestedManyWithoutAccommodationBInput
-  dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutAccommodationInput
-}
-
-export type AccommodationUncheckedCreateWithoutBlockingRulesAInput = {
-  id?: string
-  locationId: string
-  name: string
-  description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded: number
-  capacityMax: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: number | null
-  bedrooms?: number | null
-  minNights?: number
-  minNoticeHours?: number
-  checkInTime?: string
-  checkOutTime?: string
-  bufferAfterMinutes?: number
-  isActive?: boolean
-  images?: Prisma.AccommodationCreateimagesInput | string[]
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  pricingTemplateId?: string | null
-  orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutAccommodationInput
-  pricingConfig?: Prisma.PricingConfigUncheckedCreateNestedOneWithoutAccommodationInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutAccommodationInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutAccommodationBInput
-  dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutAccommodationInput
-}
-
-export type AccommodationCreateOrConnectWithoutBlockingRulesAInput = {
+export type AccommodationUpsertWithWhereUniqueWithoutSharedAssetInput = {
   where: Prisma.AccommodationWhereUniqueInput
-  create: Prisma.XOR<Prisma.AccommodationCreateWithoutBlockingRulesAInput, Prisma.AccommodationUncheckedCreateWithoutBlockingRulesAInput>
+  update: Prisma.XOR<Prisma.AccommodationUpdateWithoutSharedAssetInput, Prisma.AccommodationUncheckedUpdateWithoutSharedAssetInput>
+  create: Prisma.XOR<Prisma.AccommodationCreateWithoutSharedAssetInput, Prisma.AccommodationUncheckedCreateWithoutSharedAssetInput>
 }
 
-export type AccommodationCreateWithoutBlockingRulesBInput = {
-  id?: string
-  name: string
-  description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded: number
-  capacityMax: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: number | null
-  bedrooms?: number | null
-  minNights?: number
-  minNoticeHours?: number
-  checkInTime?: string
-  checkOutTime?: string
-  bufferAfterMinutes?: number
-  isActive?: boolean
-  images?: Prisma.AccommodationCreateimagesInput | string[]
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  location: Prisma.LocationCreateNestedOneWithoutAccommodationsInput
-  orderItems?: Prisma.OrderItemCreateNestedManyWithoutAccommodationInput
-  pricingConfig?: Prisma.PricingConfigCreateNestedOneWithoutAccommodationInput
-  pricingTemplate?: Prisma.PricingTemplateCreateNestedOneWithoutAccommodationsInput
-  accommodationServices?: Prisma.AccommodationServiceCreateNestedManyWithoutAccommodationInput
-  blockingRulesA?: Prisma.BlockingRuleCreateNestedManyWithoutAccommodationAInput
-  dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutAccommodationInput
-}
-
-export type AccommodationUncheckedCreateWithoutBlockingRulesBInput = {
-  id?: string
-  locationId: string
-  name: string
-  description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded: number
-  capacityMax: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: number | null
-  bedrooms?: number | null
-  minNights?: number
-  minNoticeHours?: number
-  checkInTime?: string
-  checkOutTime?: string
-  bufferAfterMinutes?: number
-  isActive?: boolean
-  images?: Prisma.AccommodationCreateimagesInput | string[]
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  pricingTemplateId?: string | null
-  orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutAccommodationInput
-  pricingConfig?: Prisma.PricingConfigUncheckedCreateNestedOneWithoutAccommodationInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutAccommodationInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutAccommodationAInput
-  dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutAccommodationInput
-}
-
-export type AccommodationCreateOrConnectWithoutBlockingRulesBInput = {
+export type AccommodationUpdateWithWhereUniqueWithoutSharedAssetInput = {
   where: Prisma.AccommodationWhereUniqueInput
-  create: Prisma.XOR<Prisma.AccommodationCreateWithoutBlockingRulesBInput, Prisma.AccommodationUncheckedCreateWithoutBlockingRulesBInput>
+  data: Prisma.XOR<Prisma.AccommodationUpdateWithoutSharedAssetInput, Prisma.AccommodationUncheckedUpdateWithoutSharedAssetInput>
 }
 
-export type AccommodationUpsertWithoutBlockingRulesAInput = {
-  update: Prisma.XOR<Prisma.AccommodationUpdateWithoutBlockingRulesAInput, Prisma.AccommodationUncheckedUpdateWithoutBlockingRulesAInput>
-  create: Prisma.XOR<Prisma.AccommodationCreateWithoutBlockingRulesAInput, Prisma.AccommodationUncheckedCreateWithoutBlockingRulesAInput>
-  where?: Prisma.AccommodationWhereInput
-}
-
-export type AccommodationUpdateToOneWithWhereWithoutBlockingRulesAInput = {
-  where?: Prisma.AccommodationWhereInput
-  data: Prisma.XOR<Prisma.AccommodationUpdateWithoutBlockingRulesAInput, Prisma.AccommodationUncheckedUpdateWithoutBlockingRulesAInput>
-}
-
-export type AccommodationUpdateWithoutBlockingRulesAInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNights?: Prisma.IntFieldUpdateOperationsInput | number
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
-  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
-  bufferAfterMinutes?: Prisma.IntFieldUpdateOperationsInput | number
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.AccommodationUpdateimagesInput | string[]
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  location?: Prisma.LocationUpdateOneRequiredWithoutAccommodationsNestedInput
-  orderItems?: Prisma.OrderItemUpdateManyWithoutAccommodationNestedInput
-  pricingConfig?: Prisma.PricingConfigUpdateOneWithoutAccommodationNestedInput
-  pricingTemplate?: Prisma.PricingTemplateUpdateOneWithoutAccommodationsNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUpdateManyWithoutAccommodationNestedInput
-  blockingRulesB?: Prisma.BlockingRuleUpdateManyWithoutAccommodationBNestedInput
-  dateBlocks?: Prisma.DateBlockUpdateManyWithoutAccommodationNestedInput
-}
-
-export type AccommodationUncheckedUpdateWithoutBlockingRulesAInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNights?: Prisma.IntFieldUpdateOperationsInput | number
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
-  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
-  bufferAfterMinutes?: Prisma.IntFieldUpdateOperationsInput | number
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.AccommodationUpdateimagesInput | string[]
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutAccommodationNestedInput
-  pricingConfig?: Prisma.PricingConfigUncheckedUpdateOneWithoutAccommodationNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutAccommodationNestedInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedUpdateManyWithoutAccommodationBNestedInput
-  dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutAccommodationNestedInput
-}
-
-export type AccommodationUpsertWithoutBlockingRulesBInput = {
-  update: Prisma.XOR<Prisma.AccommodationUpdateWithoutBlockingRulesBInput, Prisma.AccommodationUncheckedUpdateWithoutBlockingRulesBInput>
-  create: Prisma.XOR<Prisma.AccommodationCreateWithoutBlockingRulesBInput, Prisma.AccommodationUncheckedCreateWithoutBlockingRulesBInput>
-  where?: Prisma.AccommodationWhereInput
-}
-
-export type AccommodationUpdateToOneWithWhereWithoutBlockingRulesBInput = {
-  where?: Prisma.AccommodationWhereInput
-  data: Prisma.XOR<Prisma.AccommodationUpdateWithoutBlockingRulesBInput, Prisma.AccommodationUncheckedUpdateWithoutBlockingRulesBInput>
-}
-
-export type AccommodationUpdateWithoutBlockingRulesBInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNights?: Prisma.IntFieldUpdateOperationsInput | number
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
-  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
-  bufferAfterMinutes?: Prisma.IntFieldUpdateOperationsInput | number
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.AccommodationUpdateimagesInput | string[]
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  location?: Prisma.LocationUpdateOneRequiredWithoutAccommodationsNestedInput
-  orderItems?: Prisma.OrderItemUpdateManyWithoutAccommodationNestedInput
-  pricingConfig?: Prisma.PricingConfigUpdateOneWithoutAccommodationNestedInput
-  pricingTemplate?: Prisma.PricingTemplateUpdateOneWithoutAccommodationsNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUpdateManyWithoutAccommodationNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUpdateManyWithoutAccommodationANestedInput
-  dateBlocks?: Prisma.DateBlockUpdateManyWithoutAccommodationNestedInput
-}
-
-export type AccommodationUncheckedUpdateWithoutBlockingRulesBInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNights?: Prisma.IntFieldUpdateOperationsInput | number
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
-  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
-  bufferAfterMinutes?: Prisma.IntFieldUpdateOperationsInput | number
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.AccommodationUpdateimagesInput | string[]
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutAccommodationNestedInput
-  pricingConfig?: Prisma.PricingConfigUncheckedUpdateOneWithoutAccommodationNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutAccommodationNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedUpdateManyWithoutAccommodationANestedInput
-  dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutAccommodationNestedInput
-}
-
-export type AccommodationCreateWithoutOrderItemsInput = {
-  id?: string
-  name: string
-  description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded: number
-  capacityMax: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: number | null
-  bedrooms?: number | null
-  minNights?: number
-  minNoticeHours?: number
-  checkInTime?: string
-  checkOutTime?: string
-  bufferAfterMinutes?: number
-  isActive?: boolean
-  images?: Prisma.AccommodationCreateimagesInput | string[]
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  location: Prisma.LocationCreateNestedOneWithoutAccommodationsInput
-  pricingConfig?: Prisma.PricingConfigCreateNestedOneWithoutAccommodationInput
-  pricingTemplate?: Prisma.PricingTemplateCreateNestedOneWithoutAccommodationsInput
-  accommodationServices?: Prisma.AccommodationServiceCreateNestedManyWithoutAccommodationInput
-  blockingRulesA?: Prisma.BlockingRuleCreateNestedManyWithoutAccommodationAInput
-  blockingRulesB?: Prisma.BlockingRuleCreateNestedManyWithoutAccommodationBInput
-  dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutAccommodationInput
-}
-
-export type AccommodationUncheckedCreateWithoutOrderItemsInput = {
-  id?: string
-  locationId: string
-  name: string
-  description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded: number
-  capacityMax: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: number | null
-  bedrooms?: number | null
-  minNights?: number
-  minNoticeHours?: number
-  checkInTime?: string
-  checkOutTime?: string
-  bufferAfterMinutes?: number
-  isActive?: boolean
-  images?: Prisma.AccommodationCreateimagesInput | string[]
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  pricingTemplateId?: string | null
-  pricingConfig?: Prisma.PricingConfigUncheckedCreateNestedOneWithoutAccommodationInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutAccommodationInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutAccommodationAInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutAccommodationBInput
-  dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutAccommodationInput
-}
-
-export type AccommodationCreateOrConnectWithoutOrderItemsInput = {
-  where: Prisma.AccommodationWhereUniqueInput
-  create: Prisma.XOR<Prisma.AccommodationCreateWithoutOrderItemsInput, Prisma.AccommodationUncheckedCreateWithoutOrderItemsInput>
-}
-
-export type AccommodationUpsertWithoutOrderItemsInput = {
-  update: Prisma.XOR<Prisma.AccommodationUpdateWithoutOrderItemsInput, Prisma.AccommodationUncheckedUpdateWithoutOrderItemsInput>
-  create: Prisma.XOR<Prisma.AccommodationCreateWithoutOrderItemsInput, Prisma.AccommodationUncheckedCreateWithoutOrderItemsInput>
-  where?: Prisma.AccommodationWhereInput
-}
-
-export type AccommodationUpdateToOneWithWhereWithoutOrderItemsInput = {
-  where?: Prisma.AccommodationWhereInput
-  data: Prisma.XOR<Prisma.AccommodationUpdateWithoutOrderItemsInput, Prisma.AccommodationUncheckedUpdateWithoutOrderItemsInput>
-}
-
-export type AccommodationUpdateWithoutOrderItemsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNights?: Prisma.IntFieldUpdateOperationsInput | number
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
-  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
-  bufferAfterMinutes?: Prisma.IntFieldUpdateOperationsInput | number
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.AccommodationUpdateimagesInput | string[]
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  location?: Prisma.LocationUpdateOneRequiredWithoutAccommodationsNestedInput
-  pricingConfig?: Prisma.PricingConfigUpdateOneWithoutAccommodationNestedInput
-  pricingTemplate?: Prisma.PricingTemplateUpdateOneWithoutAccommodationsNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUpdateManyWithoutAccommodationNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUpdateManyWithoutAccommodationANestedInput
-  blockingRulesB?: Prisma.BlockingRuleUpdateManyWithoutAccommodationBNestedInput
-  dateBlocks?: Prisma.DateBlockUpdateManyWithoutAccommodationNestedInput
-}
-
-export type AccommodationUncheckedUpdateWithoutOrderItemsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNights?: Prisma.IntFieldUpdateOperationsInput | number
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
-  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
-  bufferAfterMinutes?: Prisma.IntFieldUpdateOperationsInput | number
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.AccommodationUpdateimagesInput | string[]
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  pricingConfig?: Prisma.PricingConfigUncheckedUpdateOneWithoutAccommodationNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutAccommodationNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedUpdateManyWithoutAccommodationANestedInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedUpdateManyWithoutAccommodationBNestedInput
-  dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutAccommodationNestedInput
+export type AccommodationUpdateManyWithWhereWithoutSharedAssetInput = {
+  where: Prisma.AccommodationScalarWhereInput
+  data: Prisma.XOR<Prisma.AccommodationUpdateManyMutationInput, Prisma.AccommodationUncheckedUpdateManyWithoutSharedAssetInput>
 }
 
 export type AccommodationCreateWithoutPricingTemplateInput = {
   id?: string
   name: string
   description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded: number
-  capacityMax: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.AccommodationCreateimagesInput | string[]
   area?: number | null
   bedrooms?: number | null
-  minNights?: number
-  minNoticeHours?: number
+  pricePerNight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  capacityMax?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   checkInTime?: string
   checkOutTime?: string
-  bufferAfterMinutes?: number
+  cleaningBufferMin?: number
+  minNights?: number
+  minNoticeHours?: number
   isActive?: boolean
-  images?: Prisma.AccommodationCreateimagesInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   location: Prisma.LocationCreateNestedOneWithoutAccommodationsInput
+  sharedAsset?: Prisma.SharedAssetCreateNestedOneWithoutAccommodationsInput
+  seasons?: Prisma.SeasonalRateCreateNestedManyWithoutAccommodationInput
+  services?: Prisma.AccommodationServiceCreateNestedManyWithoutAccommodationInput
+  blackouts?: Prisma.BlackoutDateCreateNestedManyWithoutAccommodationInput
   orderItems?: Prisma.OrderItemCreateNestedManyWithoutAccommodationInput
-  pricingConfig?: Prisma.PricingConfigCreateNestedOneWithoutAccommodationInput
-  accommodationServices?: Prisma.AccommodationServiceCreateNestedManyWithoutAccommodationInput
-  blockingRulesA?: Prisma.BlockingRuleCreateNestedManyWithoutAccommodationAInput
-  blockingRulesB?: Prisma.BlockingRuleCreateNestedManyWithoutAccommodationBInput
-  dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutAccommodationInput
 }
 
 export type AccommodationUncheckedCreateWithoutPricingTemplateInput = {
@@ -1643,27 +1247,27 @@ export type AccommodationUncheckedCreateWithoutPricingTemplateInput = {
   locationId: string
   name: string
   description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded: number
-  capacityMax: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.AccommodationCreateimagesInput | string[]
   area?: number | null
   bedrooms?: number | null
-  minNights?: number
-  minNoticeHours?: number
+  pricePerNight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  capacityMax?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  sharedAssetId?: string | null
   checkInTime?: string
   checkOutTime?: string
-  bufferAfterMinutes?: number
+  cleaningBufferMin?: number
+  minNights?: number
+  minNoticeHours?: number
   isActive?: boolean
-  images?: Prisma.AccommodationCreateimagesInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
+  seasons?: Prisma.SeasonalRateUncheckedCreateNestedManyWithoutAccommodationInput
+  services?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutAccommodationInput
+  blackouts?: Prisma.BlackoutDateUncheckedCreateNestedManyWithoutAccommodationInput
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutAccommodationInput
-  pricingConfig?: Prisma.PricingConfigUncheckedCreateNestedOneWithoutAccommodationInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutAccommodationInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutAccommodationAInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutAccommodationBInput
-  dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutAccommodationInput
 }
 
 export type AccommodationCreateOrConnectWithoutPricingTemplateInput = {
@@ -1692,360 +1296,724 @@ export type AccommodationUpdateManyWithWhereWithoutPricingTemplateInput = {
   data: Prisma.XOR<Prisma.AccommodationUpdateManyMutationInput, Prisma.AccommodationUncheckedUpdateManyWithoutPricingTemplateInput>
 }
 
-export type AccommodationCreateWithoutPricingConfigInput = {
+export type AccommodationCreateWithoutServicesInput = {
   id?: string
   name: string
   description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded: number
-  capacityMax: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.AccommodationCreateimagesInput | string[]
   area?: number | null
   bedrooms?: number | null
-  minNights?: number
-  minNoticeHours?: number
+  pricePerNight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  capacityMax?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   checkInTime?: string
   checkOutTime?: string
-  bufferAfterMinutes?: number
+  cleaningBufferMin?: number
+  minNights?: number
+  minNoticeHours?: number
   isActive?: boolean
-  images?: Prisma.AccommodationCreateimagesInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   location: Prisma.LocationCreateNestedOneWithoutAccommodationsInput
-  orderItems?: Prisma.OrderItemCreateNestedManyWithoutAccommodationInput
   pricingTemplate?: Prisma.PricingTemplateCreateNestedOneWithoutAccommodationsInput
-  accommodationServices?: Prisma.AccommodationServiceCreateNestedManyWithoutAccommodationInput
-  blockingRulesA?: Prisma.BlockingRuleCreateNestedManyWithoutAccommodationAInput
-  blockingRulesB?: Prisma.BlockingRuleCreateNestedManyWithoutAccommodationBInput
-  dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutAccommodationInput
+  sharedAsset?: Prisma.SharedAssetCreateNestedOneWithoutAccommodationsInput
+  seasons?: Prisma.SeasonalRateCreateNestedManyWithoutAccommodationInput
+  blackouts?: Prisma.BlackoutDateCreateNestedManyWithoutAccommodationInput
+  orderItems?: Prisma.OrderItemCreateNestedManyWithoutAccommodationInput
 }
 
-export type AccommodationUncheckedCreateWithoutPricingConfigInput = {
+export type AccommodationUncheckedCreateWithoutServicesInput = {
   id?: string
   locationId: string
   name: string
   description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded: number
-  capacityMax: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.AccommodationCreateimagesInput | string[]
   area?: number | null
   bedrooms?: number | null
-  minNights?: number
-  minNoticeHours?: number
+  pricingTemplateId?: string | null
+  pricePerNight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  capacityMax?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  sharedAssetId?: string | null
   checkInTime?: string
   checkOutTime?: string
-  bufferAfterMinutes?: number
+  cleaningBufferMin?: number
+  minNights?: number
+  minNoticeHours?: number
   isActive?: boolean
-  images?: Prisma.AccommodationCreateimagesInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
-  pricingTemplateId?: string | null
+  seasons?: Prisma.SeasonalRateUncheckedCreateNestedManyWithoutAccommodationInput
+  blackouts?: Prisma.BlackoutDateUncheckedCreateNestedManyWithoutAccommodationInput
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutAccommodationInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutAccommodationInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutAccommodationAInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutAccommodationBInput
-  dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutAccommodationInput
 }
 
-export type AccommodationCreateOrConnectWithoutPricingConfigInput = {
+export type AccommodationCreateOrConnectWithoutServicesInput = {
   where: Prisma.AccommodationWhereUniqueInput
-  create: Prisma.XOR<Prisma.AccommodationCreateWithoutPricingConfigInput, Prisma.AccommodationUncheckedCreateWithoutPricingConfigInput>
+  create: Prisma.XOR<Prisma.AccommodationCreateWithoutServicesInput, Prisma.AccommodationUncheckedCreateWithoutServicesInput>
 }
 
-export type AccommodationUpsertWithoutPricingConfigInput = {
-  update: Prisma.XOR<Prisma.AccommodationUpdateWithoutPricingConfigInput, Prisma.AccommodationUncheckedUpdateWithoutPricingConfigInput>
-  create: Prisma.XOR<Prisma.AccommodationCreateWithoutPricingConfigInput, Prisma.AccommodationUncheckedCreateWithoutPricingConfigInput>
+export type AccommodationUpsertWithoutServicesInput = {
+  update: Prisma.XOR<Prisma.AccommodationUpdateWithoutServicesInput, Prisma.AccommodationUncheckedUpdateWithoutServicesInput>
+  create: Prisma.XOR<Prisma.AccommodationCreateWithoutServicesInput, Prisma.AccommodationUncheckedCreateWithoutServicesInput>
   where?: Prisma.AccommodationWhereInput
 }
 
-export type AccommodationUpdateToOneWithWhereWithoutPricingConfigInput = {
+export type AccommodationUpdateToOneWithWhereWithoutServicesInput = {
   where?: Prisma.AccommodationWhereInput
-  data: Prisma.XOR<Prisma.AccommodationUpdateWithoutPricingConfigInput, Prisma.AccommodationUncheckedUpdateWithoutPricingConfigInput>
+  data: Prisma.XOR<Prisma.AccommodationUpdateWithoutServicesInput, Prisma.AccommodationUncheckedUpdateWithoutServicesInput>
 }
 
-export type AccommodationUpdateWithoutPricingConfigInput = {
+export type AccommodationUpdateWithoutServicesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.AccommodationUpdateimagesInput | string[]
+  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricePerNight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
   capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
   extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNights?: Prisma.IntFieldUpdateOperationsInput | number
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
   checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
-  bufferAfterMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  cleaningBufferMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNights?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.AccommodationUpdateimagesInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.LocationUpdateOneRequiredWithoutAccommodationsNestedInput
-  orderItems?: Prisma.OrderItemUpdateManyWithoutAccommodationNestedInput
   pricingTemplate?: Prisma.PricingTemplateUpdateOneWithoutAccommodationsNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUpdateManyWithoutAccommodationNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUpdateManyWithoutAccommodationANestedInput
-  blockingRulesB?: Prisma.BlockingRuleUpdateManyWithoutAccommodationBNestedInput
-  dateBlocks?: Prisma.DateBlockUpdateManyWithoutAccommodationNestedInput
+  sharedAsset?: Prisma.SharedAssetUpdateOneWithoutAccommodationsNestedInput
+  seasons?: Prisma.SeasonalRateUpdateManyWithoutAccommodationNestedInput
+  blackouts?: Prisma.BlackoutDateUpdateManyWithoutAccommodationNestedInput
+  orderItems?: Prisma.OrderItemUpdateManyWithoutAccommodationNestedInput
 }
 
-export type AccommodationUncheckedUpdateWithoutPricingConfigInput = {
+export type AccommodationUncheckedUpdateWithoutServicesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.AccommodationUpdateimagesInput | string[]
+  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pricePerNight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
   capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
   extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNights?: Prisma.IntFieldUpdateOperationsInput | number
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
   checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
-  bufferAfterMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  cleaningBufferMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNights?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.AccommodationUpdateimagesInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seasons?: Prisma.SeasonalRateUncheckedUpdateManyWithoutAccommodationNestedInput
+  blackouts?: Prisma.BlackoutDateUncheckedUpdateManyWithoutAccommodationNestedInput
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutAccommodationNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutAccommodationNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedUpdateManyWithoutAccommodationANestedInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedUpdateManyWithoutAccommodationBNestedInput
-  dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutAccommodationNestedInput
 }
 
-export type AccommodationCreateWithoutDateBlocksInput = {
+export type AccommodationCreateWithoutSeasonsInput = {
   id?: string
   name: string
   description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded: number
-  capacityMax: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.AccommodationCreateimagesInput | string[]
   area?: number | null
   bedrooms?: number | null
-  minNights?: number
-  minNoticeHours?: number
+  pricePerNight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  capacityMax?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   checkInTime?: string
   checkOutTime?: string
-  bufferAfterMinutes?: number
+  cleaningBufferMin?: number
+  minNights?: number
+  minNoticeHours?: number
   isActive?: boolean
-  images?: Prisma.AccommodationCreateimagesInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   location: Prisma.LocationCreateNestedOneWithoutAccommodationsInput
-  orderItems?: Prisma.OrderItemCreateNestedManyWithoutAccommodationInput
-  pricingConfig?: Prisma.PricingConfigCreateNestedOneWithoutAccommodationInput
   pricingTemplate?: Prisma.PricingTemplateCreateNestedOneWithoutAccommodationsInput
-  accommodationServices?: Prisma.AccommodationServiceCreateNestedManyWithoutAccommodationInput
-  blockingRulesA?: Prisma.BlockingRuleCreateNestedManyWithoutAccommodationAInput
-  blockingRulesB?: Prisma.BlockingRuleCreateNestedManyWithoutAccommodationBInput
+  sharedAsset?: Prisma.SharedAssetCreateNestedOneWithoutAccommodationsInput
+  services?: Prisma.AccommodationServiceCreateNestedManyWithoutAccommodationInput
+  blackouts?: Prisma.BlackoutDateCreateNestedManyWithoutAccommodationInput
+  orderItems?: Prisma.OrderItemCreateNestedManyWithoutAccommodationInput
 }
 
-export type AccommodationUncheckedCreateWithoutDateBlocksInput = {
+export type AccommodationUncheckedCreateWithoutSeasonsInput = {
   id?: string
   locationId: string
   name: string
   description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded: number
-  capacityMax: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.AccommodationCreateimagesInput | string[]
   area?: number | null
   bedrooms?: number | null
-  minNights?: number
-  minNoticeHours?: number
+  pricingTemplateId?: string | null
+  pricePerNight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  capacityMax?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  sharedAssetId?: string | null
   checkInTime?: string
   checkOutTime?: string
-  bufferAfterMinutes?: number
+  cleaningBufferMin?: number
+  minNights?: number
+  minNoticeHours?: number
   isActive?: boolean
-  images?: Prisma.AccommodationCreateimagesInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
-  pricingTemplateId?: string | null
+  services?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutAccommodationInput
+  blackouts?: Prisma.BlackoutDateUncheckedCreateNestedManyWithoutAccommodationInput
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutAccommodationInput
-  pricingConfig?: Prisma.PricingConfigUncheckedCreateNestedOneWithoutAccommodationInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutAccommodationInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutAccommodationAInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutAccommodationBInput
 }
 
-export type AccommodationCreateOrConnectWithoutDateBlocksInput = {
+export type AccommodationCreateOrConnectWithoutSeasonsInput = {
   where: Prisma.AccommodationWhereUniqueInput
-  create: Prisma.XOR<Prisma.AccommodationCreateWithoutDateBlocksInput, Prisma.AccommodationUncheckedCreateWithoutDateBlocksInput>
+  create: Prisma.XOR<Prisma.AccommodationCreateWithoutSeasonsInput, Prisma.AccommodationUncheckedCreateWithoutSeasonsInput>
 }
 
-export type AccommodationUpsertWithoutDateBlocksInput = {
-  update: Prisma.XOR<Prisma.AccommodationUpdateWithoutDateBlocksInput, Prisma.AccommodationUncheckedUpdateWithoutDateBlocksInput>
-  create: Prisma.XOR<Prisma.AccommodationCreateWithoutDateBlocksInput, Prisma.AccommodationUncheckedCreateWithoutDateBlocksInput>
+export type AccommodationUpsertWithoutSeasonsInput = {
+  update: Prisma.XOR<Prisma.AccommodationUpdateWithoutSeasonsInput, Prisma.AccommodationUncheckedUpdateWithoutSeasonsInput>
+  create: Prisma.XOR<Prisma.AccommodationCreateWithoutSeasonsInput, Prisma.AccommodationUncheckedCreateWithoutSeasonsInput>
   where?: Prisma.AccommodationWhereInput
 }
 
-export type AccommodationUpdateToOneWithWhereWithoutDateBlocksInput = {
+export type AccommodationUpdateToOneWithWhereWithoutSeasonsInput = {
   where?: Prisma.AccommodationWhereInput
-  data: Prisma.XOR<Prisma.AccommodationUpdateWithoutDateBlocksInput, Prisma.AccommodationUncheckedUpdateWithoutDateBlocksInput>
+  data: Prisma.XOR<Prisma.AccommodationUpdateWithoutSeasonsInput, Prisma.AccommodationUncheckedUpdateWithoutSeasonsInput>
 }
 
-export type AccommodationUpdateWithoutDateBlocksInput = {
+export type AccommodationUpdateWithoutSeasonsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.AccommodationUpdateimagesInput | string[]
+  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricePerNight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
   capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
   extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNights?: Prisma.IntFieldUpdateOperationsInput | number
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
   checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
-  bufferAfterMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  cleaningBufferMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNights?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.AccommodationUpdateimagesInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.LocationUpdateOneRequiredWithoutAccommodationsNestedInput
-  orderItems?: Prisma.OrderItemUpdateManyWithoutAccommodationNestedInput
-  pricingConfig?: Prisma.PricingConfigUpdateOneWithoutAccommodationNestedInput
   pricingTemplate?: Prisma.PricingTemplateUpdateOneWithoutAccommodationsNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUpdateManyWithoutAccommodationNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUpdateManyWithoutAccommodationANestedInput
-  blockingRulesB?: Prisma.BlockingRuleUpdateManyWithoutAccommodationBNestedInput
+  sharedAsset?: Prisma.SharedAssetUpdateOneWithoutAccommodationsNestedInput
+  services?: Prisma.AccommodationServiceUpdateManyWithoutAccommodationNestedInput
+  blackouts?: Prisma.BlackoutDateUpdateManyWithoutAccommodationNestedInput
+  orderItems?: Prisma.OrderItemUpdateManyWithoutAccommodationNestedInput
 }
 
-export type AccommodationUncheckedUpdateWithoutDateBlocksInput = {
+export type AccommodationUncheckedUpdateWithoutSeasonsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.AccommodationUpdateimagesInput | string[]
+  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pricePerNight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
   capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
   extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNights?: Prisma.IntFieldUpdateOperationsInput | number
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
   checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
-  bufferAfterMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  cleaningBufferMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNights?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.AccommodationUpdateimagesInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  services?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutAccommodationNestedInput
+  blackouts?: Prisma.BlackoutDateUncheckedUpdateManyWithoutAccommodationNestedInput
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutAccommodationNestedInput
-  pricingConfig?: Prisma.PricingConfigUncheckedUpdateOneWithoutAccommodationNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutAccommodationNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedUpdateManyWithoutAccommodationANestedInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedUpdateManyWithoutAccommodationBNestedInput
+}
+
+export type AccommodationCreateWithoutBlackoutsInput = {
+  id?: string
+  name: string
+  description?: string | null
+  images?: Prisma.AccommodationCreateimagesInput | string[]
+  area?: number | null
+  bedrooms?: number | null
+  pricePerNight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  capacityMax?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  checkInTime?: string
+  checkOutTime?: string
+  cleaningBufferMin?: number
+  minNights?: number
+  minNoticeHours?: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  location: Prisma.LocationCreateNestedOneWithoutAccommodationsInput
+  pricingTemplate?: Prisma.PricingTemplateCreateNestedOneWithoutAccommodationsInput
+  sharedAsset?: Prisma.SharedAssetCreateNestedOneWithoutAccommodationsInput
+  seasons?: Prisma.SeasonalRateCreateNestedManyWithoutAccommodationInput
+  services?: Prisma.AccommodationServiceCreateNestedManyWithoutAccommodationInput
+  orderItems?: Prisma.OrderItemCreateNestedManyWithoutAccommodationInput
+}
+
+export type AccommodationUncheckedCreateWithoutBlackoutsInput = {
+  id?: string
+  locationId: string
+  name: string
+  description?: string | null
+  images?: Prisma.AccommodationCreateimagesInput | string[]
+  area?: number | null
+  bedrooms?: number | null
+  pricingTemplateId?: string | null
+  pricePerNight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  capacityMax?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  sharedAssetId?: string | null
+  checkInTime?: string
+  checkOutTime?: string
+  cleaningBufferMin?: number
+  minNights?: number
+  minNoticeHours?: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  seasons?: Prisma.SeasonalRateUncheckedCreateNestedManyWithoutAccommodationInput
+  services?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutAccommodationInput
+  orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutAccommodationInput
+}
+
+export type AccommodationCreateOrConnectWithoutBlackoutsInput = {
+  where: Prisma.AccommodationWhereUniqueInput
+  create: Prisma.XOR<Prisma.AccommodationCreateWithoutBlackoutsInput, Prisma.AccommodationUncheckedCreateWithoutBlackoutsInput>
+}
+
+export type AccommodationUpsertWithoutBlackoutsInput = {
+  update: Prisma.XOR<Prisma.AccommodationUpdateWithoutBlackoutsInput, Prisma.AccommodationUncheckedUpdateWithoutBlackoutsInput>
+  create: Prisma.XOR<Prisma.AccommodationCreateWithoutBlackoutsInput, Prisma.AccommodationUncheckedCreateWithoutBlackoutsInput>
+  where?: Prisma.AccommodationWhereInput
+}
+
+export type AccommodationUpdateToOneWithWhereWithoutBlackoutsInput = {
+  where?: Prisma.AccommodationWhereInput
+  data: Prisma.XOR<Prisma.AccommodationUpdateWithoutBlackoutsInput, Prisma.AccommodationUncheckedUpdateWithoutBlackoutsInput>
+}
+
+export type AccommodationUpdateWithoutBlackoutsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.AccommodationUpdateimagesInput | string[]
+  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricePerNight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
+  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
+  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
+  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
+  cleaningBufferMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNights?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  location?: Prisma.LocationUpdateOneRequiredWithoutAccommodationsNestedInput
+  pricingTemplate?: Prisma.PricingTemplateUpdateOneWithoutAccommodationsNestedInput
+  sharedAsset?: Prisma.SharedAssetUpdateOneWithoutAccommodationsNestedInput
+  seasons?: Prisma.SeasonalRateUpdateManyWithoutAccommodationNestedInput
+  services?: Prisma.AccommodationServiceUpdateManyWithoutAccommodationNestedInput
+  orderItems?: Prisma.OrderItemUpdateManyWithoutAccommodationNestedInput
+}
+
+export type AccommodationUncheckedUpdateWithoutBlackoutsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.AccommodationUpdateimagesInput | string[]
+  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pricePerNight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
+  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
+  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
+  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
+  cleaningBufferMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNights?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  seasons?: Prisma.SeasonalRateUncheckedUpdateManyWithoutAccommodationNestedInput
+  services?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutAccommodationNestedInput
+  orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutAccommodationNestedInput
+}
+
+export type AccommodationCreateWithoutOrderItemsInput = {
+  id?: string
+  name: string
+  description?: string | null
+  images?: Prisma.AccommodationCreateimagesInput | string[]
+  area?: number | null
+  bedrooms?: number | null
+  pricePerNight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  capacityMax?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  checkInTime?: string
+  checkOutTime?: string
+  cleaningBufferMin?: number
+  minNights?: number
+  minNoticeHours?: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  location: Prisma.LocationCreateNestedOneWithoutAccommodationsInput
+  pricingTemplate?: Prisma.PricingTemplateCreateNestedOneWithoutAccommodationsInput
+  sharedAsset?: Prisma.SharedAssetCreateNestedOneWithoutAccommodationsInput
+  seasons?: Prisma.SeasonalRateCreateNestedManyWithoutAccommodationInput
+  services?: Prisma.AccommodationServiceCreateNestedManyWithoutAccommodationInput
+  blackouts?: Prisma.BlackoutDateCreateNestedManyWithoutAccommodationInput
+}
+
+export type AccommodationUncheckedCreateWithoutOrderItemsInput = {
+  id?: string
+  locationId: string
+  name: string
+  description?: string | null
+  images?: Prisma.AccommodationCreateimagesInput | string[]
+  area?: number | null
+  bedrooms?: number | null
+  pricingTemplateId?: string | null
+  pricePerNight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  capacityMax?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  sharedAssetId?: string | null
+  checkInTime?: string
+  checkOutTime?: string
+  cleaningBufferMin?: number
+  minNights?: number
+  minNoticeHours?: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  seasons?: Prisma.SeasonalRateUncheckedCreateNestedManyWithoutAccommodationInput
+  services?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutAccommodationInput
+  blackouts?: Prisma.BlackoutDateUncheckedCreateNestedManyWithoutAccommodationInput
+}
+
+export type AccommodationCreateOrConnectWithoutOrderItemsInput = {
+  where: Prisma.AccommodationWhereUniqueInput
+  create: Prisma.XOR<Prisma.AccommodationCreateWithoutOrderItemsInput, Prisma.AccommodationUncheckedCreateWithoutOrderItemsInput>
+}
+
+export type AccommodationUpsertWithoutOrderItemsInput = {
+  update: Prisma.XOR<Prisma.AccommodationUpdateWithoutOrderItemsInput, Prisma.AccommodationUncheckedUpdateWithoutOrderItemsInput>
+  create: Prisma.XOR<Prisma.AccommodationCreateWithoutOrderItemsInput, Prisma.AccommodationUncheckedCreateWithoutOrderItemsInput>
+  where?: Prisma.AccommodationWhereInput
+}
+
+export type AccommodationUpdateToOneWithWhereWithoutOrderItemsInput = {
+  where?: Prisma.AccommodationWhereInput
+  data: Prisma.XOR<Prisma.AccommodationUpdateWithoutOrderItemsInput, Prisma.AccommodationUncheckedUpdateWithoutOrderItemsInput>
+}
+
+export type AccommodationUpdateWithoutOrderItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.AccommodationUpdateimagesInput | string[]
+  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricePerNight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
+  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
+  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
+  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
+  cleaningBufferMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNights?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  location?: Prisma.LocationUpdateOneRequiredWithoutAccommodationsNestedInput
+  pricingTemplate?: Prisma.PricingTemplateUpdateOneWithoutAccommodationsNestedInput
+  sharedAsset?: Prisma.SharedAssetUpdateOneWithoutAccommodationsNestedInput
+  seasons?: Prisma.SeasonalRateUpdateManyWithoutAccommodationNestedInput
+  services?: Prisma.AccommodationServiceUpdateManyWithoutAccommodationNestedInput
+  blackouts?: Prisma.BlackoutDateUpdateManyWithoutAccommodationNestedInput
+}
+
+export type AccommodationUncheckedUpdateWithoutOrderItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.AccommodationUpdateimagesInput | string[]
+  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pricePerNight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
+  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
+  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
+  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
+  cleaningBufferMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNights?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  seasons?: Prisma.SeasonalRateUncheckedUpdateManyWithoutAccommodationNestedInput
+  services?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutAccommodationNestedInput
+  blackouts?: Prisma.BlackoutDateUncheckedUpdateManyWithoutAccommodationNestedInput
 }
 
 export type AccommodationCreateManyLocationInput = {
   id?: string
   name: string
   description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded: number
-  capacityMax: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.AccommodationCreateimagesInput | string[]
   area?: number | null
   bedrooms?: number | null
-  minNights?: number
-  minNoticeHours?: number
+  pricingTemplateId?: string | null
+  pricePerNight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  capacityMax?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  sharedAssetId?: string | null
   checkInTime?: string
   checkOutTime?: string
-  bufferAfterMinutes?: number
+  cleaningBufferMin?: number
+  minNights?: number
+  minNoticeHours?: number
   isActive?: boolean
-  images?: Prisma.AccommodationCreateimagesInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
-  pricingTemplateId?: string | null
 }
 
 export type AccommodationUpdateWithoutLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.AccommodationUpdateimagesInput | string[]
+  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricePerNight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
   capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
   extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNights?: Prisma.IntFieldUpdateOperationsInput | number
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
   checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
-  bufferAfterMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  cleaningBufferMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNights?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.AccommodationUpdateimagesInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  orderItems?: Prisma.OrderItemUpdateManyWithoutAccommodationNestedInput
-  pricingConfig?: Prisma.PricingConfigUpdateOneWithoutAccommodationNestedInput
   pricingTemplate?: Prisma.PricingTemplateUpdateOneWithoutAccommodationsNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUpdateManyWithoutAccommodationNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUpdateManyWithoutAccommodationANestedInput
-  blockingRulesB?: Prisma.BlockingRuleUpdateManyWithoutAccommodationBNestedInput
-  dateBlocks?: Prisma.DateBlockUpdateManyWithoutAccommodationNestedInput
+  sharedAsset?: Prisma.SharedAssetUpdateOneWithoutAccommodationsNestedInput
+  seasons?: Prisma.SeasonalRateUpdateManyWithoutAccommodationNestedInput
+  services?: Prisma.AccommodationServiceUpdateManyWithoutAccommodationNestedInput
+  blackouts?: Prisma.BlackoutDateUpdateManyWithoutAccommodationNestedInput
+  orderItems?: Prisma.OrderItemUpdateManyWithoutAccommodationNestedInput
 }
 
 export type AccommodationUncheckedUpdateWithoutLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.AccommodationUpdateimagesInput | string[]
+  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pricePerNight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
   capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
   extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNights?: Prisma.IntFieldUpdateOperationsInput | number
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
   checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
-  bufferAfterMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  cleaningBufferMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNights?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.AccommodationUpdateimagesInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seasons?: Prisma.SeasonalRateUncheckedUpdateManyWithoutAccommodationNestedInput
+  services?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutAccommodationNestedInput
+  blackouts?: Prisma.BlackoutDateUncheckedUpdateManyWithoutAccommodationNestedInput
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutAccommodationNestedInput
-  pricingConfig?: Prisma.PricingConfigUncheckedUpdateOneWithoutAccommodationNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutAccommodationNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedUpdateManyWithoutAccommodationANestedInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedUpdateManyWithoutAccommodationBNestedInput
-  dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutAccommodationNestedInput
 }
 
 export type AccommodationUncheckedUpdateManyWithoutLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.AccommodationUpdateimagesInput | string[]
+  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pricePerNight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
   capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
   extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNights?: Prisma.IntFieldUpdateOperationsInput | number
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
   checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
-  bufferAfterMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  cleaningBufferMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNights?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.AccommodationUpdateimagesInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AccommodationCreateManySharedAssetInput = {
+  id?: string
+  locationId: string
+  name: string
+  description?: string | null
+  images?: Prisma.AccommodationCreateimagesInput | string[]
+  area?: number | null
+  bedrooms?: number | null
+  pricingTemplateId?: string | null
+  pricePerNight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  capacityMax?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  checkInTime?: string
+  checkOutTime?: string
+  cleaningBufferMin?: number
+  minNights?: number
+  minNoticeHours?: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AccommodationUpdateWithoutSharedAssetInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.AccommodationUpdateimagesInput | string[]
+  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricePerNight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
+  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
+  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
+  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
+  cleaningBufferMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNights?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  location?: Prisma.LocationUpdateOneRequiredWithoutAccommodationsNestedInput
+  pricingTemplate?: Prisma.PricingTemplateUpdateOneWithoutAccommodationsNestedInput
+  seasons?: Prisma.SeasonalRateUpdateManyWithoutAccommodationNestedInput
+  services?: Prisma.AccommodationServiceUpdateManyWithoutAccommodationNestedInput
+  blackouts?: Prisma.BlackoutDateUpdateManyWithoutAccommodationNestedInput
+  orderItems?: Prisma.OrderItemUpdateManyWithoutAccommodationNestedInput
+}
+
+export type AccommodationUncheckedUpdateWithoutSharedAssetInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.AccommodationUpdateimagesInput | string[]
+  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pricePerNight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
+  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
+  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
+  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
+  cleaningBufferMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNights?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  seasons?: Prisma.SeasonalRateUncheckedUpdateManyWithoutAccommodationNestedInput
+  services?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutAccommodationNestedInput
+  blackouts?: Prisma.BlackoutDateUncheckedUpdateManyWithoutAccommodationNestedInput
+  orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutAccommodationNestedInput
+}
+
+export type AccommodationUncheckedUpdateManyWithoutSharedAssetInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.AccommodationUpdateimagesInput | string[]
+  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pricePerNight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
+  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
+  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
+  checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
+  cleaningBufferMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNights?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AccommodationCreateManyPricingTemplateInput = {
@@ -2053,19 +2021,21 @@ export type AccommodationCreateManyPricingTemplateInput = {
   locationId: string
   name: string
   description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded: number
-  capacityMax: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.AccommodationCreateimagesInput | string[]
   area?: number | null
   bedrooms?: number | null
-  minNights?: number
-  minNoticeHours?: number
+  pricePerNight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  capacityMax?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  sharedAssetId?: string | null
   checkInTime?: string
   checkOutTime?: string
-  bufferAfterMinutes?: number
+  cleaningBufferMin?: number
+  minNights?: number
+  minNoticeHours?: number
   isActive?: boolean
-  images?: Prisma.AccommodationCreateimagesInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -2074,28 +2044,28 @@ export type AccommodationUpdateWithoutPricingTemplateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.AccommodationUpdateimagesInput | string[]
+  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricePerNight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
   capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
   extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNights?: Prisma.IntFieldUpdateOperationsInput | number
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
   checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
-  bufferAfterMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  cleaningBufferMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNights?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.AccommodationUpdateimagesInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.LocationUpdateOneRequiredWithoutAccommodationsNestedInput
+  sharedAsset?: Prisma.SharedAssetUpdateOneWithoutAccommodationsNestedInput
+  seasons?: Prisma.SeasonalRateUpdateManyWithoutAccommodationNestedInput
+  services?: Prisma.AccommodationServiceUpdateManyWithoutAccommodationNestedInput
+  blackouts?: Prisma.BlackoutDateUpdateManyWithoutAccommodationNestedInput
   orderItems?: Prisma.OrderItemUpdateManyWithoutAccommodationNestedInput
-  pricingConfig?: Prisma.PricingConfigUpdateOneWithoutAccommodationNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUpdateManyWithoutAccommodationNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUpdateManyWithoutAccommodationANestedInput
-  blockingRulesB?: Prisma.BlockingRuleUpdateManyWithoutAccommodationBNestedInput
-  dateBlocks?: Prisma.DateBlockUpdateManyWithoutAccommodationNestedInput
 }
 
 export type AccommodationUncheckedUpdateWithoutPricingTemplateInput = {
@@ -2103,27 +2073,27 @@ export type AccommodationUncheckedUpdateWithoutPricingTemplateInput = {
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.AccommodationUpdateimagesInput | string[]
+  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricePerNight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
   capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
   extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNights?: Prisma.IntFieldUpdateOperationsInput | number
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
   checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
-  bufferAfterMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  cleaningBufferMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNights?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.AccommodationUpdateimagesInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  seasons?: Prisma.SeasonalRateUncheckedUpdateManyWithoutAccommodationNestedInput
+  services?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutAccommodationNestedInput
+  blackouts?: Prisma.BlackoutDateUncheckedUpdateManyWithoutAccommodationNestedInput
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutAccommodationNestedInput
-  pricingConfig?: Prisma.PricingConfigUncheckedUpdateOneWithoutAccommodationNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutAccommodationNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedUpdateManyWithoutAccommodationANestedInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedUpdateManyWithoutAccommodationBNestedInput
-  dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutAccommodationNestedInput
 }
 
 export type AccommodationUncheckedUpdateManyWithoutPricingTemplateInput = {
@@ -2131,19 +2101,21 @@ export type AccommodationUncheckedUpdateManyWithoutPricingTemplateInput = {
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  images?: Prisma.AccommodationUpdateimagesInput | string[]
+  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricePerNight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
   capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
   extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  area?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bedrooms?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNights?: Prisma.IntFieldUpdateOperationsInput | number
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   checkInTime?: Prisma.StringFieldUpdateOperationsInput | string
   checkOutTime?: Prisma.StringFieldUpdateOperationsInput | string
-  bufferAfterMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  cleaningBufferMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNights?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.AccommodationUpdateimagesInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -2154,19 +2126,17 @@ export type AccommodationUncheckedUpdateManyWithoutPricingTemplateInput = {
  */
 
 export type AccommodationCountOutputType = {
+  seasons: number
+  services: number
+  blackouts: number
   orderItems: number
-  accommodationServices: number
-  blockingRulesA: number
-  blockingRulesB: number
-  dateBlocks: number
 }
 
 export type AccommodationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  seasons?: boolean | AccommodationCountOutputTypeCountSeasonsArgs
+  services?: boolean | AccommodationCountOutputTypeCountServicesArgs
+  blackouts?: boolean | AccommodationCountOutputTypeCountBlackoutsArgs
   orderItems?: boolean | AccommodationCountOutputTypeCountOrderItemsArgs
-  accommodationServices?: boolean | AccommodationCountOutputTypeCountAccommodationServicesArgs
-  blockingRulesA?: boolean | AccommodationCountOutputTypeCountBlockingRulesAArgs
-  blockingRulesB?: boolean | AccommodationCountOutputTypeCountBlockingRulesBArgs
-  dateBlocks?: boolean | AccommodationCountOutputTypeCountDateBlocksArgs
 }
 
 /**
@@ -2182,36 +2152,29 @@ export type AccommodationCountOutputTypeDefaultArgs<ExtArgs extends runtime.Type
 /**
  * AccommodationCountOutputType without action
  */
-export type AccommodationCountOutputTypeCountOrderItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.OrderItemWhereInput
+export type AccommodationCountOutputTypeCountSeasonsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SeasonalRateWhereInput
 }
 
 /**
  * AccommodationCountOutputType without action
  */
-export type AccommodationCountOutputTypeCountAccommodationServicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type AccommodationCountOutputTypeCountServicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AccommodationServiceWhereInput
 }
 
 /**
  * AccommodationCountOutputType without action
  */
-export type AccommodationCountOutputTypeCountBlockingRulesAArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.BlockingRuleWhereInput
+export type AccommodationCountOutputTypeCountBlackoutsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BlackoutDateWhereInput
 }
 
 /**
  * AccommodationCountOutputType without action
  */
-export type AccommodationCountOutputTypeCountBlockingRulesBArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.BlockingRuleWhereInput
-}
-
-/**
- * AccommodationCountOutputType without action
- */
-export type AccommodationCountOutputTypeCountDateBlocksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.DateBlockWhereInput
+export type AccommodationCountOutputTypeCountOrderItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OrderItemWhereInput
 }
 
 
@@ -2220,30 +2183,31 @@ export type AccommodationSelect<ExtArgs extends runtime.Types.Extensions.Interna
   locationId?: boolean
   name?: boolean
   description?: boolean
-  basePrice?: boolean
+  images?: boolean
+  area?: boolean
+  bedrooms?: boolean
+  pricingTemplateId?: boolean
+  pricePerNight?: boolean
+  weekendPrice?: boolean
   capacityIncluded?: boolean
   capacityMax?: boolean
   extraGuestFee?: boolean
-  area?: boolean
-  bedrooms?: boolean
-  minNights?: boolean
-  minNoticeHours?: boolean
+  sharedAssetId?: boolean
   checkInTime?: boolean
   checkOutTime?: boolean
-  bufferAfterMinutes?: boolean
+  cleaningBufferMin?: boolean
+  minNights?: boolean
+  minNoticeHours?: boolean
   isActive?: boolean
-  images?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  pricingTemplateId?: boolean
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-  orderItems?: boolean | Prisma.Accommodation$orderItemsArgs<ExtArgs>
-  pricingConfig?: boolean | Prisma.Accommodation$pricingConfigArgs<ExtArgs>
   pricingTemplate?: boolean | Prisma.Accommodation$pricingTemplateArgs<ExtArgs>
-  accommodationServices?: boolean | Prisma.Accommodation$accommodationServicesArgs<ExtArgs>
-  blockingRulesA?: boolean | Prisma.Accommodation$blockingRulesAArgs<ExtArgs>
-  blockingRulesB?: boolean | Prisma.Accommodation$blockingRulesBArgs<ExtArgs>
-  dateBlocks?: boolean | Prisma.Accommodation$dateBlocksArgs<ExtArgs>
+  sharedAsset?: boolean | Prisma.Accommodation$sharedAssetArgs<ExtArgs>
+  seasons?: boolean | Prisma.Accommodation$seasonsArgs<ExtArgs>
+  services?: boolean | Prisma.Accommodation$servicesArgs<ExtArgs>
+  blackouts?: boolean | Prisma.Accommodation$blackoutsArgs<ExtArgs>
+  orderItems?: boolean | Prisma.Accommodation$orderItemsArgs<ExtArgs>
   _count?: boolean | Prisma.AccommodationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["accommodation"]>
 
@@ -2252,24 +2216,27 @@ export type AccommodationSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   locationId?: boolean
   name?: boolean
   description?: boolean
-  basePrice?: boolean
+  images?: boolean
+  area?: boolean
+  bedrooms?: boolean
+  pricingTemplateId?: boolean
+  pricePerNight?: boolean
+  weekendPrice?: boolean
   capacityIncluded?: boolean
   capacityMax?: boolean
   extraGuestFee?: boolean
-  area?: boolean
-  bedrooms?: boolean
-  minNights?: boolean
-  minNoticeHours?: boolean
+  sharedAssetId?: boolean
   checkInTime?: boolean
   checkOutTime?: boolean
-  bufferAfterMinutes?: boolean
+  cleaningBufferMin?: boolean
+  minNights?: boolean
+  minNoticeHours?: boolean
   isActive?: boolean
-  images?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  pricingTemplateId?: boolean
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
   pricingTemplate?: boolean | Prisma.Accommodation$pricingTemplateArgs<ExtArgs>
+  sharedAsset?: boolean | Prisma.Accommodation$sharedAssetArgs<ExtArgs>
 }, ExtArgs["result"]["accommodation"]>
 
 export type AccommodationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -2277,24 +2244,27 @@ export type AccommodationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   locationId?: boolean
   name?: boolean
   description?: boolean
-  basePrice?: boolean
+  images?: boolean
+  area?: boolean
+  bedrooms?: boolean
+  pricingTemplateId?: boolean
+  pricePerNight?: boolean
+  weekendPrice?: boolean
   capacityIncluded?: boolean
   capacityMax?: boolean
   extraGuestFee?: boolean
-  area?: boolean
-  bedrooms?: boolean
-  minNights?: boolean
-  minNoticeHours?: boolean
+  sharedAssetId?: boolean
   checkInTime?: boolean
   checkOutTime?: boolean
-  bufferAfterMinutes?: boolean
+  cleaningBufferMin?: boolean
+  minNights?: boolean
+  minNoticeHours?: boolean
   isActive?: boolean
-  images?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  pricingTemplateId?: boolean
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
   pricingTemplate?: boolean | Prisma.Accommodation$pricingTemplateArgs<ExtArgs>
+  sharedAsset?: boolean | Prisma.Accommodation$sharedAssetArgs<ExtArgs>
 }, ExtArgs["result"]["accommodation"]>
 
 export type AccommodationSelectScalar = {
@@ -2302,78 +2272,82 @@ export type AccommodationSelectScalar = {
   locationId?: boolean
   name?: boolean
   description?: boolean
-  basePrice?: boolean
+  images?: boolean
+  area?: boolean
+  bedrooms?: boolean
+  pricingTemplateId?: boolean
+  pricePerNight?: boolean
+  weekendPrice?: boolean
   capacityIncluded?: boolean
   capacityMax?: boolean
   extraGuestFee?: boolean
-  area?: boolean
-  bedrooms?: boolean
-  minNights?: boolean
-  minNoticeHours?: boolean
+  sharedAssetId?: boolean
   checkInTime?: boolean
   checkOutTime?: boolean
-  bufferAfterMinutes?: boolean
+  cleaningBufferMin?: boolean
+  minNights?: boolean
+  minNoticeHours?: boolean
   isActive?: boolean
-  images?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  pricingTemplateId?: boolean
 }
 
-export type AccommodationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "locationId" | "name" | "description" | "basePrice" | "capacityIncluded" | "capacityMax" | "extraGuestFee" | "area" | "bedrooms" | "minNights" | "minNoticeHours" | "checkInTime" | "checkOutTime" | "bufferAfterMinutes" | "isActive" | "images" | "createdAt" | "updatedAt" | "pricingTemplateId", ExtArgs["result"]["accommodation"]>
+export type AccommodationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "locationId" | "name" | "description" | "images" | "area" | "bedrooms" | "pricingTemplateId" | "pricePerNight" | "weekendPrice" | "capacityIncluded" | "capacityMax" | "extraGuestFee" | "sharedAssetId" | "checkInTime" | "checkOutTime" | "cleaningBufferMin" | "minNights" | "minNoticeHours" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["accommodation"]>
 export type AccommodationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-  orderItems?: boolean | Prisma.Accommodation$orderItemsArgs<ExtArgs>
-  pricingConfig?: boolean | Prisma.Accommodation$pricingConfigArgs<ExtArgs>
   pricingTemplate?: boolean | Prisma.Accommodation$pricingTemplateArgs<ExtArgs>
-  accommodationServices?: boolean | Prisma.Accommodation$accommodationServicesArgs<ExtArgs>
-  blockingRulesA?: boolean | Prisma.Accommodation$blockingRulesAArgs<ExtArgs>
-  blockingRulesB?: boolean | Prisma.Accommodation$blockingRulesBArgs<ExtArgs>
-  dateBlocks?: boolean | Prisma.Accommodation$dateBlocksArgs<ExtArgs>
+  sharedAsset?: boolean | Prisma.Accommodation$sharedAssetArgs<ExtArgs>
+  seasons?: boolean | Prisma.Accommodation$seasonsArgs<ExtArgs>
+  services?: boolean | Prisma.Accommodation$servicesArgs<ExtArgs>
+  blackouts?: boolean | Prisma.Accommodation$blackoutsArgs<ExtArgs>
+  orderItems?: boolean | Prisma.Accommodation$orderItemsArgs<ExtArgs>
   _count?: boolean | Prisma.AccommodationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AccommodationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
   pricingTemplate?: boolean | Prisma.Accommodation$pricingTemplateArgs<ExtArgs>
+  sharedAsset?: boolean | Prisma.Accommodation$sharedAssetArgs<ExtArgs>
 }
 export type AccommodationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
   pricingTemplate?: boolean | Prisma.Accommodation$pricingTemplateArgs<ExtArgs>
+  sharedAsset?: boolean | Prisma.Accommodation$sharedAssetArgs<ExtArgs>
 }
 
 export type $AccommodationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Accommodation"
   objects: {
     location: Prisma.$LocationPayload<ExtArgs>
-    orderItems: Prisma.$OrderItemPayload<ExtArgs>[]
-    pricingConfig: Prisma.$PricingConfigPayload<ExtArgs> | null
     pricingTemplate: Prisma.$PricingTemplatePayload<ExtArgs> | null
-    accommodationServices: Prisma.$AccommodationServicePayload<ExtArgs>[]
-    blockingRulesA: Prisma.$BlockingRulePayload<ExtArgs>[]
-    blockingRulesB: Prisma.$BlockingRulePayload<ExtArgs>[]
-    dateBlocks: Prisma.$DateBlockPayload<ExtArgs>[]
+    sharedAsset: Prisma.$SharedAssetPayload<ExtArgs> | null
+    seasons: Prisma.$SeasonalRatePayload<ExtArgs>[]
+    services: Prisma.$AccommodationServicePayload<ExtArgs>[]
+    blackouts: Prisma.$BlackoutDatePayload<ExtArgs>[]
+    orderItems: Prisma.$OrderItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     locationId: string
     name: string
     description: string | null
-    basePrice: runtime.Decimal
+    images: string[]
+    area: number | null
+    bedrooms: number | null
+    pricingTemplateId: string | null
+    pricePerNight: runtime.Decimal | null
+    weekendPrice: runtime.Decimal | null
     capacityIncluded: number
     capacityMax: number
     extraGuestFee: runtime.Decimal
-    area: number | null
-    bedrooms: number | null
-    minNights: number
-    minNoticeHours: number
+    sharedAssetId: string | null
     checkInTime: string
     checkOutTime: string
-    bufferAfterMinutes: number
+    cleaningBufferMin: number
+    minNights: number
+    minNoticeHours: number
     isActive: boolean
-    images: string[]
     createdAt: Date
     updatedAt: Date
-    pricingTemplateId: string | null
   }, ExtArgs["result"]["accommodation"]>
   composites: {}
 }
@@ -2769,13 +2743,12 @@ readonly fields: AccommodationFieldRefs;
 export interface Prisma__AccommodationClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   location<T extends Prisma.LocationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LocationDefaultArgs<ExtArgs>>): Prisma.Prisma__LocationClient<runtime.Types.Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  orderItems<T extends Prisma.Accommodation$orderItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Accommodation$orderItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  pricingConfig<T extends Prisma.Accommodation$pricingConfigArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Accommodation$pricingConfigArgs<ExtArgs>>): Prisma.Prisma__PricingConfigClient<runtime.Types.Result.GetResult<Prisma.$PricingConfigPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   pricingTemplate<T extends Prisma.Accommodation$pricingTemplateArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Accommodation$pricingTemplateArgs<ExtArgs>>): Prisma.Prisma__PricingTemplateClient<runtime.Types.Result.GetResult<Prisma.$PricingTemplatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  accommodationServices<T extends Prisma.Accommodation$accommodationServicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Accommodation$accommodationServicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccommodationServicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  blockingRulesA<T extends Prisma.Accommodation$blockingRulesAArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Accommodation$blockingRulesAArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BlockingRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  blockingRulesB<T extends Prisma.Accommodation$blockingRulesBArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Accommodation$blockingRulesBArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BlockingRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  dateBlocks<T extends Prisma.Accommodation$dateBlocksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Accommodation$dateBlocksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DateBlockPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sharedAsset<T extends Prisma.Accommodation$sharedAssetArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Accommodation$sharedAssetArgs<ExtArgs>>): Prisma.Prisma__SharedAssetClient<runtime.Types.Result.GetResult<Prisma.$SharedAssetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  seasons<T extends Prisma.Accommodation$seasonsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Accommodation$seasonsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SeasonalRatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  services<T extends Prisma.Accommodation$servicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Accommodation$servicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccommodationServicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  blackouts<T extends Prisma.Accommodation$blackoutsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Accommodation$blackoutsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BlackoutDatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  orderItems<T extends Prisma.Accommodation$orderItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Accommodation$orderItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2809,22 +2782,24 @@ export interface AccommodationFieldRefs {
   readonly locationId: Prisma.FieldRef<"Accommodation", 'String'>
   readonly name: Prisma.FieldRef<"Accommodation", 'String'>
   readonly description: Prisma.FieldRef<"Accommodation", 'String'>
-  readonly basePrice: Prisma.FieldRef<"Accommodation", 'Decimal'>
+  readonly images: Prisma.FieldRef<"Accommodation", 'String[]'>
+  readonly area: Prisma.FieldRef<"Accommodation", 'Int'>
+  readonly bedrooms: Prisma.FieldRef<"Accommodation", 'Int'>
+  readonly pricingTemplateId: Prisma.FieldRef<"Accommodation", 'String'>
+  readonly pricePerNight: Prisma.FieldRef<"Accommodation", 'Decimal'>
+  readonly weekendPrice: Prisma.FieldRef<"Accommodation", 'Decimal'>
   readonly capacityIncluded: Prisma.FieldRef<"Accommodation", 'Int'>
   readonly capacityMax: Prisma.FieldRef<"Accommodation", 'Int'>
   readonly extraGuestFee: Prisma.FieldRef<"Accommodation", 'Decimal'>
-  readonly area: Prisma.FieldRef<"Accommodation", 'Int'>
-  readonly bedrooms: Prisma.FieldRef<"Accommodation", 'Int'>
-  readonly minNights: Prisma.FieldRef<"Accommodation", 'Int'>
-  readonly minNoticeHours: Prisma.FieldRef<"Accommodation", 'Int'>
+  readonly sharedAssetId: Prisma.FieldRef<"Accommodation", 'String'>
   readonly checkInTime: Prisma.FieldRef<"Accommodation", 'String'>
   readonly checkOutTime: Prisma.FieldRef<"Accommodation", 'String'>
-  readonly bufferAfterMinutes: Prisma.FieldRef<"Accommodation", 'Int'>
+  readonly cleaningBufferMin: Prisma.FieldRef<"Accommodation", 'Int'>
+  readonly minNights: Prisma.FieldRef<"Accommodation", 'Int'>
+  readonly minNoticeHours: Prisma.FieldRef<"Accommodation", 'Int'>
   readonly isActive: Prisma.FieldRef<"Accommodation", 'Boolean'>
-  readonly images: Prisma.FieldRef<"Accommodation", 'String[]'>
   readonly createdAt: Prisma.FieldRef<"Accommodation", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Accommodation", 'DateTime'>
-  readonly pricingTemplateId: Prisma.FieldRef<"Accommodation", 'String'>
 }
     
 
@@ -3226,49 +3201,6 @@ export type AccommodationDeleteManyArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 /**
- * Accommodation.orderItems
- */
-export type Accommodation$orderItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the OrderItem
-   */
-  select?: Prisma.OrderItemSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the OrderItem
-   */
-  omit?: Prisma.OrderItemOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.OrderItemInclude<ExtArgs> | null
-  where?: Prisma.OrderItemWhereInput
-  orderBy?: Prisma.OrderItemOrderByWithRelationInput | Prisma.OrderItemOrderByWithRelationInput[]
-  cursor?: Prisma.OrderItemWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.OrderItemScalarFieldEnum | Prisma.OrderItemScalarFieldEnum[]
-}
-
-/**
- * Accommodation.pricingConfig
- */
-export type Accommodation$pricingConfigArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PricingConfig
-   */
-  select?: Prisma.PricingConfigSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the PricingConfig
-   */
-  omit?: Prisma.PricingConfigOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PricingConfigInclude<ExtArgs> | null
-  where?: Prisma.PricingConfigWhereInput
-}
-
-/**
  * Accommodation.pricingTemplate
  */
 export type Accommodation$pricingTemplateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3288,9 +3220,52 @@ export type Accommodation$pricingTemplateArgs<ExtArgs extends runtime.Types.Exte
 }
 
 /**
- * Accommodation.accommodationServices
+ * Accommodation.sharedAsset
  */
-export type Accommodation$accommodationServicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Accommodation$sharedAssetArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SharedAsset
+   */
+  select?: Prisma.SharedAssetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SharedAsset
+   */
+  omit?: Prisma.SharedAssetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SharedAssetInclude<ExtArgs> | null
+  where?: Prisma.SharedAssetWhereInput
+}
+
+/**
+ * Accommodation.seasons
+ */
+export type Accommodation$seasonsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SeasonalRate
+   */
+  select?: Prisma.SeasonalRateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SeasonalRate
+   */
+  omit?: Prisma.SeasonalRateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SeasonalRateInclude<ExtArgs> | null
+  where?: Prisma.SeasonalRateWhereInput
+  orderBy?: Prisma.SeasonalRateOrderByWithRelationInput | Prisma.SeasonalRateOrderByWithRelationInput[]
+  cursor?: Prisma.SeasonalRateWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SeasonalRateScalarFieldEnum | Prisma.SeasonalRateScalarFieldEnum[]
+}
+
+/**
+ * Accommodation.services
+ */
+export type Accommodation$servicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the AccommodationService
    */
@@ -3312,75 +3287,51 @@ export type Accommodation$accommodationServicesArgs<ExtArgs extends runtime.Type
 }
 
 /**
- * Accommodation.blockingRulesA
+ * Accommodation.blackouts
  */
-export type Accommodation$blockingRulesAArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Accommodation$blackoutsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the BlockingRule
+   * Select specific fields to fetch from the BlackoutDate
    */
-  select?: Prisma.BlockingRuleSelect<ExtArgs> | null
+  select?: Prisma.BlackoutDateSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the BlockingRule
+   * Omit specific fields from the BlackoutDate
    */
-  omit?: Prisma.BlockingRuleOmit<ExtArgs> | null
+  omit?: Prisma.BlackoutDateOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.BlockingRuleInclude<ExtArgs> | null
-  where?: Prisma.BlockingRuleWhereInput
-  orderBy?: Prisma.BlockingRuleOrderByWithRelationInput | Prisma.BlockingRuleOrderByWithRelationInput[]
-  cursor?: Prisma.BlockingRuleWhereUniqueInput
+  include?: Prisma.BlackoutDateInclude<ExtArgs> | null
+  where?: Prisma.BlackoutDateWhereInput
+  orderBy?: Prisma.BlackoutDateOrderByWithRelationInput | Prisma.BlackoutDateOrderByWithRelationInput[]
+  cursor?: Prisma.BlackoutDateWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.BlockingRuleScalarFieldEnum | Prisma.BlockingRuleScalarFieldEnum[]
+  distinct?: Prisma.BlackoutDateScalarFieldEnum | Prisma.BlackoutDateScalarFieldEnum[]
 }
 
 /**
- * Accommodation.blockingRulesB
+ * Accommodation.orderItems
  */
-export type Accommodation$blockingRulesBArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Accommodation$orderItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the BlockingRule
+   * Select specific fields to fetch from the OrderItem
    */
-  select?: Prisma.BlockingRuleSelect<ExtArgs> | null
+  select?: Prisma.OrderItemSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the BlockingRule
+   * Omit specific fields from the OrderItem
    */
-  omit?: Prisma.BlockingRuleOmit<ExtArgs> | null
+  omit?: Prisma.OrderItemOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.BlockingRuleInclude<ExtArgs> | null
-  where?: Prisma.BlockingRuleWhereInput
-  orderBy?: Prisma.BlockingRuleOrderByWithRelationInput | Prisma.BlockingRuleOrderByWithRelationInput[]
-  cursor?: Prisma.BlockingRuleWhereUniqueInput
+  include?: Prisma.OrderItemInclude<ExtArgs> | null
+  where?: Prisma.OrderItemWhereInput
+  orderBy?: Prisma.OrderItemOrderByWithRelationInput | Prisma.OrderItemOrderByWithRelationInput[]
+  cursor?: Prisma.OrderItemWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.BlockingRuleScalarFieldEnum | Prisma.BlockingRuleScalarFieldEnum[]
-}
-
-/**
- * Accommodation.dateBlocks
- */
-export type Accommodation$dateBlocksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the DateBlock
-   */
-  select?: Prisma.DateBlockSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the DateBlock
-   */
-  omit?: Prisma.DateBlockOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.DateBlockInclude<ExtArgs> | null
-  where?: Prisma.DateBlockWhereInput
-  orderBy?: Prisma.DateBlockOrderByWithRelationInput | Prisma.DateBlockOrderByWithRelationInput[]
-  cursor?: Prisma.DateBlockWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.DateBlockScalarFieldEnum | Prisma.DateBlockScalarFieldEnum[]
+  distinct?: Prisma.OrderItemScalarFieldEnum | Prisma.OrderItemScalarFieldEnum[]
 }
 
 /**

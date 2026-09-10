@@ -54,19 +54,18 @@ export const ModelName = {
   User: 'User',
   Session: 'Session',
   Location: 'Location',
-  LocationStaff: 'LocationStaff',
+  SharedAsset: 'SharedAsset',
+  PricingTemplate: 'PricingTemplate',
   Accommodation: 'Accommodation',
   Service: 'Service',
   ServiceOption: 'ServiceOption',
   AccommodationService: 'AccommodationService',
-  BlockingRule: 'BlockingRule',
+  SeasonalRate: 'SeasonalRate',
+  DiscountRule: 'DiscountRule',
+  BlackoutDate: 'BlackoutDate',
   Order: 'Order',
   OrderItem: 'OrderItem',
-  OrderItemOption: 'OrderItemOption',
-  PricingTemplate: 'PricingTemplate',
-  PricingConfig: 'PricingConfig',
-  Season: 'Season',
-  DateBlock: 'DateBlock'
+  OrderItemOption: 'OrderItemOption'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -90,6 +89,7 @@ export const UserScalarFieldEnum = {
   email: 'email',
   passwordHash: 'passwordHash',
   name: 'name',
+  phone: 'phone',
   role: 'role',
   subscriptionTier: 'subscriptionTier',
   subscriptionExpiresAt: 'subscriptionExpiresAt',
@@ -116,12 +116,19 @@ export const LocationScalarFieldEnum = {
   name: 'name',
   description: 'description',
   address: 'address',
-  siteConfig: 'siteConfig',
-  maxDaysInAdvance: 'maxDaysInAdvance',
+  city: 'city',
+  phone: 'phone',
+  images: 'images',
+  isPublished: 'isPublished',
   timezone: 'timezone',
+  currency: 'currency',
   workStartHour: 'workStartHour',
   workEndHour: 'workEndHour',
-  constrainBuffersToWorkHours: 'constrainBuffersToWorkHours',
+  maxDaysInAdvance: 'maxDaysInAdvance',
+  allowManualBooking: 'allowManualBooking',
+  allowDeposit: 'allowDeposit',
+  depositPercent: 'depositPercent',
+  paymentMerchantToken: 'paymentMerchantToken',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -129,15 +136,28 @@ export const LocationScalarFieldEnum = {
 export type LocationScalarFieldEnum = (typeof LocationScalarFieldEnum)[keyof typeof LocationScalarFieldEnum]
 
 
-export const LocationStaffScalarFieldEnum = {
+export const SharedAssetScalarFieldEnum = {
   id: 'id',
   locationId: 'locationId',
-  userId: 'userId',
-  role: 'role',
-  createdAt: 'createdAt'
+  name: 'name'
 } as const
 
-export type LocationStaffScalarFieldEnum = (typeof LocationStaffScalarFieldEnum)[keyof typeof LocationStaffScalarFieldEnum]
+export type SharedAssetScalarFieldEnum = (typeof SharedAssetScalarFieldEnum)[keyof typeof SharedAssetScalarFieldEnum]
+
+
+export const PricingTemplateScalarFieldEnum = {
+  id: 'id',
+  locationId: 'locationId',
+  name: 'name',
+  pricePerNight: 'pricePerNight',
+  weekendPrice: 'weekendPrice',
+  capacityIncluded: 'capacityIncluded',
+  extraGuestFee: 'extraGuestFee',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PricingTemplateScalarFieldEnum = (typeof PricingTemplateScalarFieldEnum)[keyof typeof PricingTemplateScalarFieldEnum]
 
 
 export const AccommodationScalarFieldEnum = {
@@ -145,22 +165,24 @@ export const AccommodationScalarFieldEnum = {
   locationId: 'locationId',
   name: 'name',
   description: 'description',
-  basePrice: 'basePrice',
+  images: 'images',
+  area: 'area',
+  bedrooms: 'bedrooms',
+  pricingTemplateId: 'pricingTemplateId',
+  pricePerNight: 'pricePerNight',
+  weekendPrice: 'weekendPrice',
   capacityIncluded: 'capacityIncluded',
   capacityMax: 'capacityMax',
   extraGuestFee: 'extraGuestFee',
-  area: 'area',
-  bedrooms: 'bedrooms',
-  minNights: 'minNights',
-  minNoticeHours: 'minNoticeHours',
+  sharedAssetId: 'sharedAssetId',
   checkInTime: 'checkInTime',
   checkOutTime: 'checkOutTime',
-  bufferAfterMinutes: 'bufferAfterMinutes',
+  cleaningBufferMin: 'cleaningBufferMin',
+  minNights: 'minNights',
+  minNoticeHours: 'minNoticeHours',
   isActive: 'isActive',
-  images: 'images',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  pricingTemplateId: 'pricingTemplateId'
+  updatedAt: 'updatedAt'
 } as const
 
 export type AccommodationScalarFieldEnum = (typeof AccommodationScalarFieldEnum)[keyof typeof AccommodationScalarFieldEnum]
@@ -169,28 +191,23 @@ export type AccommodationScalarFieldEnum = (typeof AccommodationScalarFieldEnum)
 export const ServiceScalarFieldEnum = {
   id: 'id',
   locationId: 'locationId',
-  type: 'type',
+  category: 'category',
   name: 'name',
   description: 'description',
-  basePrice: 'basePrice',
-  capacityIncluded: 'capacityIncluded',
-  capacityMax: 'capacityMax',
-  extraGuestFee: 'extraGuestFee',
-  durationMinutes: 'durationMinutes',
-  bufferBeforeMinutes: 'bufferBeforeMinutes',
-  bufferAfterMinutes: 'bufferAfterMinutes',
-  minNoticeHours: 'minNoticeHours',
-  minHours: 'minHours',
-  pricePerExtraHour: 'pricePerExtraHour',
-  optionMinSelect: 'optionMinSelect',
-  optionMaxSelect: 'optionMaxSelect',
-  isStandaloneAllowed: 'isStandaloneAllowed',
-  isActive: 'isActive',
   images: 'images',
-  category: 'category',
+  pricingTemplateId: 'pricingTemplateId',
+  basePrice: 'basePrice',
+  durationMinutes: 'durationMinutes',
+  pricePerExtraHour: 'pricePerExtraHour',
+  capacityMax: 'capacityMax',
+  sharedAssetId: 'sharedAssetId',
+  bufferBeforeMin: 'bufferBeforeMin',
+  bufferAfterMin: 'bufferAfterMin',
+  minNoticeHours: 'minNoticeHours',
+  isStandalone: 'isStandalone',
+  isActive: 'isActive',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  pricingTemplateId: 'pricingTemplateId'
+  updatedAt: 'updatedAt'
 } as const
 
 export type ServiceScalarFieldEnum = (typeof ServiceScalarFieldEnum)[keyof typeof ServiceScalarFieldEnum]
@@ -200,11 +217,9 @@ export const ServiceOptionScalarFieldEnum = {
   id: 'id',
   serviceId: 'serviceId',
   name: 'name',
-  description: 'description',
   price: 'price',
-  isActive: 'isActive',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  isRequired: 'isRequired',
+  isActive: 'isActive'
 } as const
 
 export type ServiceOptionScalarFieldEnum = (typeof ServiceOptionScalarFieldEnum)[keyof typeof ServiceOptionScalarFieldEnum]
@@ -214,43 +229,77 @@ export const AccommodationServiceScalarFieldEnum = {
   id: 'id',
   accommodationId: 'accommodationId',
   serviceId: 'serviceId',
-  overridePrice: 'overridePrice',
-  overrideDurationMinutes: 'overrideDurationMinutes',
-  isIncluded: 'isIncluded',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  specialPrice: 'specialPrice',
+  isFreeWithStay: 'isFreeWithStay',
+  isExclusiveToGuests: 'isExclusiveToGuests',
+  isUnlimitedTime: 'isUnlimitedTime',
+  createdAt: 'createdAt'
 } as const
 
 export type AccommodationServiceScalarFieldEnum = (typeof AccommodationServiceScalarFieldEnum)[keyof typeof AccommodationServiceScalarFieldEnum]
 
 
-export const BlockingRuleScalarFieldEnum = {
+export const SeasonalRateScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  templateId: 'templateId',
+  accommodationId: 'accommodationId',
+  serviceId: 'serviceId',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  pricePerNight: 'pricePerNight',
+  weekendPrice: 'weekendPrice',
+  minStayNights: 'minStayNights',
+  createdAt: 'createdAt'
+} as const
+
+export type SeasonalRateScalarFieldEnum = (typeof SeasonalRateScalarFieldEnum)[keyof typeof SeasonalRateScalarFieldEnum]
+
+
+export const DiscountRuleScalarFieldEnum = {
   id: 'id',
   locationId: 'locationId',
   name: 'name',
-  isBidirectional: 'isBidirectional',
-  accommodationAId: 'accommodationAId',
-  serviceAId: 'serviceAId',
-  accommodationBId: 'accommodationBId',
-  serviceBId: 'serviceBId',
-  scope: 'scope',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  type: 'type',
+  discountPercent: 'discountPercent',
+  thresholdValue: 'thresholdValue',
+  isActive: 'isActive'
 } as const
 
-export type BlockingRuleScalarFieldEnum = (typeof BlockingRuleScalarFieldEnum)[keyof typeof BlockingRuleScalarFieldEnum]
+export type DiscountRuleScalarFieldEnum = (typeof DiscountRuleScalarFieldEnum)[keyof typeof DiscountRuleScalarFieldEnum]
+
+
+export const BlackoutDateScalarFieldEnum = {
+  id: 'id',
+  locationId: 'locationId',
+  accommodationId: 'accommodationId',
+  serviceId: 'serviceId',
+  reason: 'reason',
+  startDate: 'startDate',
+  endDate: 'endDate'
+} as const
+
+export type BlackoutDateScalarFieldEnum = (typeof BlackoutDateScalarFieldEnum)[keyof typeof BlackoutDateScalarFieldEnum]
 
 
 export const OrderScalarFieldEnum = {
   id: 'id',
   locationId: 'locationId',
+  userId: 'userId',
   status: 'status',
+  paymentStatus: 'paymentStatus',
+  bookingType: 'bookingType',
+  paymentType: 'paymentType',
+  paymentProvider: 'paymentProvider',
   cartToken: 'cartToken',
   guestName: 'guestName',
   guestEmail: 'guestEmail',
   guestPhone: 'guestPhone',
   notes: 'notes',
   totalPrice: 'totalPrice',
+  depositAmount: 'depositAmount',
+  currency: 'currency',
+  expiresAt: 'expiresAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -263,9 +312,9 @@ export const OrderItemScalarFieldEnum = {
   orderId: 'orderId',
   accommodationId: 'accommodationId',
   serviceId: 'serviceId',
+  sharedAssetId: 'sharedAssetId',
   parentItemId: 'parentItemId',
   price: 'price',
-  quantity: 'quantity',
   guestCount: 'guestCount',
   startTime: 'startTime',
   endTime: 'endTime',
@@ -286,91 +335,12 @@ export const OrderItemOptionScalarFieldEnum = {
 export type OrderItemOptionScalarFieldEnum = (typeof OrderItemOptionScalarFieldEnum)[keyof typeof OrderItemOptionScalarFieldEnum]
 
 
-export const PricingTemplateScalarFieldEnum = {
-  id: 'id',
-  locationId: 'locationId',
-  name: 'name',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type PricingTemplateScalarFieldEnum = (typeof PricingTemplateScalarFieldEnum)[keyof typeof PricingTemplateScalarFieldEnum]
-
-
-export const PricingConfigScalarFieldEnum = {
-  id: 'id',
-  templateId: 'templateId',
-  accommodationId: 'accommodationId',
-  serviceId: 'serviceId',
-  dayOfWeekAdjustments: 'dayOfWeekAdjustments',
-  losDiscounts: 'losDiscounts',
-  earlyBirdPercent: 'earlyBirdPercent',
-  earlyBirdDaysBefore: 'earlyBirdDaysBefore',
-  lastMinutePercent: 'lastMinutePercent',
-  lastMinuteDaysBefore: 'lastMinuteDaysBefore',
-  pricePerExtraHour: 'pricePerExtraHour',
-  minPrice: 'minPrice',
-  maxPrice: 'maxPrice',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type PricingConfigScalarFieldEnum = (typeof PricingConfigScalarFieldEnum)[keyof typeof PricingConfigScalarFieldEnum]
-
-
-export const SeasonScalarFieldEnum = {
-  id: 'id',
-  configId: 'configId',
-  name: 'name',
-  startMonth: 'startMonth',
-  startDay: 'startDay',
-  endMonth: 'endMonth',
-  endDay: 'endDay',
-  mode: 'mode',
-  price: 'price',
-  guestTable: 'guestTable',
-  pricePerExtraHour: 'pricePerExtraHour',
-  allowDiscounts: 'allowDiscounts',
-  priority: 'priority',
-  minStay: 'minStay',
-  isActive: 'isActive',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type SeasonScalarFieldEnum = (typeof SeasonScalarFieldEnum)[keyof typeof SeasonScalarFieldEnum]
-
-
-export const DateBlockScalarFieldEnum = {
-  id: 'id',
-  locationId: 'locationId',
-  scope: 'scope',
-  accommodationId: 'accommodationId',
-  serviceId: 'serviceId',
-  reason: 'reason',
-  startDate: 'startDate',
-  endDate: 'endDate',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type DateBlockScalarFieldEnum = (typeof DateBlockScalarFieldEnum)[keyof typeof DateBlockScalarFieldEnum]
-
-
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
-
-
-export const NullableJsonNullValueInput = {
-  DbNull: DbNull,
-  JsonNull: JsonNull
-} as const
-
-export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {
@@ -387,13 +357,4 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
-
-
-export const JsonNullValueFilter = {
-  DbNull: DbNull,
-  JsonNull: JsonNull,
-  AnyNull: AnyNull
-} as const
-
-export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

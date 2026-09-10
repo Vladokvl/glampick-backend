@@ -28,222 +28,172 @@ export type AggregateService = {
 
 export type ServiceAvgAggregateOutputType = {
   basePrice: runtime.Decimal | null
-  capacityIncluded: number | null
-  capacityMax: number | null
-  extraGuestFee: runtime.Decimal | null
   durationMinutes: number | null
-  bufferBeforeMinutes: number | null
-  bufferAfterMinutes: number | null
-  minNoticeHours: number | null
-  minHours: number | null
   pricePerExtraHour: runtime.Decimal | null
-  optionMinSelect: number | null
-  optionMaxSelect: number | null
+  capacityMax: number | null
+  bufferBeforeMin: number | null
+  bufferAfterMin: number | null
+  minNoticeHours: number | null
 }
 
 export type ServiceSumAggregateOutputType = {
   basePrice: runtime.Decimal | null
-  capacityIncluded: number | null
-  capacityMax: number | null
-  extraGuestFee: runtime.Decimal | null
   durationMinutes: number | null
-  bufferBeforeMinutes: number | null
-  bufferAfterMinutes: number | null
-  minNoticeHours: number | null
-  minHours: number | null
   pricePerExtraHour: runtime.Decimal | null
-  optionMinSelect: number | null
-  optionMaxSelect: number | null
+  capacityMax: number | null
+  bufferBeforeMin: number | null
+  bufferAfterMin: number | null
+  minNoticeHours: number | null
 }
 
 export type ServiceMinAggregateOutputType = {
   id: string | null
   locationId: string | null
-  type: $Enums.ResourceType | null
+  category: $Enums.ServiceCategory | null
   name: string | null
   description: string | null
+  pricingTemplateId: string | null
   basePrice: runtime.Decimal | null
-  capacityIncluded: number | null
-  capacityMax: number | null
-  extraGuestFee: runtime.Decimal | null
   durationMinutes: number | null
-  bufferBeforeMinutes: number | null
-  bufferAfterMinutes: number | null
-  minNoticeHours: number | null
-  minHours: number | null
   pricePerExtraHour: runtime.Decimal | null
-  optionMinSelect: number | null
-  optionMaxSelect: number | null
-  isStandaloneAllowed: boolean | null
+  capacityMax: number | null
+  sharedAssetId: string | null
+  bufferBeforeMin: number | null
+  bufferAfterMin: number | null
+  minNoticeHours: number | null
+  isStandalone: boolean | null
   isActive: boolean | null
-  category: string | null
   createdAt: Date | null
   updatedAt: Date | null
-  pricingTemplateId: string | null
 }
 
 export type ServiceMaxAggregateOutputType = {
   id: string | null
   locationId: string | null
-  type: $Enums.ResourceType | null
+  category: $Enums.ServiceCategory | null
   name: string | null
   description: string | null
+  pricingTemplateId: string | null
   basePrice: runtime.Decimal | null
-  capacityIncluded: number | null
-  capacityMax: number | null
-  extraGuestFee: runtime.Decimal | null
   durationMinutes: number | null
-  bufferBeforeMinutes: number | null
-  bufferAfterMinutes: number | null
-  minNoticeHours: number | null
-  minHours: number | null
   pricePerExtraHour: runtime.Decimal | null
-  optionMinSelect: number | null
-  optionMaxSelect: number | null
-  isStandaloneAllowed: boolean | null
+  capacityMax: number | null
+  sharedAssetId: string | null
+  bufferBeforeMin: number | null
+  bufferAfterMin: number | null
+  minNoticeHours: number | null
+  isStandalone: boolean | null
   isActive: boolean | null
-  category: string | null
   createdAt: Date | null
   updatedAt: Date | null
-  pricingTemplateId: string | null
 }
 
 export type ServiceCountAggregateOutputType = {
   id: number
   locationId: number
-  type: number
+  category: number
   name: number
   description: number
-  basePrice: number
-  capacityIncluded: number
-  capacityMax: number
-  extraGuestFee: number
-  durationMinutes: number
-  bufferBeforeMinutes: number
-  bufferAfterMinutes: number
-  minNoticeHours: number
-  minHours: number
-  pricePerExtraHour: number
-  optionMinSelect: number
-  optionMaxSelect: number
-  isStandaloneAllowed: number
-  isActive: number
   images: number
-  category: number
+  pricingTemplateId: number
+  basePrice: number
+  durationMinutes: number
+  pricePerExtraHour: number
+  capacityMax: number
+  sharedAssetId: number
+  bufferBeforeMin: number
+  bufferAfterMin: number
+  minNoticeHours: number
+  isStandalone: number
+  isActive: number
   createdAt: number
   updatedAt: number
-  pricingTemplateId: number
   _all: number
 }
 
 
 export type ServiceAvgAggregateInputType = {
   basePrice?: true
-  capacityIncluded?: true
-  capacityMax?: true
-  extraGuestFee?: true
   durationMinutes?: true
-  bufferBeforeMinutes?: true
-  bufferAfterMinutes?: true
-  minNoticeHours?: true
-  minHours?: true
   pricePerExtraHour?: true
-  optionMinSelect?: true
-  optionMaxSelect?: true
+  capacityMax?: true
+  bufferBeforeMin?: true
+  bufferAfterMin?: true
+  minNoticeHours?: true
 }
 
 export type ServiceSumAggregateInputType = {
   basePrice?: true
-  capacityIncluded?: true
-  capacityMax?: true
-  extraGuestFee?: true
   durationMinutes?: true
-  bufferBeforeMinutes?: true
-  bufferAfterMinutes?: true
-  minNoticeHours?: true
-  minHours?: true
   pricePerExtraHour?: true
-  optionMinSelect?: true
-  optionMaxSelect?: true
+  capacityMax?: true
+  bufferBeforeMin?: true
+  bufferAfterMin?: true
+  minNoticeHours?: true
 }
 
 export type ServiceMinAggregateInputType = {
   id?: true
   locationId?: true
-  type?: true
+  category?: true
   name?: true
   description?: true
+  pricingTemplateId?: true
   basePrice?: true
-  capacityIncluded?: true
-  capacityMax?: true
-  extraGuestFee?: true
   durationMinutes?: true
-  bufferBeforeMinutes?: true
-  bufferAfterMinutes?: true
-  minNoticeHours?: true
-  minHours?: true
   pricePerExtraHour?: true
-  optionMinSelect?: true
-  optionMaxSelect?: true
-  isStandaloneAllowed?: true
+  capacityMax?: true
+  sharedAssetId?: true
+  bufferBeforeMin?: true
+  bufferAfterMin?: true
+  minNoticeHours?: true
+  isStandalone?: true
   isActive?: true
-  category?: true
   createdAt?: true
   updatedAt?: true
-  pricingTemplateId?: true
 }
 
 export type ServiceMaxAggregateInputType = {
   id?: true
   locationId?: true
-  type?: true
+  category?: true
   name?: true
   description?: true
+  pricingTemplateId?: true
   basePrice?: true
-  capacityIncluded?: true
-  capacityMax?: true
-  extraGuestFee?: true
   durationMinutes?: true
-  bufferBeforeMinutes?: true
-  bufferAfterMinutes?: true
-  minNoticeHours?: true
-  minHours?: true
   pricePerExtraHour?: true
-  optionMinSelect?: true
-  optionMaxSelect?: true
-  isStandaloneAllowed?: true
+  capacityMax?: true
+  sharedAssetId?: true
+  bufferBeforeMin?: true
+  bufferAfterMin?: true
+  minNoticeHours?: true
+  isStandalone?: true
   isActive?: true
-  category?: true
   createdAt?: true
   updatedAt?: true
-  pricingTemplateId?: true
 }
 
 export type ServiceCountAggregateInputType = {
   id?: true
   locationId?: true
-  type?: true
+  category?: true
   name?: true
   description?: true
-  basePrice?: true
-  capacityIncluded?: true
-  capacityMax?: true
-  extraGuestFee?: true
-  durationMinutes?: true
-  bufferBeforeMinutes?: true
-  bufferAfterMinutes?: true
-  minNoticeHours?: true
-  minHours?: true
-  pricePerExtraHour?: true
-  optionMinSelect?: true
-  optionMaxSelect?: true
-  isStandaloneAllowed?: true
-  isActive?: true
   images?: true
-  category?: true
+  pricingTemplateId?: true
+  basePrice?: true
+  durationMinutes?: true
+  pricePerExtraHour?: true
+  capacityMax?: true
+  sharedAssetId?: true
+  bufferBeforeMin?: true
+  bufferAfterMin?: true
+  minNoticeHours?: true
+  isStandalone?: true
+  isActive?: true
   createdAt?: true
   updatedAt?: true
-  pricingTemplateId?: true
   _all?: true
 }
 
@@ -336,28 +286,23 @@ export type ServiceGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 export type ServiceGroupByOutputType = {
   id: string
   locationId: string
-  type: $Enums.ResourceType
+  category: $Enums.ServiceCategory
   name: string
   description: string | null
-  basePrice: runtime.Decimal
-  capacityIncluded: number
-  capacityMax: number
-  extraGuestFee: runtime.Decimal
-  durationMinutes: number | null
-  bufferBeforeMinutes: number | null
-  bufferAfterMinutes: number | null
-  minNoticeHours: number
-  minHours: number | null
-  pricePerExtraHour: runtime.Decimal | null
-  optionMinSelect: number
-  optionMaxSelect: number | null
-  isStandaloneAllowed: boolean
-  isActive: boolean
   images: string[]
-  category: string | null
+  pricingTemplateId: string | null
+  basePrice: runtime.Decimal
+  durationMinutes: number
+  pricePerExtraHour: runtime.Decimal | null
+  capacityMax: number
+  sharedAssetId: string | null
+  bufferBeforeMin: number
+  bufferAfterMin: number
+  minNoticeHours: number
+  isStandalone: boolean
+  isActive: boolean
   createdAt: Date
   updatedAt: Date
-  pricingTemplateId: string | null
   _count: ServiceCountAggregateOutputType | null
   _avg: ServiceAvgAggregateOutputType | null
   _sum: ServiceSumAggregateOutputType | null
@@ -386,73 +331,61 @@ export type ServiceWhereInput = {
   NOT?: Prisma.ServiceWhereInput | Prisma.ServiceWhereInput[]
   id?: Prisma.StringFilter<"Service"> | string
   locationId?: Prisma.StringFilter<"Service"> | string
-  type?: Prisma.EnumResourceTypeFilter<"Service"> | $Enums.ResourceType
+  category?: Prisma.EnumServiceCategoryFilter<"Service"> | $Enums.ServiceCategory
   name?: Prisma.StringFilter<"Service"> | string
   description?: Prisma.StringNullableFilter<"Service"> | string | null
-  basePrice?: Prisma.DecimalFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFilter<"Service"> | number
-  capacityMax?: Prisma.IntFilter<"Service"> | number
-  extraGuestFee?: Prisma.DecimalFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: Prisma.IntNullableFilter<"Service"> | number | null
-  bufferBeforeMinutes?: Prisma.IntNullableFilter<"Service"> | number | null
-  bufferAfterMinutes?: Prisma.IntNullableFilter<"Service"> | number | null
-  minNoticeHours?: Prisma.IntFilter<"Service"> | number
-  minHours?: Prisma.IntNullableFilter<"Service"> | number | null
-  pricePerExtraHour?: Prisma.DecimalNullableFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: Prisma.IntFilter<"Service"> | number
-  optionMaxSelect?: Prisma.IntNullableFilter<"Service"> | number | null
-  isStandaloneAllowed?: Prisma.BoolFilter<"Service"> | boolean
-  isActive?: Prisma.BoolFilter<"Service"> | boolean
   images?: Prisma.StringNullableListFilter<"Service">
-  category?: Prisma.StringNullableFilter<"Service"> | string | null
+  pricingTemplateId?: Prisma.StringNullableFilter<"Service"> | string | null
+  basePrice?: Prisma.DecimalFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.IntFilter<"Service"> | number
+  pricePerExtraHour?: Prisma.DecimalNullableFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: Prisma.IntFilter<"Service"> | number
+  sharedAssetId?: Prisma.StringNullableFilter<"Service"> | string | null
+  bufferBeforeMin?: Prisma.IntFilter<"Service"> | number
+  bufferAfterMin?: Prisma.IntFilter<"Service"> | number
+  minNoticeHours?: Prisma.IntFilter<"Service"> | number
+  isStandalone?: Prisma.BoolFilter<"Service"> | boolean
+  isActive?: Prisma.BoolFilter<"Service"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Service"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Service"> | Date | string
-  pricingTemplateId?: Prisma.StringNullableFilter<"Service"> | string | null
   location?: Prisma.XOR<Prisma.LocationScalarRelationFilter, Prisma.LocationWhereInput>
-  options?: Prisma.ServiceOptionListRelationFilter
-  orderItems?: Prisma.OrderItemListRelationFilter
-  pricingConfig?: Prisma.XOR<Prisma.PricingConfigNullableScalarRelationFilter, Prisma.PricingConfigWhereInput> | null
   pricingTemplate?: Prisma.XOR<Prisma.PricingTemplateNullableScalarRelationFilter, Prisma.PricingTemplateWhereInput> | null
-  accommodationServices?: Prisma.AccommodationServiceListRelationFilter
-  blockingRulesA?: Prisma.BlockingRuleListRelationFilter
-  blockingRulesB?: Prisma.BlockingRuleListRelationFilter
-  dateBlocks?: Prisma.DateBlockListRelationFilter
+  sharedAsset?: Prisma.XOR<Prisma.SharedAssetNullableScalarRelationFilter, Prisma.SharedAssetWhereInput> | null
+  options?: Prisma.ServiceOptionListRelationFilter
+  accommodations?: Prisma.AccommodationServiceListRelationFilter
+  seasons?: Prisma.SeasonalRateListRelationFilter
+  blackouts?: Prisma.BlackoutDateListRelationFilter
+  orderItems?: Prisma.OrderItemListRelationFilter
 }
 
 export type ServiceOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
-  type?: Prisma.SortOrder
+  category?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
-  basePrice?: Prisma.SortOrder
-  capacityIncluded?: Prisma.SortOrder
-  capacityMax?: Prisma.SortOrder
-  extraGuestFee?: Prisma.SortOrder
-  durationMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
-  bufferBeforeMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
-  bufferAfterMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
-  minNoticeHours?: Prisma.SortOrder
-  minHours?: Prisma.SortOrderInput | Prisma.SortOrder
-  pricePerExtraHour?: Prisma.SortOrderInput | Prisma.SortOrder
-  optionMinSelect?: Prisma.SortOrder
-  optionMaxSelect?: Prisma.SortOrderInput | Prisma.SortOrder
-  isStandaloneAllowed?: Prisma.SortOrder
-  isActive?: Prisma.SortOrder
   images?: Prisma.SortOrder
-  category?: Prisma.SortOrderInput | Prisma.SortOrder
+  pricingTemplateId?: Prisma.SortOrderInput | Prisma.SortOrder
+  basePrice?: Prisma.SortOrder
+  durationMinutes?: Prisma.SortOrder
+  pricePerExtraHour?: Prisma.SortOrderInput | Prisma.SortOrder
+  capacityMax?: Prisma.SortOrder
+  sharedAssetId?: Prisma.SortOrderInput | Prisma.SortOrder
+  bufferBeforeMin?: Prisma.SortOrder
+  bufferAfterMin?: Prisma.SortOrder
+  minNoticeHours?: Prisma.SortOrder
+  isStandalone?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  pricingTemplateId?: Prisma.SortOrderInput | Prisma.SortOrder
   location?: Prisma.LocationOrderByWithRelationInput
-  options?: Prisma.ServiceOptionOrderByRelationAggregateInput
-  orderItems?: Prisma.OrderItemOrderByRelationAggregateInput
-  pricingConfig?: Prisma.PricingConfigOrderByWithRelationInput
   pricingTemplate?: Prisma.PricingTemplateOrderByWithRelationInput
-  accommodationServices?: Prisma.AccommodationServiceOrderByRelationAggregateInput
-  blockingRulesA?: Prisma.BlockingRuleOrderByRelationAggregateInput
-  blockingRulesB?: Prisma.BlockingRuleOrderByRelationAggregateInput
-  dateBlocks?: Prisma.DateBlockOrderByRelationAggregateInput
+  sharedAsset?: Prisma.SharedAssetOrderByWithRelationInput
+  options?: Prisma.ServiceOptionOrderByRelationAggregateInput
+  accommodations?: Prisma.AccommodationServiceOrderByRelationAggregateInput
+  seasons?: Prisma.SeasonalRateOrderByRelationAggregateInput
+  blackouts?: Prisma.BlackoutDateOrderByRelationAggregateInput
+  orderItems?: Prisma.OrderItemOrderByRelationAggregateInput
 }
 
 export type ServiceWhereUniqueInput = Prisma.AtLeast<{
@@ -461,64 +394,53 @@ export type ServiceWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.ServiceWhereInput[]
   NOT?: Prisma.ServiceWhereInput | Prisma.ServiceWhereInput[]
   locationId?: Prisma.StringFilter<"Service"> | string
-  type?: Prisma.EnumResourceTypeFilter<"Service"> | $Enums.ResourceType
+  category?: Prisma.EnumServiceCategoryFilter<"Service"> | $Enums.ServiceCategory
   name?: Prisma.StringFilter<"Service"> | string
   description?: Prisma.StringNullableFilter<"Service"> | string | null
-  basePrice?: Prisma.DecimalFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFilter<"Service"> | number
-  capacityMax?: Prisma.IntFilter<"Service"> | number
-  extraGuestFee?: Prisma.DecimalFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: Prisma.IntNullableFilter<"Service"> | number | null
-  bufferBeforeMinutes?: Prisma.IntNullableFilter<"Service"> | number | null
-  bufferAfterMinutes?: Prisma.IntNullableFilter<"Service"> | number | null
-  minNoticeHours?: Prisma.IntFilter<"Service"> | number
-  minHours?: Prisma.IntNullableFilter<"Service"> | number | null
-  pricePerExtraHour?: Prisma.DecimalNullableFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: Prisma.IntFilter<"Service"> | number
-  optionMaxSelect?: Prisma.IntNullableFilter<"Service"> | number | null
-  isStandaloneAllowed?: Prisma.BoolFilter<"Service"> | boolean
-  isActive?: Prisma.BoolFilter<"Service"> | boolean
   images?: Prisma.StringNullableListFilter<"Service">
-  category?: Prisma.StringNullableFilter<"Service"> | string | null
+  pricingTemplateId?: Prisma.StringNullableFilter<"Service"> | string | null
+  basePrice?: Prisma.DecimalFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.IntFilter<"Service"> | number
+  pricePerExtraHour?: Prisma.DecimalNullableFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: Prisma.IntFilter<"Service"> | number
+  sharedAssetId?: Prisma.StringNullableFilter<"Service"> | string | null
+  bufferBeforeMin?: Prisma.IntFilter<"Service"> | number
+  bufferAfterMin?: Prisma.IntFilter<"Service"> | number
+  minNoticeHours?: Prisma.IntFilter<"Service"> | number
+  isStandalone?: Prisma.BoolFilter<"Service"> | boolean
+  isActive?: Prisma.BoolFilter<"Service"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Service"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Service"> | Date | string
-  pricingTemplateId?: Prisma.StringNullableFilter<"Service"> | string | null
   location?: Prisma.XOR<Prisma.LocationScalarRelationFilter, Prisma.LocationWhereInput>
-  options?: Prisma.ServiceOptionListRelationFilter
-  orderItems?: Prisma.OrderItemListRelationFilter
-  pricingConfig?: Prisma.XOR<Prisma.PricingConfigNullableScalarRelationFilter, Prisma.PricingConfigWhereInput> | null
   pricingTemplate?: Prisma.XOR<Prisma.PricingTemplateNullableScalarRelationFilter, Prisma.PricingTemplateWhereInput> | null
-  accommodationServices?: Prisma.AccommodationServiceListRelationFilter
-  blockingRulesA?: Prisma.BlockingRuleListRelationFilter
-  blockingRulesB?: Prisma.BlockingRuleListRelationFilter
-  dateBlocks?: Prisma.DateBlockListRelationFilter
+  sharedAsset?: Prisma.XOR<Prisma.SharedAssetNullableScalarRelationFilter, Prisma.SharedAssetWhereInput> | null
+  options?: Prisma.ServiceOptionListRelationFilter
+  accommodations?: Prisma.AccommodationServiceListRelationFilter
+  seasons?: Prisma.SeasonalRateListRelationFilter
+  blackouts?: Prisma.BlackoutDateListRelationFilter
+  orderItems?: Prisma.OrderItemListRelationFilter
 }, "id">
 
 export type ServiceOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
-  type?: Prisma.SortOrder
+  category?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
-  basePrice?: Prisma.SortOrder
-  capacityIncluded?: Prisma.SortOrder
-  capacityMax?: Prisma.SortOrder
-  extraGuestFee?: Prisma.SortOrder
-  durationMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
-  bufferBeforeMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
-  bufferAfterMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
-  minNoticeHours?: Prisma.SortOrder
-  minHours?: Prisma.SortOrderInput | Prisma.SortOrder
-  pricePerExtraHour?: Prisma.SortOrderInput | Prisma.SortOrder
-  optionMinSelect?: Prisma.SortOrder
-  optionMaxSelect?: Prisma.SortOrderInput | Prisma.SortOrder
-  isStandaloneAllowed?: Prisma.SortOrder
-  isActive?: Prisma.SortOrder
   images?: Prisma.SortOrder
-  category?: Prisma.SortOrderInput | Prisma.SortOrder
+  pricingTemplateId?: Prisma.SortOrderInput | Prisma.SortOrder
+  basePrice?: Prisma.SortOrder
+  durationMinutes?: Prisma.SortOrder
+  pricePerExtraHour?: Prisma.SortOrderInput | Prisma.SortOrder
+  capacityMax?: Prisma.SortOrder
+  sharedAssetId?: Prisma.SortOrderInput | Prisma.SortOrder
+  bufferBeforeMin?: Prisma.SortOrder
+  bufferAfterMin?: Prisma.SortOrder
+  minNoticeHours?: Prisma.SortOrder
+  isStandalone?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  pricingTemplateId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ServiceCountOrderByAggregateInput
   _avg?: Prisma.ServiceAvgOrderByAggregateInput
   _max?: Prisma.ServiceMaxOrderByAggregateInput
@@ -532,214 +454,170 @@ export type ServiceScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ServiceScalarWhereWithAggregatesInput | Prisma.ServiceScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Service"> | string
   locationId?: Prisma.StringWithAggregatesFilter<"Service"> | string
-  type?: Prisma.EnumResourceTypeWithAggregatesFilter<"Service"> | $Enums.ResourceType
+  category?: Prisma.EnumServiceCategoryWithAggregatesFilter<"Service"> | $Enums.ServiceCategory
   name?: Prisma.StringWithAggregatesFilter<"Service"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Service"> | string | null
-  basePrice?: Prisma.DecimalWithAggregatesFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntWithAggregatesFilter<"Service"> | number
-  capacityMax?: Prisma.IntWithAggregatesFilter<"Service"> | number
-  extraGuestFee?: Prisma.DecimalWithAggregatesFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: Prisma.IntNullableWithAggregatesFilter<"Service"> | number | null
-  bufferBeforeMinutes?: Prisma.IntNullableWithAggregatesFilter<"Service"> | number | null
-  bufferAfterMinutes?: Prisma.IntNullableWithAggregatesFilter<"Service"> | number | null
-  minNoticeHours?: Prisma.IntWithAggregatesFilter<"Service"> | number
-  minHours?: Prisma.IntNullableWithAggregatesFilter<"Service"> | number | null
-  pricePerExtraHour?: Prisma.DecimalNullableWithAggregatesFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: Prisma.IntWithAggregatesFilter<"Service"> | number
-  optionMaxSelect?: Prisma.IntNullableWithAggregatesFilter<"Service"> | number | null
-  isStandaloneAllowed?: Prisma.BoolWithAggregatesFilter<"Service"> | boolean
-  isActive?: Prisma.BoolWithAggregatesFilter<"Service"> | boolean
   images?: Prisma.StringNullableListFilter<"Service">
-  category?: Prisma.StringNullableWithAggregatesFilter<"Service"> | string | null
+  pricingTemplateId?: Prisma.StringNullableWithAggregatesFilter<"Service"> | string | null
+  basePrice?: Prisma.DecimalWithAggregatesFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.IntWithAggregatesFilter<"Service"> | number
+  pricePerExtraHour?: Prisma.DecimalNullableWithAggregatesFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: Prisma.IntWithAggregatesFilter<"Service"> | number
+  sharedAssetId?: Prisma.StringNullableWithAggregatesFilter<"Service"> | string | null
+  bufferBeforeMin?: Prisma.IntWithAggregatesFilter<"Service"> | number
+  bufferAfterMin?: Prisma.IntWithAggregatesFilter<"Service"> | number
+  minNoticeHours?: Prisma.IntWithAggregatesFilter<"Service"> | number
+  isStandalone?: Prisma.BoolWithAggregatesFilter<"Service"> | boolean
+  isActive?: Prisma.BoolWithAggregatesFilter<"Service"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Service"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Service"> | Date | string
-  pricingTemplateId?: Prisma.StringNullableWithAggregatesFilter<"Service"> | string | null
 }
 
 export type ServiceCreateInput = {
   id?: string
-  type: $Enums.ResourceType
+  category?: $Enums.ServiceCategory
   name: string
   description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: number
-  capacityMax?: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: number | null
-  bufferBeforeMinutes?: number | null
-  bufferAfterMinutes?: number | null
-  minNoticeHours?: number
-  minHours?: number | null
-  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: number
-  optionMaxSelect?: number | null
-  isStandaloneAllowed?: boolean
-  isActive?: boolean
   images?: Prisma.ServiceCreateimagesInput | string[]
-  category?: string | null
+  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number
+  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: number
+  bufferBeforeMin?: number
+  bufferAfterMin?: number
+  minNoticeHours?: number
+  isStandalone?: boolean
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   location: Prisma.LocationCreateNestedOneWithoutServicesInput
-  options?: Prisma.ServiceOptionCreateNestedManyWithoutServiceInput
-  orderItems?: Prisma.OrderItemCreateNestedManyWithoutServiceInput
-  pricingConfig?: Prisma.PricingConfigCreateNestedOneWithoutServiceInput
   pricingTemplate?: Prisma.PricingTemplateCreateNestedOneWithoutServicesInput
-  accommodationServices?: Prisma.AccommodationServiceCreateNestedManyWithoutServiceInput
-  blockingRulesA?: Prisma.BlockingRuleCreateNestedManyWithoutServiceAInput
-  blockingRulesB?: Prisma.BlockingRuleCreateNestedManyWithoutServiceBInput
-  dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutServiceInput
+  sharedAsset?: Prisma.SharedAssetCreateNestedOneWithoutServicesInput
+  options?: Prisma.ServiceOptionCreateNestedManyWithoutServiceInput
+  accommodations?: Prisma.AccommodationServiceCreateNestedManyWithoutServiceInput
+  seasons?: Prisma.SeasonalRateCreateNestedManyWithoutServiceInput
+  blackouts?: Prisma.BlackoutDateCreateNestedManyWithoutServiceInput
+  orderItems?: Prisma.OrderItemCreateNestedManyWithoutServiceInput
 }
 
 export type ServiceUncheckedCreateInput = {
   id?: string
   locationId: string
-  type: $Enums.ResourceType
+  category?: $Enums.ServiceCategory
   name: string
   description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: number
-  capacityMax?: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: number | null
-  bufferBeforeMinutes?: number | null
-  bufferAfterMinutes?: number | null
-  minNoticeHours?: number
-  minHours?: number | null
-  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: number
-  optionMaxSelect?: number | null
-  isStandaloneAllowed?: boolean
-  isActive?: boolean
   images?: Prisma.ServiceCreateimagesInput | string[]
-  category?: string | null
+  pricingTemplateId?: string | null
+  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number
+  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: number
+  sharedAssetId?: string | null
+  bufferBeforeMin?: number
+  bufferAfterMin?: number
+  minNoticeHours?: number
+  isStandalone?: boolean
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  pricingTemplateId?: string | null
   options?: Prisma.ServiceOptionUncheckedCreateNestedManyWithoutServiceInput
+  accommodations?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutServiceInput
+  seasons?: Prisma.SeasonalRateUncheckedCreateNestedManyWithoutServiceInput
+  blackouts?: Prisma.BlackoutDateUncheckedCreateNestedManyWithoutServiceInput
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutServiceInput
-  pricingConfig?: Prisma.PricingConfigUncheckedCreateNestedOneWithoutServiceInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutServiceInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutServiceAInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutServiceBInput
-  dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutServiceInput
 }
 
 export type ServiceUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
+  category?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferBeforeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferAfterMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  minHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: Prisma.IntFieldUpdateOperationsInput | number
-  optionMaxSelect?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isStandaloneAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   images?: Prisma.ServiceUpdateimagesInput | string[]
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.LocationUpdateOneRequiredWithoutServicesNestedInput
-  options?: Prisma.ServiceOptionUpdateManyWithoutServiceNestedInput
-  orderItems?: Prisma.OrderItemUpdateManyWithoutServiceNestedInput
-  pricingConfig?: Prisma.PricingConfigUpdateOneWithoutServiceNestedInput
   pricingTemplate?: Prisma.PricingTemplateUpdateOneWithoutServicesNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUpdateManyWithoutServiceNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUpdateManyWithoutServiceANestedInput
-  blockingRulesB?: Prisma.BlockingRuleUpdateManyWithoutServiceBNestedInput
-  dateBlocks?: Prisma.DateBlockUpdateManyWithoutServiceNestedInput
+  sharedAsset?: Prisma.SharedAssetUpdateOneWithoutServicesNestedInput
+  options?: Prisma.ServiceOptionUpdateManyWithoutServiceNestedInput
+  accommodations?: Prisma.AccommodationServiceUpdateManyWithoutServiceNestedInput
+  seasons?: Prisma.SeasonalRateUpdateManyWithoutServiceNestedInput
+  blackouts?: Prisma.BlackoutDateUpdateManyWithoutServiceNestedInput
+  orderItems?: Prisma.OrderItemUpdateManyWithoutServiceNestedInput
 }
 
 export type ServiceUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
+  category?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferBeforeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferAfterMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  minHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: Prisma.IntFieldUpdateOperationsInput | number
-  optionMaxSelect?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isStandaloneAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   images?: Prisma.ServiceUpdateimagesInput | string[]
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   options?: Prisma.ServiceOptionUncheckedUpdateManyWithoutServiceNestedInput
+  accommodations?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutServiceNestedInput
+  seasons?: Prisma.SeasonalRateUncheckedUpdateManyWithoutServiceNestedInput
+  blackouts?: Prisma.BlackoutDateUncheckedUpdateManyWithoutServiceNestedInput
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutServiceNestedInput
-  pricingConfig?: Prisma.PricingConfigUncheckedUpdateOneWithoutServiceNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutServiceNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedUpdateManyWithoutServiceANestedInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedUpdateManyWithoutServiceBNestedInput
-  dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutServiceNestedInput
 }
 
 export type ServiceCreateManyInput = {
   id?: string
   locationId: string
-  type: $Enums.ResourceType
+  category?: $Enums.ServiceCategory
   name: string
   description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: number
-  capacityMax?: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: number | null
-  bufferBeforeMinutes?: number | null
-  bufferAfterMinutes?: number | null
-  minNoticeHours?: number
-  minHours?: number | null
-  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: number
-  optionMaxSelect?: number | null
-  isStandaloneAllowed?: boolean
-  isActive?: boolean
   images?: Prisma.ServiceCreateimagesInput | string[]
-  category?: string | null
+  pricingTemplateId?: string | null
+  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number
+  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: number
+  sharedAssetId?: string | null
+  bufferBeforeMin?: number
+  bufferAfterMin?: number
+  minNoticeHours?: number
+  isStandalone?: boolean
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  pricingTemplateId?: string | null
 }
 
 export type ServiceUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
+  category?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferBeforeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferAfterMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  minHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: Prisma.IntFieldUpdateOperationsInput | number
-  optionMaxSelect?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isStandaloneAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   images?: Prisma.ServiceUpdateimagesInput | string[]
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -747,28 +625,23 @@ export type ServiceUpdateManyMutationInput = {
 export type ServiceUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
+  category?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferBeforeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferAfterMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  minHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: Prisma.IntFieldUpdateOperationsInput | number
-  optionMaxSelect?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isStandaloneAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   images?: Prisma.ServiceUpdateimagesInput | string[]
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ServiceListRelationFilter = {
@@ -784,110 +657,85 @@ export type ServiceOrderByRelationAggregateInput = {
 export type ServiceCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
-  type?: Prisma.SortOrder
+  category?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
-  basePrice?: Prisma.SortOrder
-  capacityIncluded?: Prisma.SortOrder
-  capacityMax?: Prisma.SortOrder
-  extraGuestFee?: Prisma.SortOrder
-  durationMinutes?: Prisma.SortOrder
-  bufferBeforeMinutes?: Prisma.SortOrder
-  bufferAfterMinutes?: Prisma.SortOrder
-  minNoticeHours?: Prisma.SortOrder
-  minHours?: Prisma.SortOrder
-  pricePerExtraHour?: Prisma.SortOrder
-  optionMinSelect?: Prisma.SortOrder
-  optionMaxSelect?: Prisma.SortOrder
-  isStandaloneAllowed?: Prisma.SortOrder
-  isActive?: Prisma.SortOrder
   images?: Prisma.SortOrder
-  category?: Prisma.SortOrder
+  pricingTemplateId?: Prisma.SortOrder
+  basePrice?: Prisma.SortOrder
+  durationMinutes?: Prisma.SortOrder
+  pricePerExtraHour?: Prisma.SortOrder
+  capacityMax?: Prisma.SortOrder
+  sharedAssetId?: Prisma.SortOrder
+  bufferBeforeMin?: Prisma.SortOrder
+  bufferAfterMin?: Prisma.SortOrder
+  minNoticeHours?: Prisma.SortOrder
+  isStandalone?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  pricingTemplateId?: Prisma.SortOrder
 }
 
 export type ServiceAvgOrderByAggregateInput = {
   basePrice?: Prisma.SortOrder
-  capacityIncluded?: Prisma.SortOrder
-  capacityMax?: Prisma.SortOrder
-  extraGuestFee?: Prisma.SortOrder
   durationMinutes?: Prisma.SortOrder
-  bufferBeforeMinutes?: Prisma.SortOrder
-  bufferAfterMinutes?: Prisma.SortOrder
-  minNoticeHours?: Prisma.SortOrder
-  minHours?: Prisma.SortOrder
   pricePerExtraHour?: Prisma.SortOrder
-  optionMinSelect?: Prisma.SortOrder
-  optionMaxSelect?: Prisma.SortOrder
+  capacityMax?: Prisma.SortOrder
+  bufferBeforeMin?: Prisma.SortOrder
+  bufferAfterMin?: Prisma.SortOrder
+  minNoticeHours?: Prisma.SortOrder
 }
 
 export type ServiceMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
-  type?: Prisma.SortOrder
+  category?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  pricingTemplateId?: Prisma.SortOrder
   basePrice?: Prisma.SortOrder
-  capacityIncluded?: Prisma.SortOrder
-  capacityMax?: Prisma.SortOrder
-  extraGuestFee?: Prisma.SortOrder
   durationMinutes?: Prisma.SortOrder
-  bufferBeforeMinutes?: Prisma.SortOrder
-  bufferAfterMinutes?: Prisma.SortOrder
-  minNoticeHours?: Prisma.SortOrder
-  minHours?: Prisma.SortOrder
   pricePerExtraHour?: Prisma.SortOrder
-  optionMinSelect?: Prisma.SortOrder
-  optionMaxSelect?: Prisma.SortOrder
-  isStandaloneAllowed?: Prisma.SortOrder
+  capacityMax?: Prisma.SortOrder
+  sharedAssetId?: Prisma.SortOrder
+  bufferBeforeMin?: Prisma.SortOrder
+  bufferAfterMin?: Prisma.SortOrder
+  minNoticeHours?: Prisma.SortOrder
+  isStandalone?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
-  category?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  pricingTemplateId?: Prisma.SortOrder
 }
 
 export type ServiceMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
-  type?: Prisma.SortOrder
+  category?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  pricingTemplateId?: Prisma.SortOrder
   basePrice?: Prisma.SortOrder
-  capacityIncluded?: Prisma.SortOrder
-  capacityMax?: Prisma.SortOrder
-  extraGuestFee?: Prisma.SortOrder
   durationMinutes?: Prisma.SortOrder
-  bufferBeforeMinutes?: Prisma.SortOrder
-  bufferAfterMinutes?: Prisma.SortOrder
-  minNoticeHours?: Prisma.SortOrder
-  minHours?: Prisma.SortOrder
   pricePerExtraHour?: Prisma.SortOrder
-  optionMinSelect?: Prisma.SortOrder
-  optionMaxSelect?: Prisma.SortOrder
-  isStandaloneAllowed?: Prisma.SortOrder
+  capacityMax?: Prisma.SortOrder
+  sharedAssetId?: Prisma.SortOrder
+  bufferBeforeMin?: Prisma.SortOrder
+  bufferAfterMin?: Prisma.SortOrder
+  minNoticeHours?: Prisma.SortOrder
+  isStandalone?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
-  category?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  pricingTemplateId?: Prisma.SortOrder
 }
 
 export type ServiceSumOrderByAggregateInput = {
   basePrice?: Prisma.SortOrder
-  capacityIncluded?: Prisma.SortOrder
-  capacityMax?: Prisma.SortOrder
-  extraGuestFee?: Prisma.SortOrder
   durationMinutes?: Prisma.SortOrder
-  bufferBeforeMinutes?: Prisma.SortOrder
-  bufferAfterMinutes?: Prisma.SortOrder
-  minNoticeHours?: Prisma.SortOrder
-  minHours?: Prisma.SortOrder
   pricePerExtraHour?: Prisma.SortOrder
-  optionMinSelect?: Prisma.SortOrder
-  optionMaxSelect?: Prisma.SortOrder
+  capacityMax?: Prisma.SortOrder
+  bufferBeforeMin?: Prisma.SortOrder
+  bufferAfterMin?: Prisma.SortOrder
+  minNoticeHours?: Prisma.SortOrder
 }
 
 export type ServiceScalarRelationFilter = {
@@ -942,101 +790,46 @@ export type ServiceUncheckedUpdateManyWithoutLocationNestedInput = {
   deleteMany?: Prisma.ServiceScalarWhereInput | Prisma.ServiceScalarWhereInput[]
 }
 
-export type ServiceCreateimagesInput = {
-  set: string[]
+export type ServiceCreateNestedManyWithoutSharedAssetInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutSharedAssetInput, Prisma.ServiceUncheckedCreateWithoutSharedAssetInput> | Prisma.ServiceCreateWithoutSharedAssetInput[] | Prisma.ServiceUncheckedCreateWithoutSharedAssetInput[]
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutSharedAssetInput | Prisma.ServiceCreateOrConnectWithoutSharedAssetInput[]
+  createMany?: Prisma.ServiceCreateManySharedAssetInputEnvelope
+  connect?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
 }
 
-export type EnumResourceTypeFieldUpdateOperationsInput = {
-  set?: $Enums.ResourceType
+export type ServiceUncheckedCreateNestedManyWithoutSharedAssetInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutSharedAssetInput, Prisma.ServiceUncheckedCreateWithoutSharedAssetInput> | Prisma.ServiceCreateWithoutSharedAssetInput[] | Prisma.ServiceUncheckedCreateWithoutSharedAssetInput[]
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutSharedAssetInput | Prisma.ServiceCreateOrConnectWithoutSharedAssetInput[]
+  createMany?: Prisma.ServiceCreateManySharedAssetInputEnvelope
+  connect?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
 }
 
-export type NullableDecimalFieldUpdateOperationsInput = {
-  set?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
+export type ServiceUpdateManyWithoutSharedAssetNestedInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutSharedAssetInput, Prisma.ServiceUncheckedCreateWithoutSharedAssetInput> | Prisma.ServiceCreateWithoutSharedAssetInput[] | Prisma.ServiceUncheckedCreateWithoutSharedAssetInput[]
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutSharedAssetInput | Prisma.ServiceCreateOrConnectWithoutSharedAssetInput[]
+  upsert?: Prisma.ServiceUpsertWithWhereUniqueWithoutSharedAssetInput | Prisma.ServiceUpsertWithWhereUniqueWithoutSharedAssetInput[]
+  createMany?: Prisma.ServiceCreateManySharedAssetInputEnvelope
+  set?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  disconnect?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  delete?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  connect?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  update?: Prisma.ServiceUpdateWithWhereUniqueWithoutSharedAssetInput | Prisma.ServiceUpdateWithWhereUniqueWithoutSharedAssetInput[]
+  updateMany?: Prisma.ServiceUpdateManyWithWhereWithoutSharedAssetInput | Prisma.ServiceUpdateManyWithWhereWithoutSharedAssetInput[]
+  deleteMany?: Prisma.ServiceScalarWhereInput | Prisma.ServiceScalarWhereInput[]
 }
 
-export type ServiceUpdateimagesInput = {
-  set?: string[]
-  push?: string | string[]
-}
-
-export type ServiceCreateNestedOneWithoutOptionsInput = {
-  create?: Prisma.XOR<Prisma.ServiceCreateWithoutOptionsInput, Prisma.ServiceUncheckedCreateWithoutOptionsInput>
-  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutOptionsInput
-  connect?: Prisma.ServiceWhereUniqueInput
-}
-
-export type ServiceUpdateOneRequiredWithoutOptionsNestedInput = {
-  create?: Prisma.XOR<Prisma.ServiceCreateWithoutOptionsInput, Prisma.ServiceUncheckedCreateWithoutOptionsInput>
-  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutOptionsInput
-  upsert?: Prisma.ServiceUpsertWithoutOptionsInput
-  connect?: Prisma.ServiceWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ServiceUpdateToOneWithWhereWithoutOptionsInput, Prisma.ServiceUpdateWithoutOptionsInput>, Prisma.ServiceUncheckedUpdateWithoutOptionsInput>
-}
-
-export type ServiceCreateNestedOneWithoutAccommodationServicesInput = {
-  create?: Prisma.XOR<Prisma.ServiceCreateWithoutAccommodationServicesInput, Prisma.ServiceUncheckedCreateWithoutAccommodationServicesInput>
-  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutAccommodationServicesInput
-  connect?: Prisma.ServiceWhereUniqueInput
-}
-
-export type ServiceUpdateOneRequiredWithoutAccommodationServicesNestedInput = {
-  create?: Prisma.XOR<Prisma.ServiceCreateWithoutAccommodationServicesInput, Prisma.ServiceUncheckedCreateWithoutAccommodationServicesInput>
-  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutAccommodationServicesInput
-  upsert?: Prisma.ServiceUpsertWithoutAccommodationServicesInput
-  connect?: Prisma.ServiceWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ServiceUpdateToOneWithWhereWithoutAccommodationServicesInput, Prisma.ServiceUpdateWithoutAccommodationServicesInput>, Prisma.ServiceUncheckedUpdateWithoutAccommodationServicesInput>
-}
-
-export type ServiceCreateNestedOneWithoutBlockingRulesAInput = {
-  create?: Prisma.XOR<Prisma.ServiceCreateWithoutBlockingRulesAInput, Prisma.ServiceUncheckedCreateWithoutBlockingRulesAInput>
-  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutBlockingRulesAInput
-  connect?: Prisma.ServiceWhereUniqueInput
-}
-
-export type ServiceCreateNestedOneWithoutBlockingRulesBInput = {
-  create?: Prisma.XOR<Prisma.ServiceCreateWithoutBlockingRulesBInput, Prisma.ServiceUncheckedCreateWithoutBlockingRulesBInput>
-  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutBlockingRulesBInput
-  connect?: Prisma.ServiceWhereUniqueInput
-}
-
-export type ServiceUpdateOneWithoutBlockingRulesANestedInput = {
-  create?: Prisma.XOR<Prisma.ServiceCreateWithoutBlockingRulesAInput, Prisma.ServiceUncheckedCreateWithoutBlockingRulesAInput>
-  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutBlockingRulesAInput
-  upsert?: Prisma.ServiceUpsertWithoutBlockingRulesAInput
-  disconnect?: Prisma.ServiceWhereInput | boolean
-  delete?: Prisma.ServiceWhereInput | boolean
-  connect?: Prisma.ServiceWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ServiceUpdateToOneWithWhereWithoutBlockingRulesAInput, Prisma.ServiceUpdateWithoutBlockingRulesAInput>, Prisma.ServiceUncheckedUpdateWithoutBlockingRulesAInput>
-}
-
-export type ServiceUpdateOneWithoutBlockingRulesBNestedInput = {
-  create?: Prisma.XOR<Prisma.ServiceCreateWithoutBlockingRulesBInput, Prisma.ServiceUncheckedCreateWithoutBlockingRulesBInput>
-  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutBlockingRulesBInput
-  upsert?: Prisma.ServiceUpsertWithoutBlockingRulesBInput
-  disconnect?: Prisma.ServiceWhereInput | boolean
-  delete?: Prisma.ServiceWhereInput | boolean
-  connect?: Prisma.ServiceWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ServiceUpdateToOneWithWhereWithoutBlockingRulesBInput, Prisma.ServiceUpdateWithoutBlockingRulesBInput>, Prisma.ServiceUncheckedUpdateWithoutBlockingRulesBInput>
-}
-
-export type ServiceCreateNestedOneWithoutOrderItemsInput = {
-  create?: Prisma.XOR<Prisma.ServiceCreateWithoutOrderItemsInput, Prisma.ServiceUncheckedCreateWithoutOrderItemsInput>
-  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutOrderItemsInput
-  connect?: Prisma.ServiceWhereUniqueInput
-}
-
-export type ServiceUpdateOneWithoutOrderItemsNestedInput = {
-  create?: Prisma.XOR<Prisma.ServiceCreateWithoutOrderItemsInput, Prisma.ServiceUncheckedCreateWithoutOrderItemsInput>
-  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutOrderItemsInput
-  upsert?: Prisma.ServiceUpsertWithoutOrderItemsInput
-  disconnect?: Prisma.ServiceWhereInput | boolean
-  delete?: Prisma.ServiceWhereInput | boolean
-  connect?: Prisma.ServiceWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ServiceUpdateToOneWithWhereWithoutOrderItemsInput, Prisma.ServiceUpdateWithoutOrderItemsInput>, Prisma.ServiceUncheckedUpdateWithoutOrderItemsInput>
+export type ServiceUncheckedUpdateManyWithoutSharedAssetNestedInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutSharedAssetInput, Prisma.ServiceUncheckedCreateWithoutSharedAssetInput> | Prisma.ServiceCreateWithoutSharedAssetInput[] | Prisma.ServiceUncheckedCreateWithoutSharedAssetInput[]
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutSharedAssetInput | Prisma.ServiceCreateOrConnectWithoutSharedAssetInput[]
+  upsert?: Prisma.ServiceUpsertWithWhereUniqueWithoutSharedAssetInput | Prisma.ServiceUpsertWithWhereUniqueWithoutSharedAssetInput[]
+  createMany?: Prisma.ServiceCreateManySharedAssetInputEnvelope
+  set?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  disconnect?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  delete?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  connect?: Prisma.ServiceWhereUniqueInput | Prisma.ServiceWhereUniqueInput[]
+  update?: Prisma.ServiceUpdateWithWhereUniqueWithoutSharedAssetInput | Prisma.ServiceUpdateWithWhereUniqueWithoutSharedAssetInput[]
+  updateMany?: Prisma.ServiceUpdateManyWithWhereWithoutSharedAssetInput | Prisma.ServiceUpdateManyWithWhereWithoutSharedAssetInput[]
+  deleteMany?: Prisma.ServiceScalarWhereInput | Prisma.ServiceScalarWhereInput[]
 }
 
 export type ServiceCreateNestedManyWithoutPricingTemplateInput = {
@@ -1081,102 +874,145 @@ export type ServiceUncheckedUpdateManyWithoutPricingTemplateNestedInput = {
   deleteMany?: Prisma.ServiceScalarWhereInput | Prisma.ServiceScalarWhereInput[]
 }
 
-export type ServiceCreateNestedOneWithoutPricingConfigInput = {
-  create?: Prisma.XOR<Prisma.ServiceCreateWithoutPricingConfigInput, Prisma.ServiceUncheckedCreateWithoutPricingConfigInput>
-  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutPricingConfigInput
+export type ServiceCreateimagesInput = {
+  set: string[]
+}
+
+export type EnumServiceCategoryFieldUpdateOperationsInput = {
+  set?: $Enums.ServiceCategory
+}
+
+export type ServiceUpdateimagesInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type ServiceCreateNestedOneWithoutOptionsInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutOptionsInput, Prisma.ServiceUncheckedCreateWithoutOptionsInput>
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutOptionsInput
   connect?: Prisma.ServiceWhereUniqueInput
 }
 
-export type ServiceUpdateOneWithoutPricingConfigNestedInput = {
-  create?: Prisma.XOR<Prisma.ServiceCreateWithoutPricingConfigInput, Prisma.ServiceUncheckedCreateWithoutPricingConfigInput>
-  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutPricingConfigInput
-  upsert?: Prisma.ServiceUpsertWithoutPricingConfigInput
+export type ServiceUpdateOneRequiredWithoutOptionsNestedInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutOptionsInput, Prisma.ServiceUncheckedCreateWithoutOptionsInput>
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutOptionsInput
+  upsert?: Prisma.ServiceUpsertWithoutOptionsInput
+  connect?: Prisma.ServiceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ServiceUpdateToOneWithWhereWithoutOptionsInput, Prisma.ServiceUpdateWithoutOptionsInput>, Prisma.ServiceUncheckedUpdateWithoutOptionsInput>
+}
+
+export type ServiceCreateNestedOneWithoutAccommodationsInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutAccommodationsInput, Prisma.ServiceUncheckedCreateWithoutAccommodationsInput>
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutAccommodationsInput
+  connect?: Prisma.ServiceWhereUniqueInput
+}
+
+export type ServiceUpdateOneRequiredWithoutAccommodationsNestedInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutAccommodationsInput, Prisma.ServiceUncheckedCreateWithoutAccommodationsInput>
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutAccommodationsInput
+  upsert?: Prisma.ServiceUpsertWithoutAccommodationsInput
+  connect?: Prisma.ServiceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ServiceUpdateToOneWithWhereWithoutAccommodationsInput, Prisma.ServiceUpdateWithoutAccommodationsInput>, Prisma.ServiceUncheckedUpdateWithoutAccommodationsInput>
+}
+
+export type ServiceCreateNestedOneWithoutSeasonsInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutSeasonsInput, Prisma.ServiceUncheckedCreateWithoutSeasonsInput>
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutSeasonsInput
+  connect?: Prisma.ServiceWhereUniqueInput
+}
+
+export type ServiceUpdateOneWithoutSeasonsNestedInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutSeasonsInput, Prisma.ServiceUncheckedCreateWithoutSeasonsInput>
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutSeasonsInput
+  upsert?: Prisma.ServiceUpsertWithoutSeasonsInput
   disconnect?: Prisma.ServiceWhereInput | boolean
   delete?: Prisma.ServiceWhereInput | boolean
   connect?: Prisma.ServiceWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ServiceUpdateToOneWithWhereWithoutPricingConfigInput, Prisma.ServiceUpdateWithoutPricingConfigInput>, Prisma.ServiceUncheckedUpdateWithoutPricingConfigInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ServiceUpdateToOneWithWhereWithoutSeasonsInput, Prisma.ServiceUpdateWithoutSeasonsInput>, Prisma.ServiceUncheckedUpdateWithoutSeasonsInput>
 }
 
-export type ServiceCreateNestedOneWithoutDateBlocksInput = {
-  create?: Prisma.XOR<Prisma.ServiceCreateWithoutDateBlocksInput, Prisma.ServiceUncheckedCreateWithoutDateBlocksInput>
-  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutDateBlocksInput
+export type ServiceCreateNestedOneWithoutBlackoutsInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutBlackoutsInput, Prisma.ServiceUncheckedCreateWithoutBlackoutsInput>
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutBlackoutsInput
   connect?: Prisma.ServiceWhereUniqueInput
 }
 
-export type ServiceUpdateOneWithoutDateBlocksNestedInput = {
-  create?: Prisma.XOR<Prisma.ServiceCreateWithoutDateBlocksInput, Prisma.ServiceUncheckedCreateWithoutDateBlocksInput>
-  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutDateBlocksInput
-  upsert?: Prisma.ServiceUpsertWithoutDateBlocksInput
+export type ServiceUpdateOneWithoutBlackoutsNestedInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutBlackoutsInput, Prisma.ServiceUncheckedCreateWithoutBlackoutsInput>
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutBlackoutsInput
+  upsert?: Prisma.ServiceUpsertWithoutBlackoutsInput
   disconnect?: Prisma.ServiceWhereInput | boolean
   delete?: Prisma.ServiceWhereInput | boolean
   connect?: Prisma.ServiceWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ServiceUpdateToOneWithWhereWithoutDateBlocksInput, Prisma.ServiceUpdateWithoutDateBlocksInput>, Prisma.ServiceUncheckedUpdateWithoutDateBlocksInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ServiceUpdateToOneWithWhereWithoutBlackoutsInput, Prisma.ServiceUpdateWithoutBlackoutsInput>, Prisma.ServiceUncheckedUpdateWithoutBlackoutsInput>
+}
+
+export type ServiceCreateNestedOneWithoutOrderItemsInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutOrderItemsInput, Prisma.ServiceUncheckedCreateWithoutOrderItemsInput>
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutOrderItemsInput
+  connect?: Prisma.ServiceWhereUniqueInput
+}
+
+export type ServiceUpdateOneWithoutOrderItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.ServiceCreateWithoutOrderItemsInput, Prisma.ServiceUncheckedCreateWithoutOrderItemsInput>
+  connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutOrderItemsInput
+  upsert?: Prisma.ServiceUpsertWithoutOrderItemsInput
+  disconnect?: Prisma.ServiceWhereInput | boolean
+  delete?: Prisma.ServiceWhereInput | boolean
+  connect?: Prisma.ServiceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ServiceUpdateToOneWithWhereWithoutOrderItemsInput, Prisma.ServiceUpdateWithoutOrderItemsInput>, Prisma.ServiceUncheckedUpdateWithoutOrderItemsInput>
 }
 
 export type ServiceCreateWithoutLocationInput = {
   id?: string
-  type: $Enums.ResourceType
+  category?: $Enums.ServiceCategory
   name: string
   description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: number
-  capacityMax?: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: number | null
-  bufferBeforeMinutes?: number | null
-  bufferAfterMinutes?: number | null
-  minNoticeHours?: number
-  minHours?: number | null
-  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: number
-  optionMaxSelect?: number | null
-  isStandaloneAllowed?: boolean
-  isActive?: boolean
   images?: Prisma.ServiceCreateimagesInput | string[]
-  category?: string | null
+  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number
+  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: number
+  bufferBeforeMin?: number
+  bufferAfterMin?: number
+  minNoticeHours?: number
+  isStandalone?: boolean
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  options?: Prisma.ServiceOptionCreateNestedManyWithoutServiceInput
-  orderItems?: Prisma.OrderItemCreateNestedManyWithoutServiceInput
-  pricingConfig?: Prisma.PricingConfigCreateNestedOneWithoutServiceInput
   pricingTemplate?: Prisma.PricingTemplateCreateNestedOneWithoutServicesInput
-  accommodationServices?: Prisma.AccommodationServiceCreateNestedManyWithoutServiceInput
-  blockingRulesA?: Prisma.BlockingRuleCreateNestedManyWithoutServiceAInput
-  blockingRulesB?: Prisma.BlockingRuleCreateNestedManyWithoutServiceBInput
-  dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutServiceInput
+  sharedAsset?: Prisma.SharedAssetCreateNestedOneWithoutServicesInput
+  options?: Prisma.ServiceOptionCreateNestedManyWithoutServiceInput
+  accommodations?: Prisma.AccommodationServiceCreateNestedManyWithoutServiceInput
+  seasons?: Prisma.SeasonalRateCreateNestedManyWithoutServiceInput
+  blackouts?: Prisma.BlackoutDateCreateNestedManyWithoutServiceInput
+  orderItems?: Prisma.OrderItemCreateNestedManyWithoutServiceInput
 }
 
 export type ServiceUncheckedCreateWithoutLocationInput = {
   id?: string
-  type: $Enums.ResourceType
+  category?: $Enums.ServiceCategory
   name: string
   description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: number
-  capacityMax?: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: number | null
-  bufferBeforeMinutes?: number | null
-  bufferAfterMinutes?: number | null
-  minNoticeHours?: number
-  minHours?: number | null
-  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: number
-  optionMaxSelect?: number | null
-  isStandaloneAllowed?: boolean
-  isActive?: boolean
   images?: Prisma.ServiceCreateimagesInput | string[]
-  category?: string | null
+  pricingTemplateId?: string | null
+  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number
+  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: number
+  sharedAssetId?: string | null
+  bufferBeforeMin?: number
+  bufferAfterMin?: number
+  minNoticeHours?: number
+  isStandalone?: boolean
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  pricingTemplateId?: string | null
   options?: Prisma.ServiceOptionUncheckedCreateNestedManyWithoutServiceInput
+  accommodations?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutServiceInput
+  seasons?: Prisma.SeasonalRateUncheckedCreateNestedManyWithoutServiceInput
+  blackouts?: Prisma.BlackoutDateUncheckedCreateNestedManyWithoutServiceInput
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutServiceInput
-  pricingConfig?: Prisma.PricingConfigUncheckedCreateNestedOneWithoutServiceInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutServiceInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutServiceAInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutServiceBInput
-  dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutServiceInput
 }
 
 export type ServiceCreateOrConnectWithoutLocationInput = {
@@ -1211,834 +1047,153 @@ export type ServiceScalarWhereInput = {
   NOT?: Prisma.ServiceScalarWhereInput | Prisma.ServiceScalarWhereInput[]
   id?: Prisma.StringFilter<"Service"> | string
   locationId?: Prisma.StringFilter<"Service"> | string
-  type?: Prisma.EnumResourceTypeFilter<"Service"> | $Enums.ResourceType
+  category?: Prisma.EnumServiceCategoryFilter<"Service"> | $Enums.ServiceCategory
   name?: Prisma.StringFilter<"Service"> | string
   description?: Prisma.StringNullableFilter<"Service"> | string | null
-  basePrice?: Prisma.DecimalFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFilter<"Service"> | number
-  capacityMax?: Prisma.IntFilter<"Service"> | number
-  extraGuestFee?: Prisma.DecimalFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: Prisma.IntNullableFilter<"Service"> | number | null
-  bufferBeforeMinutes?: Prisma.IntNullableFilter<"Service"> | number | null
-  bufferAfterMinutes?: Prisma.IntNullableFilter<"Service"> | number | null
-  minNoticeHours?: Prisma.IntFilter<"Service"> | number
-  minHours?: Prisma.IntNullableFilter<"Service"> | number | null
-  pricePerExtraHour?: Prisma.DecimalNullableFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: Prisma.IntFilter<"Service"> | number
-  optionMaxSelect?: Prisma.IntNullableFilter<"Service"> | number | null
-  isStandaloneAllowed?: Prisma.BoolFilter<"Service"> | boolean
-  isActive?: Prisma.BoolFilter<"Service"> | boolean
   images?: Prisma.StringNullableListFilter<"Service">
-  category?: Prisma.StringNullableFilter<"Service"> | string | null
+  pricingTemplateId?: Prisma.StringNullableFilter<"Service"> | string | null
+  basePrice?: Prisma.DecimalFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.IntFilter<"Service"> | number
+  pricePerExtraHour?: Prisma.DecimalNullableFilter<"Service"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: Prisma.IntFilter<"Service"> | number
+  sharedAssetId?: Prisma.StringNullableFilter<"Service"> | string | null
+  bufferBeforeMin?: Prisma.IntFilter<"Service"> | number
+  bufferAfterMin?: Prisma.IntFilter<"Service"> | number
+  minNoticeHours?: Prisma.IntFilter<"Service"> | number
+  isStandalone?: Prisma.BoolFilter<"Service"> | boolean
+  isActive?: Prisma.BoolFilter<"Service"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Service"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Service"> | Date | string
-  pricingTemplateId?: Prisma.StringNullableFilter<"Service"> | string | null
 }
 
-export type ServiceCreateWithoutOptionsInput = {
+export type ServiceCreateWithoutSharedAssetInput = {
   id?: string
-  type: $Enums.ResourceType
+  category?: $Enums.ServiceCategory
   name: string
   description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: number
-  capacityMax?: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: number | null
-  bufferBeforeMinutes?: number | null
-  bufferAfterMinutes?: number | null
-  minNoticeHours?: number
-  minHours?: number | null
-  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: number
-  optionMaxSelect?: number | null
-  isStandaloneAllowed?: boolean
-  isActive?: boolean
   images?: Prisma.ServiceCreateimagesInput | string[]
-  category?: string | null
+  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number
+  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: number
+  bufferBeforeMin?: number
+  bufferAfterMin?: number
+  minNoticeHours?: number
+  isStandalone?: boolean
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   location: Prisma.LocationCreateNestedOneWithoutServicesInput
-  orderItems?: Prisma.OrderItemCreateNestedManyWithoutServiceInput
-  pricingConfig?: Prisma.PricingConfigCreateNestedOneWithoutServiceInput
   pricingTemplate?: Prisma.PricingTemplateCreateNestedOneWithoutServicesInput
-  accommodationServices?: Prisma.AccommodationServiceCreateNestedManyWithoutServiceInput
-  blockingRulesA?: Prisma.BlockingRuleCreateNestedManyWithoutServiceAInput
-  blockingRulesB?: Prisma.BlockingRuleCreateNestedManyWithoutServiceBInput
-  dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutServiceInput
-}
-
-export type ServiceUncheckedCreateWithoutOptionsInput = {
-  id?: string
-  locationId: string
-  type: $Enums.ResourceType
-  name: string
-  description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: number
-  capacityMax?: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: number | null
-  bufferBeforeMinutes?: number | null
-  bufferAfterMinutes?: number | null
-  minNoticeHours?: number
-  minHours?: number | null
-  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: number
-  optionMaxSelect?: number | null
-  isStandaloneAllowed?: boolean
-  isActive?: boolean
-  images?: Prisma.ServiceCreateimagesInput | string[]
-  category?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  pricingTemplateId?: string | null
-  orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutServiceInput
-  pricingConfig?: Prisma.PricingConfigUncheckedCreateNestedOneWithoutServiceInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutServiceInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutServiceAInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutServiceBInput
-  dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutServiceInput
-}
-
-export type ServiceCreateOrConnectWithoutOptionsInput = {
-  where: Prisma.ServiceWhereUniqueInput
-  create: Prisma.XOR<Prisma.ServiceCreateWithoutOptionsInput, Prisma.ServiceUncheckedCreateWithoutOptionsInput>
-}
-
-export type ServiceUpsertWithoutOptionsInput = {
-  update: Prisma.XOR<Prisma.ServiceUpdateWithoutOptionsInput, Prisma.ServiceUncheckedUpdateWithoutOptionsInput>
-  create: Prisma.XOR<Prisma.ServiceCreateWithoutOptionsInput, Prisma.ServiceUncheckedCreateWithoutOptionsInput>
-  where?: Prisma.ServiceWhereInput
-}
-
-export type ServiceUpdateToOneWithWhereWithoutOptionsInput = {
-  where?: Prisma.ServiceWhereInput
-  data: Prisma.XOR<Prisma.ServiceUpdateWithoutOptionsInput, Prisma.ServiceUncheckedUpdateWithoutOptionsInput>
-}
-
-export type ServiceUpdateWithoutOptionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferBeforeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferAfterMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  minHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: Prisma.IntFieldUpdateOperationsInput | number
-  optionMaxSelect?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isStandaloneAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.ServiceUpdateimagesInput | string[]
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  location?: Prisma.LocationUpdateOneRequiredWithoutServicesNestedInput
-  orderItems?: Prisma.OrderItemUpdateManyWithoutServiceNestedInput
-  pricingConfig?: Prisma.PricingConfigUpdateOneWithoutServiceNestedInput
-  pricingTemplate?: Prisma.PricingTemplateUpdateOneWithoutServicesNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUpdateManyWithoutServiceNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUpdateManyWithoutServiceANestedInput
-  blockingRulesB?: Prisma.BlockingRuleUpdateManyWithoutServiceBNestedInput
-  dateBlocks?: Prisma.DateBlockUpdateManyWithoutServiceNestedInput
-}
-
-export type ServiceUncheckedUpdateWithoutOptionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferBeforeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferAfterMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  minHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: Prisma.IntFieldUpdateOperationsInput | number
-  optionMaxSelect?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isStandaloneAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.ServiceUpdateimagesInput | string[]
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutServiceNestedInput
-  pricingConfig?: Prisma.PricingConfigUncheckedUpdateOneWithoutServiceNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutServiceNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedUpdateManyWithoutServiceANestedInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedUpdateManyWithoutServiceBNestedInput
-  dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutServiceNestedInput
-}
-
-export type ServiceCreateWithoutAccommodationServicesInput = {
-  id?: string
-  type: $Enums.ResourceType
-  name: string
-  description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: number
-  capacityMax?: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: number | null
-  bufferBeforeMinutes?: number | null
-  bufferAfterMinutes?: number | null
-  minNoticeHours?: number
-  minHours?: number | null
-  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: number
-  optionMaxSelect?: number | null
-  isStandaloneAllowed?: boolean
-  isActive?: boolean
-  images?: Prisma.ServiceCreateimagesInput | string[]
-  category?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  location: Prisma.LocationCreateNestedOneWithoutServicesInput
   options?: Prisma.ServiceOptionCreateNestedManyWithoutServiceInput
+  accommodations?: Prisma.AccommodationServiceCreateNestedManyWithoutServiceInput
+  seasons?: Prisma.SeasonalRateCreateNestedManyWithoutServiceInput
+  blackouts?: Prisma.BlackoutDateCreateNestedManyWithoutServiceInput
   orderItems?: Prisma.OrderItemCreateNestedManyWithoutServiceInput
-  pricingConfig?: Prisma.PricingConfigCreateNestedOneWithoutServiceInput
-  pricingTemplate?: Prisma.PricingTemplateCreateNestedOneWithoutServicesInput
-  blockingRulesA?: Prisma.BlockingRuleCreateNestedManyWithoutServiceAInput
-  blockingRulesB?: Prisma.BlockingRuleCreateNestedManyWithoutServiceBInput
-  dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutServiceInput
 }
 
-export type ServiceUncheckedCreateWithoutAccommodationServicesInput = {
+export type ServiceUncheckedCreateWithoutSharedAssetInput = {
   id?: string
   locationId: string
-  type: $Enums.ResourceType
+  category?: $Enums.ServiceCategory
   name: string
   description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: number
-  capacityMax?: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: number | null
-  bufferBeforeMinutes?: number | null
-  bufferAfterMinutes?: number | null
-  minNoticeHours?: number
-  minHours?: number | null
-  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: number
-  optionMaxSelect?: number | null
-  isStandaloneAllowed?: boolean
-  isActive?: boolean
   images?: Prisma.ServiceCreateimagesInput | string[]
-  category?: string | null
+  pricingTemplateId?: string | null
+  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number
+  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: number
+  bufferBeforeMin?: number
+  bufferAfterMin?: number
+  minNoticeHours?: number
+  isStandalone?: boolean
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  pricingTemplateId?: string | null
   options?: Prisma.ServiceOptionUncheckedCreateNestedManyWithoutServiceInput
+  accommodations?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutServiceInput
+  seasons?: Prisma.SeasonalRateUncheckedCreateNestedManyWithoutServiceInput
+  blackouts?: Prisma.BlackoutDateUncheckedCreateNestedManyWithoutServiceInput
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutServiceInput
-  pricingConfig?: Prisma.PricingConfigUncheckedCreateNestedOneWithoutServiceInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutServiceAInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutServiceBInput
-  dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutServiceInput
 }
 
-export type ServiceCreateOrConnectWithoutAccommodationServicesInput = {
+export type ServiceCreateOrConnectWithoutSharedAssetInput = {
   where: Prisma.ServiceWhereUniqueInput
-  create: Prisma.XOR<Prisma.ServiceCreateWithoutAccommodationServicesInput, Prisma.ServiceUncheckedCreateWithoutAccommodationServicesInput>
+  create: Prisma.XOR<Prisma.ServiceCreateWithoutSharedAssetInput, Prisma.ServiceUncheckedCreateWithoutSharedAssetInput>
 }
 
-export type ServiceUpsertWithoutAccommodationServicesInput = {
-  update: Prisma.XOR<Prisma.ServiceUpdateWithoutAccommodationServicesInput, Prisma.ServiceUncheckedUpdateWithoutAccommodationServicesInput>
-  create: Prisma.XOR<Prisma.ServiceCreateWithoutAccommodationServicesInput, Prisma.ServiceUncheckedCreateWithoutAccommodationServicesInput>
-  where?: Prisma.ServiceWhereInput
+export type ServiceCreateManySharedAssetInputEnvelope = {
+  data: Prisma.ServiceCreateManySharedAssetInput | Prisma.ServiceCreateManySharedAssetInput[]
+  skipDuplicates?: boolean
 }
 
-export type ServiceUpdateToOneWithWhereWithoutAccommodationServicesInput = {
-  where?: Prisma.ServiceWhereInput
-  data: Prisma.XOR<Prisma.ServiceUpdateWithoutAccommodationServicesInput, Prisma.ServiceUncheckedUpdateWithoutAccommodationServicesInput>
-}
-
-export type ServiceUpdateWithoutAccommodationServicesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferBeforeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferAfterMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  minHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: Prisma.IntFieldUpdateOperationsInput | number
-  optionMaxSelect?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isStandaloneAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.ServiceUpdateimagesInput | string[]
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  location?: Prisma.LocationUpdateOneRequiredWithoutServicesNestedInput
-  options?: Prisma.ServiceOptionUpdateManyWithoutServiceNestedInput
-  orderItems?: Prisma.OrderItemUpdateManyWithoutServiceNestedInput
-  pricingConfig?: Prisma.PricingConfigUpdateOneWithoutServiceNestedInput
-  pricingTemplate?: Prisma.PricingTemplateUpdateOneWithoutServicesNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUpdateManyWithoutServiceANestedInput
-  blockingRulesB?: Prisma.BlockingRuleUpdateManyWithoutServiceBNestedInput
-  dateBlocks?: Prisma.DateBlockUpdateManyWithoutServiceNestedInput
-}
-
-export type ServiceUncheckedUpdateWithoutAccommodationServicesInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferBeforeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferAfterMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  minHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: Prisma.IntFieldUpdateOperationsInput | number
-  optionMaxSelect?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isStandaloneAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.ServiceUpdateimagesInput | string[]
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  options?: Prisma.ServiceOptionUncheckedUpdateManyWithoutServiceNestedInput
-  orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutServiceNestedInput
-  pricingConfig?: Prisma.PricingConfigUncheckedUpdateOneWithoutServiceNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedUpdateManyWithoutServiceANestedInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedUpdateManyWithoutServiceBNestedInput
-  dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutServiceNestedInput
-}
-
-export type ServiceCreateWithoutBlockingRulesAInput = {
-  id?: string
-  type: $Enums.ResourceType
-  name: string
-  description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: number
-  capacityMax?: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: number | null
-  bufferBeforeMinutes?: number | null
-  bufferAfterMinutes?: number | null
-  minNoticeHours?: number
-  minHours?: number | null
-  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: number
-  optionMaxSelect?: number | null
-  isStandaloneAllowed?: boolean
-  isActive?: boolean
-  images?: Prisma.ServiceCreateimagesInput | string[]
-  category?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  location: Prisma.LocationCreateNestedOneWithoutServicesInput
-  options?: Prisma.ServiceOptionCreateNestedManyWithoutServiceInput
-  orderItems?: Prisma.OrderItemCreateNestedManyWithoutServiceInput
-  pricingConfig?: Prisma.PricingConfigCreateNestedOneWithoutServiceInput
-  pricingTemplate?: Prisma.PricingTemplateCreateNestedOneWithoutServicesInput
-  accommodationServices?: Prisma.AccommodationServiceCreateNestedManyWithoutServiceInput
-  blockingRulesB?: Prisma.BlockingRuleCreateNestedManyWithoutServiceBInput
-  dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutServiceInput
-}
-
-export type ServiceUncheckedCreateWithoutBlockingRulesAInput = {
-  id?: string
-  locationId: string
-  type: $Enums.ResourceType
-  name: string
-  description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: number
-  capacityMax?: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: number | null
-  bufferBeforeMinutes?: number | null
-  bufferAfterMinutes?: number | null
-  minNoticeHours?: number
-  minHours?: number | null
-  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: number
-  optionMaxSelect?: number | null
-  isStandaloneAllowed?: boolean
-  isActive?: boolean
-  images?: Prisma.ServiceCreateimagesInput | string[]
-  category?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  pricingTemplateId?: string | null
-  options?: Prisma.ServiceOptionUncheckedCreateNestedManyWithoutServiceInput
-  orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutServiceInput
-  pricingConfig?: Prisma.PricingConfigUncheckedCreateNestedOneWithoutServiceInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutServiceInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutServiceBInput
-  dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutServiceInput
-}
-
-export type ServiceCreateOrConnectWithoutBlockingRulesAInput = {
+export type ServiceUpsertWithWhereUniqueWithoutSharedAssetInput = {
   where: Prisma.ServiceWhereUniqueInput
-  create: Prisma.XOR<Prisma.ServiceCreateWithoutBlockingRulesAInput, Prisma.ServiceUncheckedCreateWithoutBlockingRulesAInput>
+  update: Prisma.XOR<Prisma.ServiceUpdateWithoutSharedAssetInput, Prisma.ServiceUncheckedUpdateWithoutSharedAssetInput>
+  create: Prisma.XOR<Prisma.ServiceCreateWithoutSharedAssetInput, Prisma.ServiceUncheckedCreateWithoutSharedAssetInput>
 }
 
-export type ServiceCreateWithoutBlockingRulesBInput = {
-  id?: string
-  type: $Enums.ResourceType
-  name: string
-  description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: number
-  capacityMax?: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: number | null
-  bufferBeforeMinutes?: number | null
-  bufferAfterMinutes?: number | null
-  minNoticeHours?: number
-  minHours?: number | null
-  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: number
-  optionMaxSelect?: number | null
-  isStandaloneAllowed?: boolean
-  isActive?: boolean
-  images?: Prisma.ServiceCreateimagesInput | string[]
-  category?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  location: Prisma.LocationCreateNestedOneWithoutServicesInput
-  options?: Prisma.ServiceOptionCreateNestedManyWithoutServiceInput
-  orderItems?: Prisma.OrderItemCreateNestedManyWithoutServiceInput
-  pricingConfig?: Prisma.PricingConfigCreateNestedOneWithoutServiceInput
-  pricingTemplate?: Prisma.PricingTemplateCreateNestedOneWithoutServicesInput
-  accommodationServices?: Prisma.AccommodationServiceCreateNestedManyWithoutServiceInput
-  blockingRulesA?: Prisma.BlockingRuleCreateNestedManyWithoutServiceAInput
-  dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutServiceInput
-}
-
-export type ServiceUncheckedCreateWithoutBlockingRulesBInput = {
-  id?: string
-  locationId: string
-  type: $Enums.ResourceType
-  name: string
-  description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: number
-  capacityMax?: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: number | null
-  bufferBeforeMinutes?: number | null
-  bufferAfterMinutes?: number | null
-  minNoticeHours?: number
-  minHours?: number | null
-  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: number
-  optionMaxSelect?: number | null
-  isStandaloneAllowed?: boolean
-  isActive?: boolean
-  images?: Prisma.ServiceCreateimagesInput | string[]
-  category?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  pricingTemplateId?: string | null
-  options?: Prisma.ServiceOptionUncheckedCreateNestedManyWithoutServiceInput
-  orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutServiceInput
-  pricingConfig?: Prisma.PricingConfigUncheckedCreateNestedOneWithoutServiceInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutServiceInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutServiceAInput
-  dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutServiceInput
-}
-
-export type ServiceCreateOrConnectWithoutBlockingRulesBInput = {
+export type ServiceUpdateWithWhereUniqueWithoutSharedAssetInput = {
   where: Prisma.ServiceWhereUniqueInput
-  create: Prisma.XOR<Prisma.ServiceCreateWithoutBlockingRulesBInput, Prisma.ServiceUncheckedCreateWithoutBlockingRulesBInput>
+  data: Prisma.XOR<Prisma.ServiceUpdateWithoutSharedAssetInput, Prisma.ServiceUncheckedUpdateWithoutSharedAssetInput>
 }
 
-export type ServiceUpsertWithoutBlockingRulesAInput = {
-  update: Prisma.XOR<Prisma.ServiceUpdateWithoutBlockingRulesAInput, Prisma.ServiceUncheckedUpdateWithoutBlockingRulesAInput>
-  create: Prisma.XOR<Prisma.ServiceCreateWithoutBlockingRulesAInput, Prisma.ServiceUncheckedCreateWithoutBlockingRulesAInput>
-  where?: Prisma.ServiceWhereInput
-}
-
-export type ServiceUpdateToOneWithWhereWithoutBlockingRulesAInput = {
-  where?: Prisma.ServiceWhereInput
-  data: Prisma.XOR<Prisma.ServiceUpdateWithoutBlockingRulesAInput, Prisma.ServiceUncheckedUpdateWithoutBlockingRulesAInput>
-}
-
-export type ServiceUpdateWithoutBlockingRulesAInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferBeforeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferAfterMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  minHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: Prisma.IntFieldUpdateOperationsInput | number
-  optionMaxSelect?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isStandaloneAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.ServiceUpdateimagesInput | string[]
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  location?: Prisma.LocationUpdateOneRequiredWithoutServicesNestedInput
-  options?: Prisma.ServiceOptionUpdateManyWithoutServiceNestedInput
-  orderItems?: Prisma.OrderItemUpdateManyWithoutServiceNestedInput
-  pricingConfig?: Prisma.PricingConfigUpdateOneWithoutServiceNestedInput
-  pricingTemplate?: Prisma.PricingTemplateUpdateOneWithoutServicesNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUpdateManyWithoutServiceNestedInput
-  blockingRulesB?: Prisma.BlockingRuleUpdateManyWithoutServiceBNestedInput
-  dateBlocks?: Prisma.DateBlockUpdateManyWithoutServiceNestedInput
-}
-
-export type ServiceUncheckedUpdateWithoutBlockingRulesAInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferBeforeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferAfterMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  minHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: Prisma.IntFieldUpdateOperationsInput | number
-  optionMaxSelect?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isStandaloneAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.ServiceUpdateimagesInput | string[]
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  options?: Prisma.ServiceOptionUncheckedUpdateManyWithoutServiceNestedInput
-  orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutServiceNestedInput
-  pricingConfig?: Prisma.PricingConfigUncheckedUpdateOneWithoutServiceNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutServiceNestedInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedUpdateManyWithoutServiceBNestedInput
-  dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutServiceNestedInput
-}
-
-export type ServiceUpsertWithoutBlockingRulesBInput = {
-  update: Prisma.XOR<Prisma.ServiceUpdateWithoutBlockingRulesBInput, Prisma.ServiceUncheckedUpdateWithoutBlockingRulesBInput>
-  create: Prisma.XOR<Prisma.ServiceCreateWithoutBlockingRulesBInput, Prisma.ServiceUncheckedCreateWithoutBlockingRulesBInput>
-  where?: Prisma.ServiceWhereInput
-}
-
-export type ServiceUpdateToOneWithWhereWithoutBlockingRulesBInput = {
-  where?: Prisma.ServiceWhereInput
-  data: Prisma.XOR<Prisma.ServiceUpdateWithoutBlockingRulesBInput, Prisma.ServiceUncheckedUpdateWithoutBlockingRulesBInput>
-}
-
-export type ServiceUpdateWithoutBlockingRulesBInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferBeforeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferAfterMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  minHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: Prisma.IntFieldUpdateOperationsInput | number
-  optionMaxSelect?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isStandaloneAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.ServiceUpdateimagesInput | string[]
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  location?: Prisma.LocationUpdateOneRequiredWithoutServicesNestedInput
-  options?: Prisma.ServiceOptionUpdateManyWithoutServiceNestedInput
-  orderItems?: Prisma.OrderItemUpdateManyWithoutServiceNestedInput
-  pricingConfig?: Prisma.PricingConfigUpdateOneWithoutServiceNestedInput
-  pricingTemplate?: Prisma.PricingTemplateUpdateOneWithoutServicesNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUpdateManyWithoutServiceNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUpdateManyWithoutServiceANestedInput
-  dateBlocks?: Prisma.DateBlockUpdateManyWithoutServiceNestedInput
-}
-
-export type ServiceUncheckedUpdateWithoutBlockingRulesBInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferBeforeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferAfterMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  minHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: Prisma.IntFieldUpdateOperationsInput | number
-  optionMaxSelect?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isStandaloneAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.ServiceUpdateimagesInput | string[]
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  options?: Prisma.ServiceOptionUncheckedUpdateManyWithoutServiceNestedInput
-  orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutServiceNestedInput
-  pricingConfig?: Prisma.PricingConfigUncheckedUpdateOneWithoutServiceNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutServiceNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedUpdateManyWithoutServiceANestedInput
-  dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutServiceNestedInput
-}
-
-export type ServiceCreateWithoutOrderItemsInput = {
-  id?: string
-  type: $Enums.ResourceType
-  name: string
-  description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: number
-  capacityMax?: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: number | null
-  bufferBeforeMinutes?: number | null
-  bufferAfterMinutes?: number | null
-  minNoticeHours?: number
-  minHours?: number | null
-  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: number
-  optionMaxSelect?: number | null
-  isStandaloneAllowed?: boolean
-  isActive?: boolean
-  images?: Prisma.ServiceCreateimagesInput | string[]
-  category?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  location: Prisma.LocationCreateNestedOneWithoutServicesInput
-  options?: Prisma.ServiceOptionCreateNestedManyWithoutServiceInput
-  pricingConfig?: Prisma.PricingConfigCreateNestedOneWithoutServiceInput
-  pricingTemplate?: Prisma.PricingTemplateCreateNestedOneWithoutServicesInput
-  accommodationServices?: Prisma.AccommodationServiceCreateNestedManyWithoutServiceInput
-  blockingRulesA?: Prisma.BlockingRuleCreateNestedManyWithoutServiceAInput
-  blockingRulesB?: Prisma.BlockingRuleCreateNestedManyWithoutServiceBInput
-  dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutServiceInput
-}
-
-export type ServiceUncheckedCreateWithoutOrderItemsInput = {
-  id?: string
-  locationId: string
-  type: $Enums.ResourceType
-  name: string
-  description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: number
-  capacityMax?: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: number | null
-  bufferBeforeMinutes?: number | null
-  bufferAfterMinutes?: number | null
-  minNoticeHours?: number
-  minHours?: number | null
-  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: number
-  optionMaxSelect?: number | null
-  isStandaloneAllowed?: boolean
-  isActive?: boolean
-  images?: Prisma.ServiceCreateimagesInput | string[]
-  category?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  pricingTemplateId?: string | null
-  options?: Prisma.ServiceOptionUncheckedCreateNestedManyWithoutServiceInput
-  pricingConfig?: Prisma.PricingConfigUncheckedCreateNestedOneWithoutServiceInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutServiceInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutServiceAInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutServiceBInput
-  dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutServiceInput
-}
-
-export type ServiceCreateOrConnectWithoutOrderItemsInput = {
-  where: Prisma.ServiceWhereUniqueInput
-  create: Prisma.XOR<Prisma.ServiceCreateWithoutOrderItemsInput, Prisma.ServiceUncheckedCreateWithoutOrderItemsInput>
-}
-
-export type ServiceUpsertWithoutOrderItemsInput = {
-  update: Prisma.XOR<Prisma.ServiceUpdateWithoutOrderItemsInput, Prisma.ServiceUncheckedUpdateWithoutOrderItemsInput>
-  create: Prisma.XOR<Prisma.ServiceCreateWithoutOrderItemsInput, Prisma.ServiceUncheckedCreateWithoutOrderItemsInput>
-  where?: Prisma.ServiceWhereInput
-}
-
-export type ServiceUpdateToOneWithWhereWithoutOrderItemsInput = {
-  where?: Prisma.ServiceWhereInput
-  data: Prisma.XOR<Prisma.ServiceUpdateWithoutOrderItemsInput, Prisma.ServiceUncheckedUpdateWithoutOrderItemsInput>
-}
-
-export type ServiceUpdateWithoutOrderItemsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferBeforeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferAfterMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  minHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: Prisma.IntFieldUpdateOperationsInput | number
-  optionMaxSelect?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isStandaloneAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.ServiceUpdateimagesInput | string[]
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  location?: Prisma.LocationUpdateOneRequiredWithoutServicesNestedInput
-  options?: Prisma.ServiceOptionUpdateManyWithoutServiceNestedInput
-  pricingConfig?: Prisma.PricingConfigUpdateOneWithoutServiceNestedInput
-  pricingTemplate?: Prisma.PricingTemplateUpdateOneWithoutServicesNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUpdateManyWithoutServiceNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUpdateManyWithoutServiceANestedInput
-  blockingRulesB?: Prisma.BlockingRuleUpdateManyWithoutServiceBNestedInput
-  dateBlocks?: Prisma.DateBlockUpdateManyWithoutServiceNestedInput
-}
-
-export type ServiceUncheckedUpdateWithoutOrderItemsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferBeforeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferAfterMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  minHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: Prisma.IntFieldUpdateOperationsInput | number
-  optionMaxSelect?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isStandaloneAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  images?: Prisma.ServiceUpdateimagesInput | string[]
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  options?: Prisma.ServiceOptionUncheckedUpdateManyWithoutServiceNestedInput
-  pricingConfig?: Prisma.PricingConfigUncheckedUpdateOneWithoutServiceNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutServiceNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedUpdateManyWithoutServiceANestedInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedUpdateManyWithoutServiceBNestedInput
-  dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutServiceNestedInput
+export type ServiceUpdateManyWithWhereWithoutSharedAssetInput = {
+  where: Prisma.ServiceScalarWhereInput
+  data: Prisma.XOR<Prisma.ServiceUpdateManyMutationInput, Prisma.ServiceUncheckedUpdateManyWithoutSharedAssetInput>
 }
 
 export type ServiceCreateWithoutPricingTemplateInput = {
   id?: string
-  type: $Enums.ResourceType
+  category?: $Enums.ServiceCategory
   name: string
   description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: number
-  capacityMax?: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: number | null
-  bufferBeforeMinutes?: number | null
-  bufferAfterMinutes?: number | null
-  minNoticeHours?: number
-  minHours?: number | null
-  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: number
-  optionMaxSelect?: number | null
-  isStandaloneAllowed?: boolean
-  isActive?: boolean
   images?: Prisma.ServiceCreateimagesInput | string[]
-  category?: string | null
+  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number
+  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: number
+  bufferBeforeMin?: number
+  bufferAfterMin?: number
+  minNoticeHours?: number
+  isStandalone?: boolean
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   location: Prisma.LocationCreateNestedOneWithoutServicesInput
+  sharedAsset?: Prisma.SharedAssetCreateNestedOneWithoutServicesInput
   options?: Prisma.ServiceOptionCreateNestedManyWithoutServiceInput
+  accommodations?: Prisma.AccommodationServiceCreateNestedManyWithoutServiceInput
+  seasons?: Prisma.SeasonalRateCreateNestedManyWithoutServiceInput
+  blackouts?: Prisma.BlackoutDateCreateNestedManyWithoutServiceInput
   orderItems?: Prisma.OrderItemCreateNestedManyWithoutServiceInput
-  pricingConfig?: Prisma.PricingConfigCreateNestedOneWithoutServiceInput
-  accommodationServices?: Prisma.AccommodationServiceCreateNestedManyWithoutServiceInput
-  blockingRulesA?: Prisma.BlockingRuleCreateNestedManyWithoutServiceAInput
-  blockingRulesB?: Prisma.BlockingRuleCreateNestedManyWithoutServiceBInput
-  dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutServiceInput
 }
 
 export type ServiceUncheckedCreateWithoutPricingTemplateInput = {
   id?: string
   locationId: string
-  type: $Enums.ResourceType
+  category?: $Enums.ServiceCategory
   name: string
   description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: number
-  capacityMax?: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: number | null
-  bufferBeforeMinutes?: number | null
-  bufferAfterMinutes?: number | null
-  minNoticeHours?: number
-  minHours?: number | null
-  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: number
-  optionMaxSelect?: number | null
-  isStandaloneAllowed?: boolean
-  isActive?: boolean
   images?: Prisma.ServiceCreateimagesInput | string[]
-  category?: string | null
+  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number
+  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: number
+  sharedAssetId?: string | null
+  bufferBeforeMin?: number
+  bufferAfterMin?: number
+  minNoticeHours?: number
+  isStandalone?: boolean
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   options?: Prisma.ServiceOptionUncheckedCreateNestedManyWithoutServiceInput
+  accommodations?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutServiceInput
+  seasons?: Prisma.SeasonalRateUncheckedCreateNestedManyWithoutServiceInput
+  blackouts?: Prisma.BlackoutDateUncheckedCreateNestedManyWithoutServiceInput
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutServiceInput
-  pricingConfig?: Prisma.PricingConfigUncheckedCreateNestedOneWithoutServiceInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutServiceInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutServiceAInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutServiceBInput
-  dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutServiceInput
 }
 
 export type ServiceCreateOrConnectWithoutPricingTemplateInput = {
@@ -2067,534 +1222,884 @@ export type ServiceUpdateManyWithWhereWithoutPricingTemplateInput = {
   data: Prisma.XOR<Prisma.ServiceUpdateManyMutationInput, Prisma.ServiceUncheckedUpdateManyWithoutPricingTemplateInput>
 }
 
-export type ServiceCreateWithoutPricingConfigInput = {
+export type ServiceCreateWithoutOptionsInput = {
   id?: string
-  type: $Enums.ResourceType
+  category?: $Enums.ServiceCategory
   name: string
   description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: number
-  capacityMax?: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: number | null
-  bufferBeforeMinutes?: number | null
-  bufferAfterMinutes?: number | null
-  minNoticeHours?: number
-  minHours?: number | null
-  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: number
-  optionMaxSelect?: number | null
-  isStandaloneAllowed?: boolean
-  isActive?: boolean
   images?: Prisma.ServiceCreateimagesInput | string[]
-  category?: string | null
+  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number
+  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: number
+  bufferBeforeMin?: number
+  bufferAfterMin?: number
+  minNoticeHours?: number
+  isStandalone?: boolean
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   location: Prisma.LocationCreateNestedOneWithoutServicesInput
-  options?: Prisma.ServiceOptionCreateNestedManyWithoutServiceInput
-  orderItems?: Prisma.OrderItemCreateNestedManyWithoutServiceInput
   pricingTemplate?: Prisma.PricingTemplateCreateNestedOneWithoutServicesInput
-  accommodationServices?: Prisma.AccommodationServiceCreateNestedManyWithoutServiceInput
-  blockingRulesA?: Prisma.BlockingRuleCreateNestedManyWithoutServiceAInput
-  blockingRulesB?: Prisma.BlockingRuleCreateNestedManyWithoutServiceBInput
-  dateBlocks?: Prisma.DateBlockCreateNestedManyWithoutServiceInput
+  sharedAsset?: Prisma.SharedAssetCreateNestedOneWithoutServicesInput
+  accommodations?: Prisma.AccommodationServiceCreateNestedManyWithoutServiceInput
+  seasons?: Prisma.SeasonalRateCreateNestedManyWithoutServiceInput
+  blackouts?: Prisma.BlackoutDateCreateNestedManyWithoutServiceInput
+  orderItems?: Prisma.OrderItemCreateNestedManyWithoutServiceInput
 }
 
-export type ServiceUncheckedCreateWithoutPricingConfigInput = {
+export type ServiceUncheckedCreateWithoutOptionsInput = {
   id?: string
   locationId: string
-  type: $Enums.ResourceType
+  category?: $Enums.ServiceCategory
   name: string
   description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: number
-  capacityMax?: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: number | null
-  bufferBeforeMinutes?: number | null
-  bufferAfterMinutes?: number | null
-  minNoticeHours?: number
-  minHours?: number | null
-  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: number
-  optionMaxSelect?: number | null
-  isStandaloneAllowed?: boolean
-  isActive?: boolean
   images?: Prisma.ServiceCreateimagesInput | string[]
-  category?: string | null
+  pricingTemplateId?: string | null
+  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number
+  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: number
+  sharedAssetId?: string | null
+  bufferBeforeMin?: number
+  bufferAfterMin?: number
+  minNoticeHours?: number
+  isStandalone?: boolean
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  pricingTemplateId?: string | null
-  options?: Prisma.ServiceOptionUncheckedCreateNestedManyWithoutServiceInput
+  accommodations?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutServiceInput
+  seasons?: Prisma.SeasonalRateUncheckedCreateNestedManyWithoutServiceInput
+  blackouts?: Prisma.BlackoutDateUncheckedCreateNestedManyWithoutServiceInput
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutServiceInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutServiceInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutServiceAInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutServiceBInput
-  dateBlocks?: Prisma.DateBlockUncheckedCreateNestedManyWithoutServiceInput
 }
 
-export type ServiceCreateOrConnectWithoutPricingConfigInput = {
+export type ServiceCreateOrConnectWithoutOptionsInput = {
   where: Prisma.ServiceWhereUniqueInput
-  create: Prisma.XOR<Prisma.ServiceCreateWithoutPricingConfigInput, Prisma.ServiceUncheckedCreateWithoutPricingConfigInput>
+  create: Prisma.XOR<Prisma.ServiceCreateWithoutOptionsInput, Prisma.ServiceUncheckedCreateWithoutOptionsInput>
 }
 
-export type ServiceUpsertWithoutPricingConfigInput = {
-  update: Prisma.XOR<Prisma.ServiceUpdateWithoutPricingConfigInput, Prisma.ServiceUncheckedUpdateWithoutPricingConfigInput>
-  create: Prisma.XOR<Prisma.ServiceCreateWithoutPricingConfigInput, Prisma.ServiceUncheckedCreateWithoutPricingConfigInput>
+export type ServiceUpsertWithoutOptionsInput = {
+  update: Prisma.XOR<Prisma.ServiceUpdateWithoutOptionsInput, Prisma.ServiceUncheckedUpdateWithoutOptionsInput>
+  create: Prisma.XOR<Prisma.ServiceCreateWithoutOptionsInput, Prisma.ServiceUncheckedCreateWithoutOptionsInput>
   where?: Prisma.ServiceWhereInput
 }
 
-export type ServiceUpdateToOneWithWhereWithoutPricingConfigInput = {
+export type ServiceUpdateToOneWithWhereWithoutOptionsInput = {
   where?: Prisma.ServiceWhereInput
-  data: Prisma.XOR<Prisma.ServiceUpdateWithoutPricingConfigInput, Prisma.ServiceUncheckedUpdateWithoutPricingConfigInput>
+  data: Prisma.XOR<Prisma.ServiceUpdateWithoutOptionsInput, Prisma.ServiceUncheckedUpdateWithoutOptionsInput>
 }
 
-export type ServiceUpdateWithoutPricingConfigInput = {
+export type ServiceUpdateWithoutOptionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
+  category?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferBeforeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferAfterMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  minHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: Prisma.IntFieldUpdateOperationsInput | number
-  optionMaxSelect?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isStandaloneAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   images?: Prisma.ServiceUpdateimagesInput | string[]
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.LocationUpdateOneRequiredWithoutServicesNestedInput
-  options?: Prisma.ServiceOptionUpdateManyWithoutServiceNestedInput
-  orderItems?: Prisma.OrderItemUpdateManyWithoutServiceNestedInput
   pricingTemplate?: Prisma.PricingTemplateUpdateOneWithoutServicesNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUpdateManyWithoutServiceNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUpdateManyWithoutServiceANestedInput
-  blockingRulesB?: Prisma.BlockingRuleUpdateManyWithoutServiceBNestedInput
-  dateBlocks?: Prisma.DateBlockUpdateManyWithoutServiceNestedInput
+  sharedAsset?: Prisma.SharedAssetUpdateOneWithoutServicesNestedInput
+  accommodations?: Prisma.AccommodationServiceUpdateManyWithoutServiceNestedInput
+  seasons?: Prisma.SeasonalRateUpdateManyWithoutServiceNestedInput
+  blackouts?: Prisma.BlackoutDateUpdateManyWithoutServiceNestedInput
+  orderItems?: Prisma.OrderItemUpdateManyWithoutServiceNestedInput
 }
 
-export type ServiceUncheckedUpdateWithoutPricingConfigInput = {
+export type ServiceUncheckedUpdateWithoutOptionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
+  category?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferBeforeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferAfterMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  minHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: Prisma.IntFieldUpdateOperationsInput | number
-  optionMaxSelect?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isStandaloneAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   images?: Prisma.ServiceUpdateimagesInput | string[]
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  options?: Prisma.ServiceOptionUncheckedUpdateManyWithoutServiceNestedInput
+  accommodations?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutServiceNestedInput
+  seasons?: Prisma.SeasonalRateUncheckedUpdateManyWithoutServiceNestedInput
+  blackouts?: Prisma.BlackoutDateUncheckedUpdateManyWithoutServiceNestedInput
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutServiceNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutServiceNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedUpdateManyWithoutServiceANestedInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedUpdateManyWithoutServiceBNestedInput
-  dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutServiceNestedInput
 }
 
-export type ServiceCreateWithoutDateBlocksInput = {
+export type ServiceCreateWithoutAccommodationsInput = {
   id?: string
-  type: $Enums.ResourceType
+  category?: $Enums.ServiceCategory
   name: string
   description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: number
-  capacityMax?: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: number | null
-  bufferBeforeMinutes?: number | null
-  bufferAfterMinutes?: number | null
-  minNoticeHours?: number
-  minHours?: number | null
-  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: number
-  optionMaxSelect?: number | null
-  isStandaloneAllowed?: boolean
-  isActive?: boolean
   images?: Prisma.ServiceCreateimagesInput | string[]
-  category?: string | null
+  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number
+  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: number
+  bufferBeforeMin?: number
+  bufferAfterMin?: number
+  minNoticeHours?: number
+  isStandalone?: boolean
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   location: Prisma.LocationCreateNestedOneWithoutServicesInput
-  options?: Prisma.ServiceOptionCreateNestedManyWithoutServiceInput
-  orderItems?: Prisma.OrderItemCreateNestedManyWithoutServiceInput
-  pricingConfig?: Prisma.PricingConfigCreateNestedOneWithoutServiceInput
   pricingTemplate?: Prisma.PricingTemplateCreateNestedOneWithoutServicesInput
-  accommodationServices?: Prisma.AccommodationServiceCreateNestedManyWithoutServiceInput
-  blockingRulesA?: Prisma.BlockingRuleCreateNestedManyWithoutServiceAInput
-  blockingRulesB?: Prisma.BlockingRuleCreateNestedManyWithoutServiceBInput
+  sharedAsset?: Prisma.SharedAssetCreateNestedOneWithoutServicesInput
+  options?: Prisma.ServiceOptionCreateNestedManyWithoutServiceInput
+  seasons?: Prisma.SeasonalRateCreateNestedManyWithoutServiceInput
+  blackouts?: Prisma.BlackoutDateCreateNestedManyWithoutServiceInput
+  orderItems?: Prisma.OrderItemCreateNestedManyWithoutServiceInput
 }
 
-export type ServiceUncheckedCreateWithoutDateBlocksInput = {
+export type ServiceUncheckedCreateWithoutAccommodationsInput = {
   id?: string
   locationId: string
-  type: $Enums.ResourceType
+  category?: $Enums.ServiceCategory
   name: string
   description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: number
-  capacityMax?: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: number | null
-  bufferBeforeMinutes?: number | null
-  bufferAfterMinutes?: number | null
-  minNoticeHours?: number
-  minHours?: number | null
-  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: number
-  optionMaxSelect?: number | null
-  isStandaloneAllowed?: boolean
-  isActive?: boolean
   images?: Prisma.ServiceCreateimagesInput | string[]
-  category?: string | null
+  pricingTemplateId?: string | null
+  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number
+  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: number
+  sharedAssetId?: string | null
+  bufferBeforeMin?: number
+  bufferAfterMin?: number
+  minNoticeHours?: number
+  isStandalone?: boolean
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  pricingTemplateId?: string | null
   options?: Prisma.ServiceOptionUncheckedCreateNestedManyWithoutServiceInput
+  seasons?: Prisma.SeasonalRateUncheckedCreateNestedManyWithoutServiceInput
+  blackouts?: Prisma.BlackoutDateUncheckedCreateNestedManyWithoutServiceInput
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutServiceInput
-  pricingConfig?: Prisma.PricingConfigUncheckedCreateNestedOneWithoutServiceInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutServiceInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutServiceAInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedCreateNestedManyWithoutServiceBInput
 }
 
-export type ServiceCreateOrConnectWithoutDateBlocksInput = {
+export type ServiceCreateOrConnectWithoutAccommodationsInput = {
   where: Prisma.ServiceWhereUniqueInput
-  create: Prisma.XOR<Prisma.ServiceCreateWithoutDateBlocksInput, Prisma.ServiceUncheckedCreateWithoutDateBlocksInput>
+  create: Prisma.XOR<Prisma.ServiceCreateWithoutAccommodationsInput, Prisma.ServiceUncheckedCreateWithoutAccommodationsInput>
 }
 
-export type ServiceUpsertWithoutDateBlocksInput = {
-  update: Prisma.XOR<Prisma.ServiceUpdateWithoutDateBlocksInput, Prisma.ServiceUncheckedUpdateWithoutDateBlocksInput>
-  create: Prisma.XOR<Prisma.ServiceCreateWithoutDateBlocksInput, Prisma.ServiceUncheckedCreateWithoutDateBlocksInput>
+export type ServiceUpsertWithoutAccommodationsInput = {
+  update: Prisma.XOR<Prisma.ServiceUpdateWithoutAccommodationsInput, Prisma.ServiceUncheckedUpdateWithoutAccommodationsInput>
+  create: Prisma.XOR<Prisma.ServiceCreateWithoutAccommodationsInput, Prisma.ServiceUncheckedCreateWithoutAccommodationsInput>
   where?: Prisma.ServiceWhereInput
 }
 
-export type ServiceUpdateToOneWithWhereWithoutDateBlocksInput = {
+export type ServiceUpdateToOneWithWhereWithoutAccommodationsInput = {
   where?: Prisma.ServiceWhereInput
-  data: Prisma.XOR<Prisma.ServiceUpdateWithoutDateBlocksInput, Prisma.ServiceUncheckedUpdateWithoutDateBlocksInput>
+  data: Prisma.XOR<Prisma.ServiceUpdateWithoutAccommodationsInput, Prisma.ServiceUncheckedUpdateWithoutAccommodationsInput>
 }
 
-export type ServiceUpdateWithoutDateBlocksInput = {
+export type ServiceUpdateWithoutAccommodationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
+  category?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferBeforeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferAfterMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  minHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: Prisma.IntFieldUpdateOperationsInput | number
-  optionMaxSelect?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isStandaloneAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   images?: Prisma.ServiceUpdateimagesInput | string[]
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.LocationUpdateOneRequiredWithoutServicesNestedInput
-  options?: Prisma.ServiceOptionUpdateManyWithoutServiceNestedInput
-  orderItems?: Prisma.OrderItemUpdateManyWithoutServiceNestedInput
-  pricingConfig?: Prisma.PricingConfigUpdateOneWithoutServiceNestedInput
   pricingTemplate?: Prisma.PricingTemplateUpdateOneWithoutServicesNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUpdateManyWithoutServiceNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUpdateManyWithoutServiceANestedInput
-  blockingRulesB?: Prisma.BlockingRuleUpdateManyWithoutServiceBNestedInput
+  sharedAsset?: Prisma.SharedAssetUpdateOneWithoutServicesNestedInput
+  options?: Prisma.ServiceOptionUpdateManyWithoutServiceNestedInput
+  seasons?: Prisma.SeasonalRateUpdateManyWithoutServiceNestedInput
+  blackouts?: Prisma.BlackoutDateUpdateManyWithoutServiceNestedInput
+  orderItems?: Prisma.OrderItemUpdateManyWithoutServiceNestedInput
 }
 
-export type ServiceUncheckedUpdateWithoutDateBlocksInput = {
+export type ServiceUncheckedUpdateWithoutAccommodationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
+  category?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferBeforeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferAfterMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  minHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: Prisma.IntFieldUpdateOperationsInput | number
-  optionMaxSelect?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isStandaloneAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   images?: Prisma.ServiceUpdateimagesInput | string[]
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   options?: Prisma.ServiceOptionUncheckedUpdateManyWithoutServiceNestedInput
+  seasons?: Prisma.SeasonalRateUncheckedUpdateManyWithoutServiceNestedInput
+  blackouts?: Prisma.BlackoutDateUncheckedUpdateManyWithoutServiceNestedInput
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutServiceNestedInput
-  pricingConfig?: Prisma.PricingConfigUncheckedUpdateOneWithoutServiceNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutServiceNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedUpdateManyWithoutServiceANestedInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedUpdateManyWithoutServiceBNestedInput
+}
+
+export type ServiceCreateWithoutSeasonsInput = {
+  id?: string
+  category?: $Enums.ServiceCategory
+  name: string
+  description?: string | null
+  images?: Prisma.ServiceCreateimagesInput | string[]
+  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number
+  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: number
+  bufferBeforeMin?: number
+  bufferAfterMin?: number
+  minNoticeHours?: number
+  isStandalone?: boolean
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  location: Prisma.LocationCreateNestedOneWithoutServicesInput
+  pricingTemplate?: Prisma.PricingTemplateCreateNestedOneWithoutServicesInput
+  sharedAsset?: Prisma.SharedAssetCreateNestedOneWithoutServicesInput
+  options?: Prisma.ServiceOptionCreateNestedManyWithoutServiceInput
+  accommodations?: Prisma.AccommodationServiceCreateNestedManyWithoutServiceInput
+  blackouts?: Prisma.BlackoutDateCreateNestedManyWithoutServiceInput
+  orderItems?: Prisma.OrderItemCreateNestedManyWithoutServiceInput
+}
+
+export type ServiceUncheckedCreateWithoutSeasonsInput = {
+  id?: string
+  locationId: string
+  category?: $Enums.ServiceCategory
+  name: string
+  description?: string | null
+  images?: Prisma.ServiceCreateimagesInput | string[]
+  pricingTemplateId?: string | null
+  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number
+  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: number
+  sharedAssetId?: string | null
+  bufferBeforeMin?: number
+  bufferAfterMin?: number
+  minNoticeHours?: number
+  isStandalone?: boolean
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  options?: Prisma.ServiceOptionUncheckedCreateNestedManyWithoutServiceInput
+  accommodations?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutServiceInput
+  blackouts?: Prisma.BlackoutDateUncheckedCreateNestedManyWithoutServiceInput
+  orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutServiceInput
+}
+
+export type ServiceCreateOrConnectWithoutSeasonsInput = {
+  where: Prisma.ServiceWhereUniqueInput
+  create: Prisma.XOR<Prisma.ServiceCreateWithoutSeasonsInput, Prisma.ServiceUncheckedCreateWithoutSeasonsInput>
+}
+
+export type ServiceUpsertWithoutSeasonsInput = {
+  update: Prisma.XOR<Prisma.ServiceUpdateWithoutSeasonsInput, Prisma.ServiceUncheckedUpdateWithoutSeasonsInput>
+  create: Prisma.XOR<Prisma.ServiceCreateWithoutSeasonsInput, Prisma.ServiceUncheckedCreateWithoutSeasonsInput>
+  where?: Prisma.ServiceWhereInput
+}
+
+export type ServiceUpdateToOneWithWhereWithoutSeasonsInput = {
+  where?: Prisma.ServiceWhereInput
+  data: Prisma.XOR<Prisma.ServiceUpdateWithoutSeasonsInput, Prisma.ServiceUncheckedUpdateWithoutSeasonsInput>
+}
+
+export type ServiceUpdateWithoutSeasonsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.ServiceUpdateimagesInput | string[]
+  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  location?: Prisma.LocationUpdateOneRequiredWithoutServicesNestedInput
+  pricingTemplate?: Prisma.PricingTemplateUpdateOneWithoutServicesNestedInput
+  sharedAsset?: Prisma.SharedAssetUpdateOneWithoutServicesNestedInput
+  options?: Prisma.ServiceOptionUpdateManyWithoutServiceNestedInput
+  accommodations?: Prisma.AccommodationServiceUpdateManyWithoutServiceNestedInput
+  blackouts?: Prisma.BlackoutDateUpdateManyWithoutServiceNestedInput
+  orderItems?: Prisma.OrderItemUpdateManyWithoutServiceNestedInput
+}
+
+export type ServiceUncheckedUpdateWithoutSeasonsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.ServiceUpdateimagesInput | string[]
+  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  options?: Prisma.ServiceOptionUncheckedUpdateManyWithoutServiceNestedInput
+  accommodations?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutServiceNestedInput
+  blackouts?: Prisma.BlackoutDateUncheckedUpdateManyWithoutServiceNestedInput
+  orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutServiceNestedInput
+}
+
+export type ServiceCreateWithoutBlackoutsInput = {
+  id?: string
+  category?: $Enums.ServiceCategory
+  name: string
+  description?: string | null
+  images?: Prisma.ServiceCreateimagesInput | string[]
+  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number
+  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: number
+  bufferBeforeMin?: number
+  bufferAfterMin?: number
+  minNoticeHours?: number
+  isStandalone?: boolean
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  location: Prisma.LocationCreateNestedOneWithoutServicesInput
+  pricingTemplate?: Prisma.PricingTemplateCreateNestedOneWithoutServicesInput
+  sharedAsset?: Prisma.SharedAssetCreateNestedOneWithoutServicesInput
+  options?: Prisma.ServiceOptionCreateNestedManyWithoutServiceInput
+  accommodations?: Prisma.AccommodationServiceCreateNestedManyWithoutServiceInput
+  seasons?: Prisma.SeasonalRateCreateNestedManyWithoutServiceInput
+  orderItems?: Prisma.OrderItemCreateNestedManyWithoutServiceInput
+}
+
+export type ServiceUncheckedCreateWithoutBlackoutsInput = {
+  id?: string
+  locationId: string
+  category?: $Enums.ServiceCategory
+  name: string
+  description?: string | null
+  images?: Prisma.ServiceCreateimagesInput | string[]
+  pricingTemplateId?: string | null
+  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number
+  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: number
+  sharedAssetId?: string | null
+  bufferBeforeMin?: number
+  bufferAfterMin?: number
+  minNoticeHours?: number
+  isStandalone?: boolean
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  options?: Prisma.ServiceOptionUncheckedCreateNestedManyWithoutServiceInput
+  accommodations?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutServiceInput
+  seasons?: Prisma.SeasonalRateUncheckedCreateNestedManyWithoutServiceInput
+  orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutServiceInput
+}
+
+export type ServiceCreateOrConnectWithoutBlackoutsInput = {
+  where: Prisma.ServiceWhereUniqueInput
+  create: Prisma.XOR<Prisma.ServiceCreateWithoutBlackoutsInput, Prisma.ServiceUncheckedCreateWithoutBlackoutsInput>
+}
+
+export type ServiceUpsertWithoutBlackoutsInput = {
+  update: Prisma.XOR<Prisma.ServiceUpdateWithoutBlackoutsInput, Prisma.ServiceUncheckedUpdateWithoutBlackoutsInput>
+  create: Prisma.XOR<Prisma.ServiceCreateWithoutBlackoutsInput, Prisma.ServiceUncheckedCreateWithoutBlackoutsInput>
+  where?: Prisma.ServiceWhereInput
+}
+
+export type ServiceUpdateToOneWithWhereWithoutBlackoutsInput = {
+  where?: Prisma.ServiceWhereInput
+  data: Prisma.XOR<Prisma.ServiceUpdateWithoutBlackoutsInput, Prisma.ServiceUncheckedUpdateWithoutBlackoutsInput>
+}
+
+export type ServiceUpdateWithoutBlackoutsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.ServiceUpdateimagesInput | string[]
+  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  location?: Prisma.LocationUpdateOneRequiredWithoutServicesNestedInput
+  pricingTemplate?: Prisma.PricingTemplateUpdateOneWithoutServicesNestedInput
+  sharedAsset?: Prisma.SharedAssetUpdateOneWithoutServicesNestedInput
+  options?: Prisma.ServiceOptionUpdateManyWithoutServiceNestedInput
+  accommodations?: Prisma.AccommodationServiceUpdateManyWithoutServiceNestedInput
+  seasons?: Prisma.SeasonalRateUpdateManyWithoutServiceNestedInput
+  orderItems?: Prisma.OrderItemUpdateManyWithoutServiceNestedInput
+}
+
+export type ServiceUncheckedUpdateWithoutBlackoutsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.ServiceUpdateimagesInput | string[]
+  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  options?: Prisma.ServiceOptionUncheckedUpdateManyWithoutServiceNestedInput
+  accommodations?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutServiceNestedInput
+  seasons?: Prisma.SeasonalRateUncheckedUpdateManyWithoutServiceNestedInput
+  orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutServiceNestedInput
+}
+
+export type ServiceCreateWithoutOrderItemsInput = {
+  id?: string
+  category?: $Enums.ServiceCategory
+  name: string
+  description?: string | null
+  images?: Prisma.ServiceCreateimagesInput | string[]
+  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number
+  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: number
+  bufferBeforeMin?: number
+  bufferAfterMin?: number
+  minNoticeHours?: number
+  isStandalone?: boolean
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  location: Prisma.LocationCreateNestedOneWithoutServicesInput
+  pricingTemplate?: Prisma.PricingTemplateCreateNestedOneWithoutServicesInput
+  sharedAsset?: Prisma.SharedAssetCreateNestedOneWithoutServicesInput
+  options?: Prisma.ServiceOptionCreateNestedManyWithoutServiceInput
+  accommodations?: Prisma.AccommodationServiceCreateNestedManyWithoutServiceInput
+  seasons?: Prisma.SeasonalRateCreateNestedManyWithoutServiceInput
+  blackouts?: Prisma.BlackoutDateCreateNestedManyWithoutServiceInput
+}
+
+export type ServiceUncheckedCreateWithoutOrderItemsInput = {
+  id?: string
+  locationId: string
+  category?: $Enums.ServiceCategory
+  name: string
+  description?: string | null
+  images?: Prisma.ServiceCreateimagesInput | string[]
+  pricingTemplateId?: string | null
+  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number
+  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: number
+  sharedAssetId?: string | null
+  bufferBeforeMin?: number
+  bufferAfterMin?: number
+  minNoticeHours?: number
+  isStandalone?: boolean
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  options?: Prisma.ServiceOptionUncheckedCreateNestedManyWithoutServiceInput
+  accommodations?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutServiceInput
+  seasons?: Prisma.SeasonalRateUncheckedCreateNestedManyWithoutServiceInput
+  blackouts?: Prisma.BlackoutDateUncheckedCreateNestedManyWithoutServiceInput
+}
+
+export type ServiceCreateOrConnectWithoutOrderItemsInput = {
+  where: Prisma.ServiceWhereUniqueInput
+  create: Prisma.XOR<Prisma.ServiceCreateWithoutOrderItemsInput, Prisma.ServiceUncheckedCreateWithoutOrderItemsInput>
+}
+
+export type ServiceUpsertWithoutOrderItemsInput = {
+  update: Prisma.XOR<Prisma.ServiceUpdateWithoutOrderItemsInput, Prisma.ServiceUncheckedUpdateWithoutOrderItemsInput>
+  create: Prisma.XOR<Prisma.ServiceCreateWithoutOrderItemsInput, Prisma.ServiceUncheckedCreateWithoutOrderItemsInput>
+  where?: Prisma.ServiceWhereInput
+}
+
+export type ServiceUpdateToOneWithWhereWithoutOrderItemsInput = {
+  where?: Prisma.ServiceWhereInput
+  data: Prisma.XOR<Prisma.ServiceUpdateWithoutOrderItemsInput, Prisma.ServiceUncheckedUpdateWithoutOrderItemsInput>
+}
+
+export type ServiceUpdateWithoutOrderItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.ServiceUpdateimagesInput | string[]
+  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  location?: Prisma.LocationUpdateOneRequiredWithoutServicesNestedInput
+  pricingTemplate?: Prisma.PricingTemplateUpdateOneWithoutServicesNestedInput
+  sharedAsset?: Prisma.SharedAssetUpdateOneWithoutServicesNestedInput
+  options?: Prisma.ServiceOptionUpdateManyWithoutServiceNestedInput
+  accommodations?: Prisma.AccommodationServiceUpdateManyWithoutServiceNestedInput
+  seasons?: Prisma.SeasonalRateUpdateManyWithoutServiceNestedInput
+  blackouts?: Prisma.BlackoutDateUpdateManyWithoutServiceNestedInput
+}
+
+export type ServiceUncheckedUpdateWithoutOrderItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.ServiceUpdateimagesInput | string[]
+  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  options?: Prisma.ServiceOptionUncheckedUpdateManyWithoutServiceNestedInput
+  accommodations?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutServiceNestedInput
+  seasons?: Prisma.SeasonalRateUncheckedUpdateManyWithoutServiceNestedInput
+  blackouts?: Prisma.BlackoutDateUncheckedUpdateManyWithoutServiceNestedInput
 }
 
 export type ServiceCreateManyLocationInput = {
   id?: string
-  type: $Enums.ResourceType
+  category?: $Enums.ServiceCategory
   name: string
   description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: number
-  capacityMax?: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: number | null
-  bufferBeforeMinutes?: number | null
-  bufferAfterMinutes?: number | null
-  minNoticeHours?: number
-  minHours?: number | null
-  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: number
-  optionMaxSelect?: number | null
-  isStandaloneAllowed?: boolean
-  isActive?: boolean
   images?: Prisma.ServiceCreateimagesInput | string[]
-  category?: string | null
+  pricingTemplateId?: string | null
+  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number
+  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: number
+  sharedAssetId?: string | null
+  bufferBeforeMin?: number
+  bufferAfterMin?: number
+  minNoticeHours?: number
+  isStandalone?: boolean
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  pricingTemplateId?: string | null
 }
 
 export type ServiceUpdateWithoutLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
+  category?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferBeforeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferAfterMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  minHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: Prisma.IntFieldUpdateOperationsInput | number
-  optionMaxSelect?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isStandaloneAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   images?: Prisma.ServiceUpdateimagesInput | string[]
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  options?: Prisma.ServiceOptionUpdateManyWithoutServiceNestedInput
-  orderItems?: Prisma.OrderItemUpdateManyWithoutServiceNestedInput
-  pricingConfig?: Prisma.PricingConfigUpdateOneWithoutServiceNestedInput
   pricingTemplate?: Prisma.PricingTemplateUpdateOneWithoutServicesNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUpdateManyWithoutServiceNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUpdateManyWithoutServiceANestedInput
-  blockingRulesB?: Prisma.BlockingRuleUpdateManyWithoutServiceBNestedInput
-  dateBlocks?: Prisma.DateBlockUpdateManyWithoutServiceNestedInput
+  sharedAsset?: Prisma.SharedAssetUpdateOneWithoutServicesNestedInput
+  options?: Prisma.ServiceOptionUpdateManyWithoutServiceNestedInput
+  accommodations?: Prisma.AccommodationServiceUpdateManyWithoutServiceNestedInput
+  seasons?: Prisma.SeasonalRateUpdateManyWithoutServiceNestedInput
+  blackouts?: Prisma.BlackoutDateUpdateManyWithoutServiceNestedInput
+  orderItems?: Prisma.OrderItemUpdateManyWithoutServiceNestedInput
 }
 
 export type ServiceUncheckedUpdateWithoutLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
+  category?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferBeforeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferAfterMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  minHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: Prisma.IntFieldUpdateOperationsInput | number
-  optionMaxSelect?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isStandaloneAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   images?: Prisma.ServiceUpdateimagesInput | string[]
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   options?: Prisma.ServiceOptionUncheckedUpdateManyWithoutServiceNestedInput
+  accommodations?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutServiceNestedInput
+  seasons?: Prisma.SeasonalRateUncheckedUpdateManyWithoutServiceNestedInput
+  blackouts?: Prisma.BlackoutDateUncheckedUpdateManyWithoutServiceNestedInput
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutServiceNestedInput
-  pricingConfig?: Prisma.PricingConfigUncheckedUpdateOneWithoutServiceNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutServiceNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedUpdateManyWithoutServiceANestedInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedUpdateManyWithoutServiceBNestedInput
-  dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutServiceNestedInput
 }
 
 export type ServiceUncheckedUpdateManyWithoutLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
+  category?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferBeforeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferAfterMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  minHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: Prisma.IntFieldUpdateOperationsInput | number
-  optionMaxSelect?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isStandaloneAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   images?: Prisma.ServiceUpdateimagesInput | string[]
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ServiceCreateManySharedAssetInput = {
+  id?: string
+  locationId: string
+  category?: $Enums.ServiceCategory
+  name: string
+  description?: string | null
+  images?: Prisma.ServiceCreateimagesInput | string[]
+  pricingTemplateId?: string | null
+  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number
+  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: number
+  bufferBeforeMin?: number
+  bufferAfterMin?: number
+  minNoticeHours?: number
+  isStandalone?: boolean
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ServiceUpdateWithoutSharedAssetInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.ServiceUpdateimagesInput | string[]
+  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  location?: Prisma.LocationUpdateOneRequiredWithoutServicesNestedInput
+  pricingTemplate?: Prisma.PricingTemplateUpdateOneWithoutServicesNestedInput
+  options?: Prisma.ServiceOptionUpdateManyWithoutServiceNestedInput
+  accommodations?: Prisma.AccommodationServiceUpdateManyWithoutServiceNestedInput
+  seasons?: Prisma.SeasonalRateUpdateManyWithoutServiceNestedInput
+  blackouts?: Prisma.BlackoutDateUpdateManyWithoutServiceNestedInput
+  orderItems?: Prisma.OrderItemUpdateManyWithoutServiceNestedInput
+}
+
+export type ServiceUncheckedUpdateWithoutSharedAssetInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.ServiceUpdateimagesInput | string[]
   pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  options?: Prisma.ServiceOptionUncheckedUpdateManyWithoutServiceNestedInput
+  accommodations?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutServiceNestedInput
+  seasons?: Prisma.SeasonalRateUncheckedUpdateManyWithoutServiceNestedInput
+  blackouts?: Prisma.BlackoutDateUncheckedUpdateManyWithoutServiceNestedInput
+  orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutServiceNestedInput
+}
+
+export type ServiceUncheckedUpdateManyWithoutSharedAssetInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.ServiceUpdateimagesInput | string[]
+  pricingTemplateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ServiceCreateManyPricingTemplateInput = {
   id?: string
   locationId: string
-  type: $Enums.ResourceType
+  category?: $Enums.ServiceCategory
   name: string
   description?: string | null
-  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: number
-  capacityMax?: number
-  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: number | null
-  bufferBeforeMinutes?: number | null
-  bufferAfterMinutes?: number | null
-  minNoticeHours?: number
-  minHours?: number | null
-  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: number
-  optionMaxSelect?: number | null
-  isStandaloneAllowed?: boolean
-  isActive?: boolean
   images?: Prisma.ServiceCreateimagesInput | string[]
-  category?: string | null
+  basePrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: number
+  pricePerExtraHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: number
+  sharedAssetId?: string | null
+  bufferBeforeMin?: number
+  bufferAfterMin?: number
+  minNoticeHours?: number
+  isStandalone?: boolean
+  isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type ServiceUpdateWithoutPricingTemplateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
+  category?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferBeforeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferAfterMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  minHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: Prisma.IntFieldUpdateOperationsInput | number
-  optionMaxSelect?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isStandaloneAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   images?: Prisma.ServiceUpdateimagesInput | string[]
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.LocationUpdateOneRequiredWithoutServicesNestedInput
+  sharedAsset?: Prisma.SharedAssetUpdateOneWithoutServicesNestedInput
   options?: Prisma.ServiceOptionUpdateManyWithoutServiceNestedInput
+  accommodations?: Prisma.AccommodationServiceUpdateManyWithoutServiceNestedInput
+  seasons?: Prisma.SeasonalRateUpdateManyWithoutServiceNestedInput
+  blackouts?: Prisma.BlackoutDateUpdateManyWithoutServiceNestedInput
   orderItems?: Prisma.OrderItemUpdateManyWithoutServiceNestedInput
-  pricingConfig?: Prisma.PricingConfigUpdateOneWithoutServiceNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUpdateManyWithoutServiceNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUpdateManyWithoutServiceANestedInput
-  blockingRulesB?: Prisma.BlockingRuleUpdateManyWithoutServiceBNestedInput
-  dateBlocks?: Prisma.DateBlockUpdateManyWithoutServiceNestedInput
 }
 
 export type ServiceUncheckedUpdateWithoutPricingTemplateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
+  category?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferBeforeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferAfterMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  minHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: Prisma.IntFieldUpdateOperationsInput | number
-  optionMaxSelect?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isStandaloneAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   images?: Prisma.ServiceUpdateimagesInput | string[]
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   options?: Prisma.ServiceOptionUncheckedUpdateManyWithoutServiceNestedInput
+  accommodations?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutServiceNestedInput
+  seasons?: Prisma.SeasonalRateUncheckedUpdateManyWithoutServiceNestedInput
+  blackouts?: Prisma.BlackoutDateUncheckedUpdateManyWithoutServiceNestedInput
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutServiceNestedInput
-  pricingConfig?: Prisma.PricingConfigUncheckedUpdateOneWithoutServiceNestedInput
-  accommodationServices?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutServiceNestedInput
-  blockingRulesA?: Prisma.BlockingRuleUncheckedUpdateManyWithoutServiceANestedInput
-  blockingRulesB?: Prisma.BlockingRuleUncheckedUpdateManyWithoutServiceBNestedInput
-  dateBlocks?: Prisma.DateBlockUncheckedUpdateManyWithoutServiceNestedInput
 }
 
 export type ServiceUncheckedUpdateManyWithoutPricingTemplateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumResourceTypeFieldUpdateOperationsInput | $Enums.ResourceType
+  category?: Prisma.EnumServiceCategoryFieldUpdateOperationsInput | $Enums.ServiceCategory
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
-  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
-  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  durationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferBeforeMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  bufferAfterMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
-  minHours?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  optionMinSelect?: Prisma.IntFieldUpdateOperationsInput | number
-  optionMaxSelect?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isStandaloneAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   images?: Prisma.ServiceUpdateimagesInput | string[]
-  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  basePrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  durationMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  pricePerExtraHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityMax?: Prisma.IntFieldUpdateOperationsInput | number
+  sharedAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
+  bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
+  minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -2606,20 +2111,18 @@ export type ServiceUncheckedUpdateManyWithoutPricingTemplateInput = {
 
 export type ServiceCountOutputType = {
   options: number
+  accommodations: number
+  seasons: number
+  blackouts: number
   orderItems: number
-  accommodationServices: number
-  blockingRulesA: number
-  blockingRulesB: number
-  dateBlocks: number
 }
 
 export type ServiceCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   options?: boolean | ServiceCountOutputTypeCountOptionsArgs
+  accommodations?: boolean | ServiceCountOutputTypeCountAccommodationsArgs
+  seasons?: boolean | ServiceCountOutputTypeCountSeasonsArgs
+  blackouts?: boolean | ServiceCountOutputTypeCountBlackoutsArgs
   orderItems?: boolean | ServiceCountOutputTypeCountOrderItemsArgs
-  accommodationServices?: boolean | ServiceCountOutputTypeCountAccommodationServicesArgs
-  blockingRulesA?: boolean | ServiceCountOutputTypeCountBlockingRulesAArgs
-  blockingRulesB?: boolean | ServiceCountOutputTypeCountBlockingRulesBArgs
-  dateBlocks?: boolean | ServiceCountOutputTypeCountDateBlocksArgs
 }
 
 /**
@@ -2642,221 +2145,190 @@ export type ServiceCountOutputTypeCountOptionsArgs<ExtArgs extends runtime.Types
 /**
  * ServiceCountOutputType without action
  */
-export type ServiceCountOutputTypeCountOrderItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.OrderItemWhereInput
-}
-
-/**
- * ServiceCountOutputType without action
- */
-export type ServiceCountOutputTypeCountAccommodationServicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type ServiceCountOutputTypeCountAccommodationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AccommodationServiceWhereInput
 }
 
 /**
  * ServiceCountOutputType without action
  */
-export type ServiceCountOutputTypeCountBlockingRulesAArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.BlockingRuleWhereInput
+export type ServiceCountOutputTypeCountSeasonsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SeasonalRateWhereInput
 }
 
 /**
  * ServiceCountOutputType without action
  */
-export type ServiceCountOutputTypeCountBlockingRulesBArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.BlockingRuleWhereInput
+export type ServiceCountOutputTypeCountBlackoutsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BlackoutDateWhereInput
 }
 
 /**
  * ServiceCountOutputType without action
  */
-export type ServiceCountOutputTypeCountDateBlocksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.DateBlockWhereInput
+export type ServiceCountOutputTypeCountOrderItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OrderItemWhereInput
 }
 
 
 export type ServiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   locationId?: boolean
-  type?: boolean
+  category?: boolean
   name?: boolean
   description?: boolean
-  basePrice?: boolean
-  capacityIncluded?: boolean
-  capacityMax?: boolean
-  extraGuestFee?: boolean
-  durationMinutes?: boolean
-  bufferBeforeMinutes?: boolean
-  bufferAfterMinutes?: boolean
-  minNoticeHours?: boolean
-  minHours?: boolean
-  pricePerExtraHour?: boolean
-  optionMinSelect?: boolean
-  optionMaxSelect?: boolean
-  isStandaloneAllowed?: boolean
-  isActive?: boolean
   images?: boolean
-  category?: boolean
+  pricingTemplateId?: boolean
+  basePrice?: boolean
+  durationMinutes?: boolean
+  pricePerExtraHour?: boolean
+  capacityMax?: boolean
+  sharedAssetId?: boolean
+  bufferBeforeMin?: boolean
+  bufferAfterMin?: boolean
+  minNoticeHours?: boolean
+  isStandalone?: boolean
+  isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  pricingTemplateId?: boolean
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-  options?: boolean | Prisma.Service$optionsArgs<ExtArgs>
-  orderItems?: boolean | Prisma.Service$orderItemsArgs<ExtArgs>
-  pricingConfig?: boolean | Prisma.Service$pricingConfigArgs<ExtArgs>
   pricingTemplate?: boolean | Prisma.Service$pricingTemplateArgs<ExtArgs>
-  accommodationServices?: boolean | Prisma.Service$accommodationServicesArgs<ExtArgs>
-  blockingRulesA?: boolean | Prisma.Service$blockingRulesAArgs<ExtArgs>
-  blockingRulesB?: boolean | Prisma.Service$blockingRulesBArgs<ExtArgs>
-  dateBlocks?: boolean | Prisma.Service$dateBlocksArgs<ExtArgs>
+  sharedAsset?: boolean | Prisma.Service$sharedAssetArgs<ExtArgs>
+  options?: boolean | Prisma.Service$optionsArgs<ExtArgs>
+  accommodations?: boolean | Prisma.Service$accommodationsArgs<ExtArgs>
+  seasons?: boolean | Prisma.Service$seasonsArgs<ExtArgs>
+  blackouts?: boolean | Prisma.Service$blackoutsArgs<ExtArgs>
+  orderItems?: boolean | Prisma.Service$orderItemsArgs<ExtArgs>
   _count?: boolean | Prisma.ServiceCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["service"]>
 
 export type ServiceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   locationId?: boolean
-  type?: boolean
+  category?: boolean
   name?: boolean
   description?: boolean
-  basePrice?: boolean
-  capacityIncluded?: boolean
-  capacityMax?: boolean
-  extraGuestFee?: boolean
-  durationMinutes?: boolean
-  bufferBeforeMinutes?: boolean
-  bufferAfterMinutes?: boolean
-  minNoticeHours?: boolean
-  minHours?: boolean
-  pricePerExtraHour?: boolean
-  optionMinSelect?: boolean
-  optionMaxSelect?: boolean
-  isStandaloneAllowed?: boolean
-  isActive?: boolean
   images?: boolean
-  category?: boolean
+  pricingTemplateId?: boolean
+  basePrice?: boolean
+  durationMinutes?: boolean
+  pricePerExtraHour?: boolean
+  capacityMax?: boolean
+  sharedAssetId?: boolean
+  bufferBeforeMin?: boolean
+  bufferAfterMin?: boolean
+  minNoticeHours?: boolean
+  isStandalone?: boolean
+  isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  pricingTemplateId?: boolean
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
   pricingTemplate?: boolean | Prisma.Service$pricingTemplateArgs<ExtArgs>
+  sharedAsset?: boolean | Prisma.Service$sharedAssetArgs<ExtArgs>
 }, ExtArgs["result"]["service"]>
 
 export type ServiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   locationId?: boolean
-  type?: boolean
+  category?: boolean
   name?: boolean
   description?: boolean
-  basePrice?: boolean
-  capacityIncluded?: boolean
-  capacityMax?: boolean
-  extraGuestFee?: boolean
-  durationMinutes?: boolean
-  bufferBeforeMinutes?: boolean
-  bufferAfterMinutes?: boolean
-  minNoticeHours?: boolean
-  minHours?: boolean
-  pricePerExtraHour?: boolean
-  optionMinSelect?: boolean
-  optionMaxSelect?: boolean
-  isStandaloneAllowed?: boolean
-  isActive?: boolean
   images?: boolean
-  category?: boolean
+  pricingTemplateId?: boolean
+  basePrice?: boolean
+  durationMinutes?: boolean
+  pricePerExtraHour?: boolean
+  capacityMax?: boolean
+  sharedAssetId?: boolean
+  bufferBeforeMin?: boolean
+  bufferAfterMin?: boolean
+  minNoticeHours?: boolean
+  isStandalone?: boolean
+  isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  pricingTemplateId?: boolean
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
   pricingTemplate?: boolean | Prisma.Service$pricingTemplateArgs<ExtArgs>
+  sharedAsset?: boolean | Prisma.Service$sharedAssetArgs<ExtArgs>
 }, ExtArgs["result"]["service"]>
 
 export type ServiceSelectScalar = {
   id?: boolean
   locationId?: boolean
-  type?: boolean
+  category?: boolean
   name?: boolean
   description?: boolean
-  basePrice?: boolean
-  capacityIncluded?: boolean
-  capacityMax?: boolean
-  extraGuestFee?: boolean
-  durationMinutes?: boolean
-  bufferBeforeMinutes?: boolean
-  bufferAfterMinutes?: boolean
-  minNoticeHours?: boolean
-  minHours?: boolean
-  pricePerExtraHour?: boolean
-  optionMinSelect?: boolean
-  optionMaxSelect?: boolean
-  isStandaloneAllowed?: boolean
-  isActive?: boolean
   images?: boolean
-  category?: boolean
+  pricingTemplateId?: boolean
+  basePrice?: boolean
+  durationMinutes?: boolean
+  pricePerExtraHour?: boolean
+  capacityMax?: boolean
+  sharedAssetId?: boolean
+  bufferBeforeMin?: boolean
+  bufferAfterMin?: boolean
+  minNoticeHours?: boolean
+  isStandalone?: boolean
+  isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  pricingTemplateId?: boolean
 }
 
-export type ServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "locationId" | "type" | "name" | "description" | "basePrice" | "capacityIncluded" | "capacityMax" | "extraGuestFee" | "durationMinutes" | "bufferBeforeMinutes" | "bufferAfterMinutes" | "minNoticeHours" | "minHours" | "pricePerExtraHour" | "optionMinSelect" | "optionMaxSelect" | "isStandaloneAllowed" | "isActive" | "images" | "category" | "createdAt" | "updatedAt" | "pricingTemplateId", ExtArgs["result"]["service"]>
+export type ServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "locationId" | "category" | "name" | "description" | "images" | "pricingTemplateId" | "basePrice" | "durationMinutes" | "pricePerExtraHour" | "capacityMax" | "sharedAssetId" | "bufferBeforeMin" | "bufferAfterMin" | "minNoticeHours" | "isStandalone" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["service"]>
 export type ServiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-  options?: boolean | Prisma.Service$optionsArgs<ExtArgs>
-  orderItems?: boolean | Prisma.Service$orderItemsArgs<ExtArgs>
-  pricingConfig?: boolean | Prisma.Service$pricingConfigArgs<ExtArgs>
   pricingTemplate?: boolean | Prisma.Service$pricingTemplateArgs<ExtArgs>
-  accommodationServices?: boolean | Prisma.Service$accommodationServicesArgs<ExtArgs>
-  blockingRulesA?: boolean | Prisma.Service$blockingRulesAArgs<ExtArgs>
-  blockingRulesB?: boolean | Prisma.Service$blockingRulesBArgs<ExtArgs>
-  dateBlocks?: boolean | Prisma.Service$dateBlocksArgs<ExtArgs>
+  sharedAsset?: boolean | Prisma.Service$sharedAssetArgs<ExtArgs>
+  options?: boolean | Prisma.Service$optionsArgs<ExtArgs>
+  accommodations?: boolean | Prisma.Service$accommodationsArgs<ExtArgs>
+  seasons?: boolean | Prisma.Service$seasonsArgs<ExtArgs>
+  blackouts?: boolean | Prisma.Service$blackoutsArgs<ExtArgs>
+  orderItems?: boolean | Prisma.Service$orderItemsArgs<ExtArgs>
   _count?: boolean | Prisma.ServiceCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ServiceIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
   pricingTemplate?: boolean | Prisma.Service$pricingTemplateArgs<ExtArgs>
+  sharedAsset?: boolean | Prisma.Service$sharedAssetArgs<ExtArgs>
 }
 export type ServiceIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
   pricingTemplate?: boolean | Prisma.Service$pricingTemplateArgs<ExtArgs>
+  sharedAsset?: boolean | Prisma.Service$sharedAssetArgs<ExtArgs>
 }
 
 export type $ServicePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Service"
   objects: {
     location: Prisma.$LocationPayload<ExtArgs>
-    options: Prisma.$ServiceOptionPayload<ExtArgs>[]
-    orderItems: Prisma.$OrderItemPayload<ExtArgs>[]
-    pricingConfig: Prisma.$PricingConfigPayload<ExtArgs> | null
     pricingTemplate: Prisma.$PricingTemplatePayload<ExtArgs> | null
-    accommodationServices: Prisma.$AccommodationServicePayload<ExtArgs>[]
-    blockingRulesA: Prisma.$BlockingRulePayload<ExtArgs>[]
-    blockingRulesB: Prisma.$BlockingRulePayload<ExtArgs>[]
-    dateBlocks: Prisma.$DateBlockPayload<ExtArgs>[]
+    sharedAsset: Prisma.$SharedAssetPayload<ExtArgs> | null
+    options: Prisma.$ServiceOptionPayload<ExtArgs>[]
+    accommodations: Prisma.$AccommodationServicePayload<ExtArgs>[]
+    seasons: Prisma.$SeasonalRatePayload<ExtArgs>[]
+    blackouts: Prisma.$BlackoutDatePayload<ExtArgs>[]
+    orderItems: Prisma.$OrderItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     locationId: string
-    type: $Enums.ResourceType
+    category: $Enums.ServiceCategory
     name: string
     description: string | null
-    basePrice: runtime.Decimal
-    capacityIncluded: number
-    capacityMax: number
-    extraGuestFee: runtime.Decimal
-    durationMinutes: number | null
-    bufferBeforeMinutes: number | null
-    bufferAfterMinutes: number | null
-    minNoticeHours: number
-    minHours: number | null
-    pricePerExtraHour: runtime.Decimal | null
-    optionMinSelect: number
-    optionMaxSelect: number | null
-    isStandaloneAllowed: boolean
-    isActive: boolean
     images: string[]
-    category: string | null
+    pricingTemplateId: string | null
+    basePrice: runtime.Decimal
+    durationMinutes: number
+    pricePerExtraHour: runtime.Decimal | null
+    capacityMax: number
+    sharedAssetId: string | null
+    bufferBeforeMin: number
+    bufferAfterMin: number
+    minNoticeHours: number
+    isStandalone: boolean
+    isActive: boolean
     createdAt: Date
     updatedAt: Date
-    pricingTemplateId: string | null
   }, ExtArgs["result"]["service"]>
   composites: {}
 }
@@ -3252,14 +2724,13 @@ readonly fields: ServiceFieldRefs;
 export interface Prisma__ServiceClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   location<T extends Prisma.LocationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LocationDefaultArgs<ExtArgs>>): Prisma.Prisma__LocationClient<runtime.Types.Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  options<T extends Prisma.Service$optionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$optionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ServiceOptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  orderItems<T extends Prisma.Service$orderItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$orderItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  pricingConfig<T extends Prisma.Service$pricingConfigArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$pricingConfigArgs<ExtArgs>>): Prisma.Prisma__PricingConfigClient<runtime.Types.Result.GetResult<Prisma.$PricingConfigPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   pricingTemplate<T extends Prisma.Service$pricingTemplateArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$pricingTemplateArgs<ExtArgs>>): Prisma.Prisma__PricingTemplateClient<runtime.Types.Result.GetResult<Prisma.$PricingTemplatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  accommodationServices<T extends Prisma.Service$accommodationServicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$accommodationServicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccommodationServicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  blockingRulesA<T extends Prisma.Service$blockingRulesAArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$blockingRulesAArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BlockingRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  blockingRulesB<T extends Prisma.Service$blockingRulesBArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$blockingRulesBArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BlockingRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  dateBlocks<T extends Prisma.Service$dateBlocksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$dateBlocksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DateBlockPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sharedAsset<T extends Prisma.Service$sharedAssetArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$sharedAssetArgs<ExtArgs>>): Prisma.Prisma__SharedAssetClient<runtime.Types.Result.GetResult<Prisma.$SharedAssetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  options<T extends Prisma.Service$optionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$optionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ServiceOptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  accommodations<T extends Prisma.Service$accommodationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$accommodationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccommodationServicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  seasons<T extends Prisma.Service$seasonsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$seasonsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SeasonalRatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  blackouts<T extends Prisma.Service$blackoutsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$blackoutsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BlackoutDatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  orderItems<T extends Prisma.Service$orderItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Service$orderItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3291,28 +2762,23 @@ export interface Prisma__ServiceClient<T, Null = never, ExtArgs extends runtime.
 export interface ServiceFieldRefs {
   readonly id: Prisma.FieldRef<"Service", 'String'>
   readonly locationId: Prisma.FieldRef<"Service", 'String'>
-  readonly type: Prisma.FieldRef<"Service", 'ResourceType'>
+  readonly category: Prisma.FieldRef<"Service", 'ServiceCategory'>
   readonly name: Prisma.FieldRef<"Service", 'String'>
   readonly description: Prisma.FieldRef<"Service", 'String'>
-  readonly basePrice: Prisma.FieldRef<"Service", 'Decimal'>
-  readonly capacityIncluded: Prisma.FieldRef<"Service", 'Int'>
-  readonly capacityMax: Prisma.FieldRef<"Service", 'Int'>
-  readonly extraGuestFee: Prisma.FieldRef<"Service", 'Decimal'>
-  readonly durationMinutes: Prisma.FieldRef<"Service", 'Int'>
-  readonly bufferBeforeMinutes: Prisma.FieldRef<"Service", 'Int'>
-  readonly bufferAfterMinutes: Prisma.FieldRef<"Service", 'Int'>
-  readonly minNoticeHours: Prisma.FieldRef<"Service", 'Int'>
-  readonly minHours: Prisma.FieldRef<"Service", 'Int'>
-  readonly pricePerExtraHour: Prisma.FieldRef<"Service", 'Decimal'>
-  readonly optionMinSelect: Prisma.FieldRef<"Service", 'Int'>
-  readonly optionMaxSelect: Prisma.FieldRef<"Service", 'Int'>
-  readonly isStandaloneAllowed: Prisma.FieldRef<"Service", 'Boolean'>
-  readonly isActive: Prisma.FieldRef<"Service", 'Boolean'>
   readonly images: Prisma.FieldRef<"Service", 'String[]'>
-  readonly category: Prisma.FieldRef<"Service", 'String'>
+  readonly pricingTemplateId: Prisma.FieldRef<"Service", 'String'>
+  readonly basePrice: Prisma.FieldRef<"Service", 'Decimal'>
+  readonly durationMinutes: Prisma.FieldRef<"Service", 'Int'>
+  readonly pricePerExtraHour: Prisma.FieldRef<"Service", 'Decimal'>
+  readonly capacityMax: Prisma.FieldRef<"Service", 'Int'>
+  readonly sharedAssetId: Prisma.FieldRef<"Service", 'String'>
+  readonly bufferBeforeMin: Prisma.FieldRef<"Service", 'Int'>
+  readonly bufferAfterMin: Prisma.FieldRef<"Service", 'Int'>
+  readonly minNoticeHours: Prisma.FieldRef<"Service", 'Int'>
+  readonly isStandalone: Prisma.FieldRef<"Service", 'Boolean'>
+  readonly isActive: Prisma.FieldRef<"Service", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Service", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Service", 'DateTime'>
-  readonly pricingTemplateId: Prisma.FieldRef<"Service", 'String'>
 }
     
 
@@ -3714,6 +3180,44 @@ export type ServiceDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
+ * Service.pricingTemplate
+ */
+export type Service$pricingTemplateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PricingTemplate
+   */
+  select?: Prisma.PricingTemplateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PricingTemplate
+   */
+  omit?: Prisma.PricingTemplateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PricingTemplateInclude<ExtArgs> | null
+  where?: Prisma.PricingTemplateWhereInput
+}
+
+/**
+ * Service.sharedAsset
+ */
+export type Service$sharedAssetArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SharedAsset
+   */
+  select?: Prisma.SharedAssetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SharedAsset
+   */
+  omit?: Prisma.SharedAssetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SharedAssetInclude<ExtArgs> | null
+  where?: Prisma.SharedAssetWhereInput
+}
+
+/**
  * Service.options
  */
 export type Service$optionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3738,71 +3242,9 @@ export type Service$optionsArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
- * Service.orderItems
+ * Service.accommodations
  */
-export type Service$orderItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the OrderItem
-   */
-  select?: Prisma.OrderItemSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the OrderItem
-   */
-  omit?: Prisma.OrderItemOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.OrderItemInclude<ExtArgs> | null
-  where?: Prisma.OrderItemWhereInput
-  orderBy?: Prisma.OrderItemOrderByWithRelationInput | Prisma.OrderItemOrderByWithRelationInput[]
-  cursor?: Prisma.OrderItemWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.OrderItemScalarFieldEnum | Prisma.OrderItemScalarFieldEnum[]
-}
-
-/**
- * Service.pricingConfig
- */
-export type Service$pricingConfigArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PricingConfig
-   */
-  select?: Prisma.PricingConfigSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the PricingConfig
-   */
-  omit?: Prisma.PricingConfigOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PricingConfigInclude<ExtArgs> | null
-  where?: Prisma.PricingConfigWhereInput
-}
-
-/**
- * Service.pricingTemplate
- */
-export type Service$pricingTemplateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PricingTemplate
-   */
-  select?: Prisma.PricingTemplateSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the PricingTemplate
-   */
-  omit?: Prisma.PricingTemplateOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PricingTemplateInclude<ExtArgs> | null
-  where?: Prisma.PricingTemplateWhereInput
-}
-
-/**
- * Service.accommodationServices
- */
-export type Service$accommodationServicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Service$accommodationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the AccommodationService
    */
@@ -3824,75 +3266,75 @@ export type Service$accommodationServicesArgs<ExtArgs extends runtime.Types.Exte
 }
 
 /**
- * Service.blockingRulesA
+ * Service.seasons
  */
-export type Service$blockingRulesAArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Service$seasonsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the BlockingRule
+   * Select specific fields to fetch from the SeasonalRate
    */
-  select?: Prisma.BlockingRuleSelect<ExtArgs> | null
+  select?: Prisma.SeasonalRateSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the BlockingRule
+   * Omit specific fields from the SeasonalRate
    */
-  omit?: Prisma.BlockingRuleOmit<ExtArgs> | null
+  omit?: Prisma.SeasonalRateOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.BlockingRuleInclude<ExtArgs> | null
-  where?: Prisma.BlockingRuleWhereInput
-  orderBy?: Prisma.BlockingRuleOrderByWithRelationInput | Prisma.BlockingRuleOrderByWithRelationInput[]
-  cursor?: Prisma.BlockingRuleWhereUniqueInput
+  include?: Prisma.SeasonalRateInclude<ExtArgs> | null
+  where?: Prisma.SeasonalRateWhereInput
+  orderBy?: Prisma.SeasonalRateOrderByWithRelationInput | Prisma.SeasonalRateOrderByWithRelationInput[]
+  cursor?: Prisma.SeasonalRateWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.BlockingRuleScalarFieldEnum | Prisma.BlockingRuleScalarFieldEnum[]
+  distinct?: Prisma.SeasonalRateScalarFieldEnum | Prisma.SeasonalRateScalarFieldEnum[]
 }
 
 /**
- * Service.blockingRulesB
+ * Service.blackouts
  */
-export type Service$blockingRulesBArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Service$blackoutsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the BlockingRule
+   * Select specific fields to fetch from the BlackoutDate
    */
-  select?: Prisma.BlockingRuleSelect<ExtArgs> | null
+  select?: Prisma.BlackoutDateSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the BlockingRule
+   * Omit specific fields from the BlackoutDate
    */
-  omit?: Prisma.BlockingRuleOmit<ExtArgs> | null
+  omit?: Prisma.BlackoutDateOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.BlockingRuleInclude<ExtArgs> | null
-  where?: Prisma.BlockingRuleWhereInput
-  orderBy?: Prisma.BlockingRuleOrderByWithRelationInput | Prisma.BlockingRuleOrderByWithRelationInput[]
-  cursor?: Prisma.BlockingRuleWhereUniqueInput
+  include?: Prisma.BlackoutDateInclude<ExtArgs> | null
+  where?: Prisma.BlackoutDateWhereInput
+  orderBy?: Prisma.BlackoutDateOrderByWithRelationInput | Prisma.BlackoutDateOrderByWithRelationInput[]
+  cursor?: Prisma.BlackoutDateWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.BlockingRuleScalarFieldEnum | Prisma.BlockingRuleScalarFieldEnum[]
+  distinct?: Prisma.BlackoutDateScalarFieldEnum | Prisma.BlackoutDateScalarFieldEnum[]
 }
 
 /**
- * Service.dateBlocks
+ * Service.orderItems
  */
-export type Service$dateBlocksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Service$orderItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the DateBlock
+   * Select specific fields to fetch from the OrderItem
    */
-  select?: Prisma.DateBlockSelect<ExtArgs> | null
+  select?: Prisma.OrderItemSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the DateBlock
+   * Omit specific fields from the OrderItem
    */
-  omit?: Prisma.DateBlockOmit<ExtArgs> | null
+  omit?: Prisma.OrderItemOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.DateBlockInclude<ExtArgs> | null
-  where?: Prisma.DateBlockWhereInput
-  orderBy?: Prisma.DateBlockOrderByWithRelationInput | Prisma.DateBlockOrderByWithRelationInput[]
-  cursor?: Prisma.DateBlockWhereUniqueInput
+  include?: Prisma.OrderItemInclude<ExtArgs> | null
+  where?: Prisma.OrderItemWhereInput
+  orderBy?: Prisma.OrderItemOrderByWithRelationInput | Prisma.OrderItemOrderByWithRelationInput[]
+  cursor?: Prisma.OrderItemWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.DateBlockScalarFieldEnum | Prisma.DateBlockScalarFieldEnum[]
+  distinct?: Prisma.OrderItemScalarFieldEnum | Prisma.OrderItemScalarFieldEnum[]
 }
 
 /**

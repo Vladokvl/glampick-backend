@@ -400,19 +400,18 @@ export const ModelName = {
   User: 'User',
   Session: 'Session',
   Location: 'Location',
-  LocationStaff: 'LocationStaff',
+  SharedAsset: 'SharedAsset',
+  PricingTemplate: 'PricingTemplate',
   Accommodation: 'Accommodation',
   Service: 'Service',
   ServiceOption: 'ServiceOption',
   AccommodationService: 'AccommodationService',
-  BlockingRule: 'BlockingRule',
+  SeasonalRate: 'SeasonalRate',
+  DiscountRule: 'DiscountRule',
+  BlackoutDate: 'BlackoutDate',
   Order: 'Order',
   OrderItem: 'OrderItem',
-  OrderItemOption: 'OrderItemOption',
-  PricingTemplate: 'PricingTemplate',
-  PricingConfig: 'PricingConfig',
-  Season: 'Season',
-  DateBlock: 'DateBlock'
+  OrderItemOption: 'OrderItemOption'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -428,7 +427,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "location" | "locationStaff" | "accommodation" | "service" | "serviceOption" | "accommodationService" | "blockingRule" | "order" | "orderItem" | "orderItemOption" | "pricingTemplate" | "pricingConfig" | "season" | "dateBlock"
+    modelProps: "user" | "session" | "location" | "sharedAsset" | "pricingTemplate" | "accommodation" | "service" | "serviceOption" | "accommodationService" | "seasonalRate" | "discountRule" | "blackoutDate" | "order" | "orderItem" | "orderItemOption"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -654,77 +653,151 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    LocationStaff: {
-      payload: Prisma.$LocationStaffPayload<ExtArgs>
-      fields: Prisma.LocationStaffFieldRefs
+    SharedAsset: {
+      payload: Prisma.$SharedAssetPayload<ExtArgs>
+      fields: Prisma.SharedAssetFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.LocationStaffFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocationStaffPayload> | null
+          args: Prisma.SharedAssetFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SharedAssetPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.LocationStaffFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocationStaffPayload>
+          args: Prisma.SharedAssetFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SharedAssetPayload>
         }
         findFirst: {
-          args: Prisma.LocationStaffFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocationStaffPayload> | null
+          args: Prisma.SharedAssetFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SharedAssetPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.LocationStaffFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocationStaffPayload>
+          args: Prisma.SharedAssetFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SharedAssetPayload>
         }
         findMany: {
-          args: Prisma.LocationStaffFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocationStaffPayload>[]
+          args: Prisma.SharedAssetFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SharedAssetPayload>[]
         }
         create: {
-          args: Prisma.LocationStaffCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocationStaffPayload>
+          args: Prisma.SharedAssetCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SharedAssetPayload>
         }
         createMany: {
-          args: Prisma.LocationStaffCreateManyArgs<ExtArgs>
+          args: Prisma.SharedAssetCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.LocationStaffCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocationStaffPayload>[]
+          args: Prisma.SharedAssetCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SharedAssetPayload>[]
         }
         delete: {
-          args: Prisma.LocationStaffDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocationStaffPayload>
+          args: Prisma.SharedAssetDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SharedAssetPayload>
         }
         update: {
-          args: Prisma.LocationStaffUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocationStaffPayload>
+          args: Prisma.SharedAssetUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SharedAssetPayload>
         }
         deleteMany: {
-          args: Prisma.LocationStaffDeleteManyArgs<ExtArgs>
+          args: Prisma.SharedAssetDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.LocationStaffUpdateManyArgs<ExtArgs>
+          args: Prisma.SharedAssetUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.LocationStaffUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocationStaffPayload>[]
+          args: Prisma.SharedAssetUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SharedAssetPayload>[]
         }
         upsert: {
-          args: Prisma.LocationStaffUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocationStaffPayload>
+          args: Prisma.SharedAssetUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SharedAssetPayload>
         }
         aggregate: {
-          args: Prisma.LocationStaffAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateLocationStaff>
+          args: Prisma.SharedAssetAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSharedAsset>
         }
         groupBy: {
-          args: Prisma.LocationStaffGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.LocationStaffGroupByOutputType>[]
+          args: Prisma.SharedAssetGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SharedAssetGroupByOutputType>[]
         }
         count: {
-          args: Prisma.LocationStaffCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.LocationStaffCountAggregateOutputType> | number
+          args: Prisma.SharedAssetCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SharedAssetCountAggregateOutputType> | number
+        }
+      }
+    }
+    PricingTemplate: {
+      payload: Prisma.$PricingTemplatePayload<ExtArgs>
+      fields: Prisma.PricingTemplateFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PricingTemplateFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingTemplatePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PricingTemplateFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingTemplatePayload>
+        }
+        findFirst: {
+          args: Prisma.PricingTemplateFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingTemplatePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PricingTemplateFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingTemplatePayload>
+        }
+        findMany: {
+          args: Prisma.PricingTemplateFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingTemplatePayload>[]
+        }
+        create: {
+          args: Prisma.PricingTemplateCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingTemplatePayload>
+        }
+        createMany: {
+          args: Prisma.PricingTemplateCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PricingTemplateCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingTemplatePayload>[]
+        }
+        delete: {
+          args: Prisma.PricingTemplateDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingTemplatePayload>
+        }
+        update: {
+          args: Prisma.PricingTemplateUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingTemplatePayload>
+        }
+        deleteMany: {
+          args: Prisma.PricingTemplateDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PricingTemplateUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PricingTemplateUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingTemplatePayload>[]
+        }
+        upsert: {
+          args: Prisma.PricingTemplateUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingTemplatePayload>
+        }
+        aggregate: {
+          args: Prisma.PricingTemplateAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePricingTemplate>
+        }
+        groupBy: {
+          args: Prisma.PricingTemplateGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PricingTemplateGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PricingTemplateCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PricingTemplateCountAggregateOutputType> | number
         }
       }
     }
@@ -1024,77 +1097,225 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    BlockingRule: {
-      payload: Prisma.$BlockingRulePayload<ExtArgs>
-      fields: Prisma.BlockingRuleFieldRefs
+    SeasonalRate: {
+      payload: Prisma.$SeasonalRatePayload<ExtArgs>
+      fields: Prisma.SeasonalRateFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.BlockingRuleFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BlockingRulePayload> | null
+          args: Prisma.SeasonalRateFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonalRatePayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.BlockingRuleFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BlockingRulePayload>
+          args: Prisma.SeasonalRateFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonalRatePayload>
         }
         findFirst: {
-          args: Prisma.BlockingRuleFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BlockingRulePayload> | null
+          args: Prisma.SeasonalRateFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonalRatePayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.BlockingRuleFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BlockingRulePayload>
+          args: Prisma.SeasonalRateFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonalRatePayload>
         }
         findMany: {
-          args: Prisma.BlockingRuleFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BlockingRulePayload>[]
+          args: Prisma.SeasonalRateFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonalRatePayload>[]
         }
         create: {
-          args: Prisma.BlockingRuleCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BlockingRulePayload>
+          args: Prisma.SeasonalRateCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonalRatePayload>
         }
         createMany: {
-          args: Prisma.BlockingRuleCreateManyArgs<ExtArgs>
+          args: Prisma.SeasonalRateCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.BlockingRuleCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BlockingRulePayload>[]
+          args: Prisma.SeasonalRateCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonalRatePayload>[]
         }
         delete: {
-          args: Prisma.BlockingRuleDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BlockingRulePayload>
+          args: Prisma.SeasonalRateDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonalRatePayload>
         }
         update: {
-          args: Prisma.BlockingRuleUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BlockingRulePayload>
+          args: Prisma.SeasonalRateUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonalRatePayload>
         }
         deleteMany: {
-          args: Prisma.BlockingRuleDeleteManyArgs<ExtArgs>
+          args: Prisma.SeasonalRateDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.BlockingRuleUpdateManyArgs<ExtArgs>
+          args: Prisma.SeasonalRateUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.BlockingRuleUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BlockingRulePayload>[]
+          args: Prisma.SeasonalRateUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonalRatePayload>[]
         }
         upsert: {
-          args: Prisma.BlockingRuleUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BlockingRulePayload>
+          args: Prisma.SeasonalRateUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonalRatePayload>
         }
         aggregate: {
-          args: Prisma.BlockingRuleAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateBlockingRule>
+          args: Prisma.SeasonalRateAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSeasonalRate>
         }
         groupBy: {
-          args: Prisma.BlockingRuleGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.BlockingRuleGroupByOutputType>[]
+          args: Prisma.SeasonalRateGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SeasonalRateGroupByOutputType>[]
         }
         count: {
-          args: Prisma.BlockingRuleCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.BlockingRuleCountAggregateOutputType> | number
+          args: Prisma.SeasonalRateCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SeasonalRateCountAggregateOutputType> | number
+        }
+      }
+    }
+    DiscountRule: {
+      payload: Prisma.$DiscountRulePayload<ExtArgs>
+      fields: Prisma.DiscountRuleFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DiscountRuleFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscountRulePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DiscountRuleFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscountRulePayload>
+        }
+        findFirst: {
+          args: Prisma.DiscountRuleFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscountRulePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DiscountRuleFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscountRulePayload>
+        }
+        findMany: {
+          args: Prisma.DiscountRuleFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscountRulePayload>[]
+        }
+        create: {
+          args: Prisma.DiscountRuleCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscountRulePayload>
+        }
+        createMany: {
+          args: Prisma.DiscountRuleCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DiscountRuleCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscountRulePayload>[]
+        }
+        delete: {
+          args: Prisma.DiscountRuleDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscountRulePayload>
+        }
+        update: {
+          args: Prisma.DiscountRuleUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscountRulePayload>
+        }
+        deleteMany: {
+          args: Prisma.DiscountRuleDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DiscountRuleUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DiscountRuleUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscountRulePayload>[]
+        }
+        upsert: {
+          args: Prisma.DiscountRuleUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DiscountRulePayload>
+        }
+        aggregate: {
+          args: Prisma.DiscountRuleAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDiscountRule>
+        }
+        groupBy: {
+          args: Prisma.DiscountRuleGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DiscountRuleGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DiscountRuleCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DiscountRuleCountAggregateOutputType> | number
+        }
+      }
+    }
+    BlackoutDate: {
+      payload: Prisma.$BlackoutDatePayload<ExtArgs>
+      fields: Prisma.BlackoutDateFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BlackoutDateFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BlackoutDatePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BlackoutDateFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BlackoutDatePayload>
+        }
+        findFirst: {
+          args: Prisma.BlackoutDateFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BlackoutDatePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BlackoutDateFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BlackoutDatePayload>
+        }
+        findMany: {
+          args: Prisma.BlackoutDateFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BlackoutDatePayload>[]
+        }
+        create: {
+          args: Prisma.BlackoutDateCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BlackoutDatePayload>
+        }
+        createMany: {
+          args: Prisma.BlackoutDateCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BlackoutDateCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BlackoutDatePayload>[]
+        }
+        delete: {
+          args: Prisma.BlackoutDateDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BlackoutDatePayload>
+        }
+        update: {
+          args: Prisma.BlackoutDateUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BlackoutDatePayload>
+        }
+        deleteMany: {
+          args: Prisma.BlackoutDateDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BlackoutDateUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BlackoutDateUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BlackoutDatePayload>[]
+        }
+        upsert: {
+          args: Prisma.BlackoutDateUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BlackoutDatePayload>
+        }
+        aggregate: {
+          args: Prisma.BlackoutDateAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBlackoutDate>
+        }
+        groupBy: {
+          args: Prisma.BlackoutDateGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BlackoutDateGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BlackoutDateCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BlackoutDateCountAggregateOutputType> | number
         }
       }
     }
@@ -1320,302 +1541,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    PricingTemplate: {
-      payload: Prisma.$PricingTemplatePayload<ExtArgs>
-      fields: Prisma.PricingTemplateFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.PricingTemplateFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingTemplatePayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.PricingTemplateFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingTemplatePayload>
-        }
-        findFirst: {
-          args: Prisma.PricingTemplateFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingTemplatePayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.PricingTemplateFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingTemplatePayload>
-        }
-        findMany: {
-          args: Prisma.PricingTemplateFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingTemplatePayload>[]
-        }
-        create: {
-          args: Prisma.PricingTemplateCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingTemplatePayload>
-        }
-        createMany: {
-          args: Prisma.PricingTemplateCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.PricingTemplateCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingTemplatePayload>[]
-        }
-        delete: {
-          args: Prisma.PricingTemplateDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingTemplatePayload>
-        }
-        update: {
-          args: Prisma.PricingTemplateUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingTemplatePayload>
-        }
-        deleteMany: {
-          args: Prisma.PricingTemplateDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.PricingTemplateUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.PricingTemplateUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingTemplatePayload>[]
-        }
-        upsert: {
-          args: Prisma.PricingTemplateUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingTemplatePayload>
-        }
-        aggregate: {
-          args: Prisma.PricingTemplateAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregatePricingTemplate>
-        }
-        groupBy: {
-          args: Prisma.PricingTemplateGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.PricingTemplateGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.PricingTemplateCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.PricingTemplateCountAggregateOutputType> | number
-        }
-      }
-    }
-    PricingConfig: {
-      payload: Prisma.$PricingConfigPayload<ExtArgs>
-      fields: Prisma.PricingConfigFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.PricingConfigFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingConfigPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.PricingConfigFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingConfigPayload>
-        }
-        findFirst: {
-          args: Prisma.PricingConfigFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingConfigPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.PricingConfigFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingConfigPayload>
-        }
-        findMany: {
-          args: Prisma.PricingConfigFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingConfigPayload>[]
-        }
-        create: {
-          args: Prisma.PricingConfigCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingConfigPayload>
-        }
-        createMany: {
-          args: Prisma.PricingConfigCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.PricingConfigCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingConfigPayload>[]
-        }
-        delete: {
-          args: Prisma.PricingConfigDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingConfigPayload>
-        }
-        update: {
-          args: Prisma.PricingConfigUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingConfigPayload>
-        }
-        deleteMany: {
-          args: Prisma.PricingConfigDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.PricingConfigUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.PricingConfigUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingConfigPayload>[]
-        }
-        upsert: {
-          args: Prisma.PricingConfigUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$PricingConfigPayload>
-        }
-        aggregate: {
-          args: Prisma.PricingConfigAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregatePricingConfig>
-        }
-        groupBy: {
-          args: Prisma.PricingConfigGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.PricingConfigGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.PricingConfigCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.PricingConfigCountAggregateOutputType> | number
-        }
-      }
-    }
-    Season: {
-      payload: Prisma.$SeasonPayload<ExtArgs>
-      fields: Prisma.SeasonFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.SeasonFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.SeasonFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonPayload>
-        }
-        findFirst: {
-          args: Prisma.SeasonFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.SeasonFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonPayload>
-        }
-        findMany: {
-          args: Prisma.SeasonFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonPayload>[]
-        }
-        create: {
-          args: Prisma.SeasonCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonPayload>
-        }
-        createMany: {
-          args: Prisma.SeasonCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.SeasonCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonPayload>[]
-        }
-        delete: {
-          args: Prisma.SeasonDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonPayload>
-        }
-        update: {
-          args: Prisma.SeasonUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonPayload>
-        }
-        deleteMany: {
-          args: Prisma.SeasonDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.SeasonUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.SeasonUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonPayload>[]
-        }
-        upsert: {
-          args: Prisma.SeasonUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$SeasonPayload>
-        }
-        aggregate: {
-          args: Prisma.SeasonAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateSeason>
-        }
-        groupBy: {
-          args: Prisma.SeasonGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.SeasonGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.SeasonCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.SeasonCountAggregateOutputType> | number
-        }
-      }
-    }
-    DateBlock: {
-      payload: Prisma.$DateBlockPayload<ExtArgs>
-      fields: Prisma.DateBlockFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.DateBlockFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DateBlockPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.DateBlockFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DateBlockPayload>
-        }
-        findFirst: {
-          args: Prisma.DateBlockFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DateBlockPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.DateBlockFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DateBlockPayload>
-        }
-        findMany: {
-          args: Prisma.DateBlockFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DateBlockPayload>[]
-        }
-        create: {
-          args: Prisma.DateBlockCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DateBlockPayload>
-        }
-        createMany: {
-          args: Prisma.DateBlockCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.DateBlockCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DateBlockPayload>[]
-        }
-        delete: {
-          args: Prisma.DateBlockDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DateBlockPayload>
-        }
-        update: {
-          args: Prisma.DateBlockUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DateBlockPayload>
-        }
-        deleteMany: {
-          args: Prisma.DateBlockDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.DateBlockUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.DateBlockUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DateBlockPayload>[]
-        }
-        upsert: {
-          args: Prisma.DateBlockUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DateBlockPayload>
-        }
-        aggregate: {
-          args: Prisma.DateBlockAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateDateBlock>
-        }
-        groupBy: {
-          args: Prisma.DateBlockGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.DateBlockGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.DateBlockCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.DateBlockCountAggregateOutputType> | number
-        }
-      }
-    }
   }
 } & {
   other: {
@@ -1660,6 +1585,7 @@ export const UserScalarFieldEnum = {
   email: 'email',
   passwordHash: 'passwordHash',
   name: 'name',
+  phone: 'phone',
   role: 'role',
   subscriptionTier: 'subscriptionTier',
   subscriptionExpiresAt: 'subscriptionExpiresAt',
@@ -1686,12 +1612,19 @@ export const LocationScalarFieldEnum = {
   name: 'name',
   description: 'description',
   address: 'address',
-  siteConfig: 'siteConfig',
-  maxDaysInAdvance: 'maxDaysInAdvance',
+  city: 'city',
+  phone: 'phone',
+  images: 'images',
+  isPublished: 'isPublished',
   timezone: 'timezone',
+  currency: 'currency',
   workStartHour: 'workStartHour',
   workEndHour: 'workEndHour',
-  constrainBuffersToWorkHours: 'constrainBuffersToWorkHours',
+  maxDaysInAdvance: 'maxDaysInAdvance',
+  allowManualBooking: 'allowManualBooking',
+  allowDeposit: 'allowDeposit',
+  depositPercent: 'depositPercent',
+  paymentMerchantToken: 'paymentMerchantToken',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1699,15 +1632,28 @@ export const LocationScalarFieldEnum = {
 export type LocationScalarFieldEnum = (typeof LocationScalarFieldEnum)[keyof typeof LocationScalarFieldEnum]
 
 
-export const LocationStaffScalarFieldEnum = {
+export const SharedAssetScalarFieldEnum = {
   id: 'id',
   locationId: 'locationId',
-  userId: 'userId',
-  role: 'role',
-  createdAt: 'createdAt'
+  name: 'name'
 } as const
 
-export type LocationStaffScalarFieldEnum = (typeof LocationStaffScalarFieldEnum)[keyof typeof LocationStaffScalarFieldEnum]
+export type SharedAssetScalarFieldEnum = (typeof SharedAssetScalarFieldEnum)[keyof typeof SharedAssetScalarFieldEnum]
+
+
+export const PricingTemplateScalarFieldEnum = {
+  id: 'id',
+  locationId: 'locationId',
+  name: 'name',
+  pricePerNight: 'pricePerNight',
+  weekendPrice: 'weekendPrice',
+  capacityIncluded: 'capacityIncluded',
+  extraGuestFee: 'extraGuestFee',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PricingTemplateScalarFieldEnum = (typeof PricingTemplateScalarFieldEnum)[keyof typeof PricingTemplateScalarFieldEnum]
 
 
 export const AccommodationScalarFieldEnum = {
@@ -1715,22 +1661,24 @@ export const AccommodationScalarFieldEnum = {
   locationId: 'locationId',
   name: 'name',
   description: 'description',
-  basePrice: 'basePrice',
+  images: 'images',
+  area: 'area',
+  bedrooms: 'bedrooms',
+  pricingTemplateId: 'pricingTemplateId',
+  pricePerNight: 'pricePerNight',
+  weekendPrice: 'weekendPrice',
   capacityIncluded: 'capacityIncluded',
   capacityMax: 'capacityMax',
   extraGuestFee: 'extraGuestFee',
-  area: 'area',
-  bedrooms: 'bedrooms',
-  minNights: 'minNights',
-  minNoticeHours: 'minNoticeHours',
+  sharedAssetId: 'sharedAssetId',
   checkInTime: 'checkInTime',
   checkOutTime: 'checkOutTime',
-  bufferAfterMinutes: 'bufferAfterMinutes',
+  cleaningBufferMin: 'cleaningBufferMin',
+  minNights: 'minNights',
+  minNoticeHours: 'minNoticeHours',
   isActive: 'isActive',
-  images: 'images',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  pricingTemplateId: 'pricingTemplateId'
+  updatedAt: 'updatedAt'
 } as const
 
 export type AccommodationScalarFieldEnum = (typeof AccommodationScalarFieldEnum)[keyof typeof AccommodationScalarFieldEnum]
@@ -1739,28 +1687,23 @@ export type AccommodationScalarFieldEnum = (typeof AccommodationScalarFieldEnum)
 export const ServiceScalarFieldEnum = {
   id: 'id',
   locationId: 'locationId',
-  type: 'type',
+  category: 'category',
   name: 'name',
   description: 'description',
-  basePrice: 'basePrice',
-  capacityIncluded: 'capacityIncluded',
-  capacityMax: 'capacityMax',
-  extraGuestFee: 'extraGuestFee',
-  durationMinutes: 'durationMinutes',
-  bufferBeforeMinutes: 'bufferBeforeMinutes',
-  bufferAfterMinutes: 'bufferAfterMinutes',
-  minNoticeHours: 'minNoticeHours',
-  minHours: 'minHours',
-  pricePerExtraHour: 'pricePerExtraHour',
-  optionMinSelect: 'optionMinSelect',
-  optionMaxSelect: 'optionMaxSelect',
-  isStandaloneAllowed: 'isStandaloneAllowed',
-  isActive: 'isActive',
   images: 'images',
-  category: 'category',
+  pricingTemplateId: 'pricingTemplateId',
+  basePrice: 'basePrice',
+  durationMinutes: 'durationMinutes',
+  pricePerExtraHour: 'pricePerExtraHour',
+  capacityMax: 'capacityMax',
+  sharedAssetId: 'sharedAssetId',
+  bufferBeforeMin: 'bufferBeforeMin',
+  bufferAfterMin: 'bufferAfterMin',
+  minNoticeHours: 'minNoticeHours',
+  isStandalone: 'isStandalone',
+  isActive: 'isActive',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  pricingTemplateId: 'pricingTemplateId'
+  updatedAt: 'updatedAt'
 } as const
 
 export type ServiceScalarFieldEnum = (typeof ServiceScalarFieldEnum)[keyof typeof ServiceScalarFieldEnum]
@@ -1770,11 +1713,9 @@ export const ServiceOptionScalarFieldEnum = {
   id: 'id',
   serviceId: 'serviceId',
   name: 'name',
-  description: 'description',
   price: 'price',
-  isActive: 'isActive',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  isRequired: 'isRequired',
+  isActive: 'isActive'
 } as const
 
 export type ServiceOptionScalarFieldEnum = (typeof ServiceOptionScalarFieldEnum)[keyof typeof ServiceOptionScalarFieldEnum]
@@ -1784,43 +1725,77 @@ export const AccommodationServiceScalarFieldEnum = {
   id: 'id',
   accommodationId: 'accommodationId',
   serviceId: 'serviceId',
-  overridePrice: 'overridePrice',
-  overrideDurationMinutes: 'overrideDurationMinutes',
-  isIncluded: 'isIncluded',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  specialPrice: 'specialPrice',
+  isFreeWithStay: 'isFreeWithStay',
+  isExclusiveToGuests: 'isExclusiveToGuests',
+  isUnlimitedTime: 'isUnlimitedTime',
+  createdAt: 'createdAt'
 } as const
 
 export type AccommodationServiceScalarFieldEnum = (typeof AccommodationServiceScalarFieldEnum)[keyof typeof AccommodationServiceScalarFieldEnum]
 
 
-export const BlockingRuleScalarFieldEnum = {
+export const SeasonalRateScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  templateId: 'templateId',
+  accommodationId: 'accommodationId',
+  serviceId: 'serviceId',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  pricePerNight: 'pricePerNight',
+  weekendPrice: 'weekendPrice',
+  minStayNights: 'minStayNights',
+  createdAt: 'createdAt'
+} as const
+
+export type SeasonalRateScalarFieldEnum = (typeof SeasonalRateScalarFieldEnum)[keyof typeof SeasonalRateScalarFieldEnum]
+
+
+export const DiscountRuleScalarFieldEnum = {
   id: 'id',
   locationId: 'locationId',
   name: 'name',
-  isBidirectional: 'isBidirectional',
-  accommodationAId: 'accommodationAId',
-  serviceAId: 'serviceAId',
-  accommodationBId: 'accommodationBId',
-  serviceBId: 'serviceBId',
-  scope: 'scope',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  type: 'type',
+  discountPercent: 'discountPercent',
+  thresholdValue: 'thresholdValue',
+  isActive: 'isActive'
 } as const
 
-export type BlockingRuleScalarFieldEnum = (typeof BlockingRuleScalarFieldEnum)[keyof typeof BlockingRuleScalarFieldEnum]
+export type DiscountRuleScalarFieldEnum = (typeof DiscountRuleScalarFieldEnum)[keyof typeof DiscountRuleScalarFieldEnum]
+
+
+export const BlackoutDateScalarFieldEnum = {
+  id: 'id',
+  locationId: 'locationId',
+  accommodationId: 'accommodationId',
+  serviceId: 'serviceId',
+  reason: 'reason',
+  startDate: 'startDate',
+  endDate: 'endDate'
+} as const
+
+export type BlackoutDateScalarFieldEnum = (typeof BlackoutDateScalarFieldEnum)[keyof typeof BlackoutDateScalarFieldEnum]
 
 
 export const OrderScalarFieldEnum = {
   id: 'id',
   locationId: 'locationId',
+  userId: 'userId',
   status: 'status',
+  paymentStatus: 'paymentStatus',
+  bookingType: 'bookingType',
+  paymentType: 'paymentType',
+  paymentProvider: 'paymentProvider',
   cartToken: 'cartToken',
   guestName: 'guestName',
   guestEmail: 'guestEmail',
   guestPhone: 'guestPhone',
   notes: 'notes',
   totalPrice: 'totalPrice',
+  depositAmount: 'depositAmount',
+  currency: 'currency',
+  expiresAt: 'expiresAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1833,9 +1808,9 @@ export const OrderItemScalarFieldEnum = {
   orderId: 'orderId',
   accommodationId: 'accommodationId',
   serviceId: 'serviceId',
+  sharedAssetId: 'sharedAssetId',
   parentItemId: 'parentItemId',
   price: 'price',
-  quantity: 'quantity',
   guestCount: 'guestCount',
   startTime: 'startTime',
   endTime: 'endTime',
@@ -1856,91 +1831,12 @@ export const OrderItemOptionScalarFieldEnum = {
 export type OrderItemOptionScalarFieldEnum = (typeof OrderItemOptionScalarFieldEnum)[keyof typeof OrderItemOptionScalarFieldEnum]
 
 
-export const PricingTemplateScalarFieldEnum = {
-  id: 'id',
-  locationId: 'locationId',
-  name: 'name',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type PricingTemplateScalarFieldEnum = (typeof PricingTemplateScalarFieldEnum)[keyof typeof PricingTemplateScalarFieldEnum]
-
-
-export const PricingConfigScalarFieldEnum = {
-  id: 'id',
-  templateId: 'templateId',
-  accommodationId: 'accommodationId',
-  serviceId: 'serviceId',
-  dayOfWeekAdjustments: 'dayOfWeekAdjustments',
-  losDiscounts: 'losDiscounts',
-  earlyBirdPercent: 'earlyBirdPercent',
-  earlyBirdDaysBefore: 'earlyBirdDaysBefore',
-  lastMinutePercent: 'lastMinutePercent',
-  lastMinuteDaysBefore: 'lastMinuteDaysBefore',
-  pricePerExtraHour: 'pricePerExtraHour',
-  minPrice: 'minPrice',
-  maxPrice: 'maxPrice',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type PricingConfigScalarFieldEnum = (typeof PricingConfigScalarFieldEnum)[keyof typeof PricingConfigScalarFieldEnum]
-
-
-export const SeasonScalarFieldEnum = {
-  id: 'id',
-  configId: 'configId',
-  name: 'name',
-  startMonth: 'startMonth',
-  startDay: 'startDay',
-  endMonth: 'endMonth',
-  endDay: 'endDay',
-  mode: 'mode',
-  price: 'price',
-  guestTable: 'guestTable',
-  pricePerExtraHour: 'pricePerExtraHour',
-  allowDiscounts: 'allowDiscounts',
-  priority: 'priority',
-  minStay: 'minStay',
-  isActive: 'isActive',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type SeasonScalarFieldEnum = (typeof SeasonScalarFieldEnum)[keyof typeof SeasonScalarFieldEnum]
-
-
-export const DateBlockScalarFieldEnum = {
-  id: 'id',
-  locationId: 'locationId',
-  scope: 'scope',
-  accommodationId: 'accommodationId',
-  serviceId: 'serviceId',
-  reason: 'reason',
-  startDate: 'startDate',
-  endDate: 'endDate',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type DateBlockScalarFieldEnum = (typeof DateBlockScalarFieldEnum)[keyof typeof DateBlockScalarFieldEnum]
-
-
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
-
-
-export const NullableJsonNullValueInput = {
-  DbNull: DbNull,
-  JsonNull: JsonNull
-} as const
-
-export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {
@@ -1957,15 +1853,6 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
-
-
-export const JsonNullValueFilter = {
-  DbNull: DbNull,
-  JsonNull: JsonNull,
-  AnyNull: AnyNull
-} as const
-
-export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 
@@ -2031,16 +1918,9 @@ export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
- * Reference to a field of type 'Json'
+ * Reference to a field of type 'Boolean'
  */
-export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-/**
- * Reference to a field of type 'QueryMode'
- */
-export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -2059,27 +1939,6 @@ export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
 
 
 /**
- * Reference to a field of type 'Boolean'
- */
-export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
-    
-
-
-/**
- * Reference to a field of type 'StaffRole'
- */
-export type EnumStaffRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StaffRole'>
-    
-
-
-/**
- * Reference to a field of type 'StaffRole[]'
- */
-export type ListEnumStaffRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StaffRole[]'>
-    
-
-
-/**
  * Reference to a field of type 'Decimal'
  */
 export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
@@ -2094,44 +1953,30 @@ export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMo
 
 
 /**
- * Reference to a field of type 'ResourceType'
+ * Reference to a field of type 'ServiceCategory'
  */
-export type EnumResourceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ResourceType'>
+export type EnumServiceCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ServiceCategory'>
     
 
 
 /**
- * Reference to a field of type 'ResourceType[]'
+ * Reference to a field of type 'ServiceCategory[]'
  */
-export type ListEnumResourceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ResourceType[]'>
+export type ListEnumServiceCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ServiceCategory[]'>
     
 
 
 /**
- * Reference to a field of type 'BlockingScope'
+ * Reference to a field of type 'DiscountType'
  */
-export type EnumBlockingScopeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BlockingScope'>
+export type EnumDiscountTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DiscountType'>
     
 
 
 /**
- * Reference to a field of type 'BlockingScope[]'
+ * Reference to a field of type 'DiscountType[]'
  */
-export type ListEnumBlockingScopeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BlockingScope[]'>
-    
-
-
-/**
- * Reference to a field of type 'OrderStatus'
- */
-export type EnumOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderStatus'>
-    
-
-
-/**
- * Reference to a field of type 'OrderStatus[]'
- */
-export type ListEnumOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderStatus[]'>
+export type ListEnumDiscountTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DiscountType[]'>
     
 
 
@@ -2150,30 +1995,58 @@ export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMode
 
 
 /**
- * Reference to a field of type 'SeasonMode'
+ * Reference to a field of type 'OrderStatus'
  */
-export type EnumSeasonModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SeasonMode'>
+export type EnumOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderStatus'>
     
 
 
 /**
- * Reference to a field of type 'SeasonMode[]'
+ * Reference to a field of type 'OrderStatus[]'
  */
-export type ListEnumSeasonModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SeasonMode[]'>
+export type ListEnumOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderStatus[]'>
     
 
 
 /**
- * Reference to a field of type 'DateBlockScope'
+ * Reference to a field of type 'PaymentStatus'
  */
-export type EnumDateBlockScopeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateBlockScope'>
+export type EnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentStatus'>
     
 
 
 /**
- * Reference to a field of type 'DateBlockScope[]'
+ * Reference to a field of type 'PaymentStatus[]'
  */
-export type ListEnumDateBlockScopeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateBlockScope[]'>
+export type ListEnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'BookingType'
+ */
+export type EnumBookingTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BookingType'>
+    
+
+
+/**
+ * Reference to a field of type 'BookingType[]'
+ */
+export type ListEnumBookingTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BookingType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PaymentType'
+ */
+export type EnumPaymentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentType'>
+    
+
+
+/**
+ * Reference to a field of type 'PaymentType[]'
+ */
+export type ListEnumPaymentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentType[]'>
     
 
 /**
@@ -2330,19 +2203,18 @@ export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   session?: Prisma.SessionOmit
   location?: Prisma.LocationOmit
-  locationStaff?: Prisma.LocationStaffOmit
+  sharedAsset?: Prisma.SharedAssetOmit
+  pricingTemplate?: Prisma.PricingTemplateOmit
   accommodation?: Prisma.AccommodationOmit
   service?: Prisma.ServiceOmit
   serviceOption?: Prisma.ServiceOptionOmit
   accommodationService?: Prisma.AccommodationServiceOmit
-  blockingRule?: Prisma.BlockingRuleOmit
+  seasonalRate?: Prisma.SeasonalRateOmit
+  discountRule?: Prisma.DiscountRuleOmit
+  blackoutDate?: Prisma.BlackoutDateOmit
   order?: Prisma.OrderOmit
   orderItem?: Prisma.OrderItemOmit
   orderItemOption?: Prisma.OrderItemOptionOmit
-  pricingTemplate?: Prisma.PricingTemplateOmit
-  pricingConfig?: Prisma.PricingConfigOmit
-  season?: Prisma.SeasonOmit
-  dateBlock?: Prisma.DateBlockOmit
 }
 
 /* Types for Logging */

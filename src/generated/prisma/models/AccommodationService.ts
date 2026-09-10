@@ -27,91 +27,87 @@ export type AggregateAccommodationService = {
 }
 
 export type AccommodationServiceAvgAggregateOutputType = {
-  overridePrice: runtime.Decimal | null
-  overrideDurationMinutes: number | null
+  specialPrice: runtime.Decimal | null
 }
 
 export type AccommodationServiceSumAggregateOutputType = {
-  overridePrice: runtime.Decimal | null
-  overrideDurationMinutes: number | null
+  specialPrice: runtime.Decimal | null
 }
 
 export type AccommodationServiceMinAggregateOutputType = {
   id: string | null
   accommodationId: string | null
   serviceId: string | null
-  overridePrice: runtime.Decimal | null
-  overrideDurationMinutes: number | null
-  isIncluded: boolean | null
+  specialPrice: runtime.Decimal | null
+  isFreeWithStay: boolean | null
+  isExclusiveToGuests: boolean | null
+  isUnlimitedTime: boolean | null
   createdAt: Date | null
-  updatedAt: Date | null
 }
 
 export type AccommodationServiceMaxAggregateOutputType = {
   id: string | null
   accommodationId: string | null
   serviceId: string | null
-  overridePrice: runtime.Decimal | null
-  overrideDurationMinutes: number | null
-  isIncluded: boolean | null
+  specialPrice: runtime.Decimal | null
+  isFreeWithStay: boolean | null
+  isExclusiveToGuests: boolean | null
+  isUnlimitedTime: boolean | null
   createdAt: Date | null
-  updatedAt: Date | null
 }
 
 export type AccommodationServiceCountAggregateOutputType = {
   id: number
   accommodationId: number
   serviceId: number
-  overridePrice: number
-  overrideDurationMinutes: number
-  isIncluded: number
+  specialPrice: number
+  isFreeWithStay: number
+  isExclusiveToGuests: number
+  isUnlimitedTime: number
   createdAt: number
-  updatedAt: number
   _all: number
 }
 
 
 export type AccommodationServiceAvgAggregateInputType = {
-  overridePrice?: true
-  overrideDurationMinutes?: true
+  specialPrice?: true
 }
 
 export type AccommodationServiceSumAggregateInputType = {
-  overridePrice?: true
-  overrideDurationMinutes?: true
+  specialPrice?: true
 }
 
 export type AccommodationServiceMinAggregateInputType = {
   id?: true
   accommodationId?: true
   serviceId?: true
-  overridePrice?: true
-  overrideDurationMinutes?: true
-  isIncluded?: true
+  specialPrice?: true
+  isFreeWithStay?: true
+  isExclusiveToGuests?: true
+  isUnlimitedTime?: true
   createdAt?: true
-  updatedAt?: true
 }
 
 export type AccommodationServiceMaxAggregateInputType = {
   id?: true
   accommodationId?: true
   serviceId?: true
-  overridePrice?: true
-  overrideDurationMinutes?: true
-  isIncluded?: true
+  specialPrice?: true
+  isFreeWithStay?: true
+  isExclusiveToGuests?: true
+  isUnlimitedTime?: true
   createdAt?: true
-  updatedAt?: true
 }
 
 export type AccommodationServiceCountAggregateInputType = {
   id?: true
   accommodationId?: true
   serviceId?: true
-  overridePrice?: true
-  overrideDurationMinutes?: true
-  isIncluded?: true
+  specialPrice?: true
+  isFreeWithStay?: true
+  isExclusiveToGuests?: true
+  isUnlimitedTime?: true
   createdAt?: true
-  updatedAt?: true
   _all?: true
 }
 
@@ -205,11 +201,11 @@ export type AccommodationServiceGroupByOutputType = {
   id: string
   accommodationId: string
   serviceId: string
-  overridePrice: runtime.Decimal | null
-  overrideDurationMinutes: number | null
-  isIncluded: boolean
+  specialPrice: runtime.Decimal | null
+  isFreeWithStay: boolean
+  isExclusiveToGuests: boolean
+  isUnlimitedTime: boolean
   createdAt: Date
-  updatedAt: Date
   _count: AccommodationServiceCountAggregateOutputType | null
   _avg: AccommodationServiceAvgAggregateOutputType | null
   _sum: AccommodationServiceSumAggregateOutputType | null
@@ -239,11 +235,11 @@ export type AccommodationServiceWhereInput = {
   id?: Prisma.StringFilter<"AccommodationService"> | string
   accommodationId?: Prisma.StringFilter<"AccommodationService"> | string
   serviceId?: Prisma.StringFilter<"AccommodationService"> | string
-  overridePrice?: Prisma.DecimalNullableFilter<"AccommodationService"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  overrideDurationMinutes?: Prisma.IntNullableFilter<"AccommodationService"> | number | null
-  isIncluded?: Prisma.BoolFilter<"AccommodationService"> | boolean
+  specialPrice?: Prisma.DecimalNullableFilter<"AccommodationService"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isFreeWithStay?: Prisma.BoolFilter<"AccommodationService"> | boolean
+  isExclusiveToGuests?: Prisma.BoolFilter<"AccommodationService"> | boolean
+  isUnlimitedTime?: Prisma.BoolFilter<"AccommodationService"> | boolean
   createdAt?: Prisma.DateTimeFilter<"AccommodationService"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"AccommodationService"> | Date | string
   accommodation?: Prisma.XOR<Prisma.AccommodationScalarRelationFilter, Prisma.AccommodationWhereInput>
   service?: Prisma.XOR<Prisma.ServiceScalarRelationFilter, Prisma.ServiceWhereInput>
 }
@@ -252,11 +248,11 @@ export type AccommodationServiceOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   accommodationId?: Prisma.SortOrder
   serviceId?: Prisma.SortOrder
-  overridePrice?: Prisma.SortOrderInput | Prisma.SortOrder
-  overrideDurationMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
-  isIncluded?: Prisma.SortOrder
+  specialPrice?: Prisma.SortOrderInput | Prisma.SortOrder
+  isFreeWithStay?: Prisma.SortOrder
+  isExclusiveToGuests?: Prisma.SortOrder
+  isUnlimitedTime?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
   accommodation?: Prisma.AccommodationOrderByWithRelationInput
   service?: Prisma.ServiceOrderByWithRelationInput
 }
@@ -269,11 +265,11 @@ export type AccommodationServiceWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.AccommodationServiceWhereInput | Prisma.AccommodationServiceWhereInput[]
   accommodationId?: Prisma.StringFilter<"AccommodationService"> | string
   serviceId?: Prisma.StringFilter<"AccommodationService"> | string
-  overridePrice?: Prisma.DecimalNullableFilter<"AccommodationService"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  overrideDurationMinutes?: Prisma.IntNullableFilter<"AccommodationService"> | number | null
-  isIncluded?: Prisma.BoolFilter<"AccommodationService"> | boolean
+  specialPrice?: Prisma.DecimalNullableFilter<"AccommodationService"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isFreeWithStay?: Prisma.BoolFilter<"AccommodationService"> | boolean
+  isExclusiveToGuests?: Prisma.BoolFilter<"AccommodationService"> | boolean
+  isUnlimitedTime?: Prisma.BoolFilter<"AccommodationService"> | boolean
   createdAt?: Prisma.DateTimeFilter<"AccommodationService"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"AccommodationService"> | Date | string
   accommodation?: Prisma.XOR<Prisma.AccommodationScalarRelationFilter, Prisma.AccommodationWhereInput>
   service?: Prisma.XOR<Prisma.ServiceScalarRelationFilter, Prisma.ServiceWhereInput>
 }, "id" | "accommodationId_serviceId">
@@ -282,11 +278,11 @@ export type AccommodationServiceOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   accommodationId?: Prisma.SortOrder
   serviceId?: Prisma.SortOrder
-  overridePrice?: Prisma.SortOrderInput | Prisma.SortOrder
-  overrideDurationMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
-  isIncluded?: Prisma.SortOrder
+  specialPrice?: Prisma.SortOrderInput | Prisma.SortOrder
+  isFreeWithStay?: Prisma.SortOrder
+  isExclusiveToGuests?: Prisma.SortOrder
+  isUnlimitedTime?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
   _count?: Prisma.AccommodationServiceCountOrderByAggregateInput
   _avg?: Prisma.AccommodationServiceAvgOrderByAggregateInput
   _max?: Prisma.AccommodationServiceMaxOrderByAggregateInput
@@ -301,86 +297,86 @@ export type AccommodationServiceScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"AccommodationService"> | string
   accommodationId?: Prisma.StringWithAggregatesFilter<"AccommodationService"> | string
   serviceId?: Prisma.StringWithAggregatesFilter<"AccommodationService"> | string
-  overridePrice?: Prisma.DecimalNullableWithAggregatesFilter<"AccommodationService"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  overrideDurationMinutes?: Prisma.IntNullableWithAggregatesFilter<"AccommodationService"> | number | null
-  isIncluded?: Prisma.BoolWithAggregatesFilter<"AccommodationService"> | boolean
+  specialPrice?: Prisma.DecimalNullableWithAggregatesFilter<"AccommodationService"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isFreeWithStay?: Prisma.BoolWithAggregatesFilter<"AccommodationService"> | boolean
+  isExclusiveToGuests?: Prisma.BoolWithAggregatesFilter<"AccommodationService"> | boolean
+  isUnlimitedTime?: Prisma.BoolWithAggregatesFilter<"AccommodationService"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"AccommodationService"> | Date | string
-  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"AccommodationService"> | Date | string
 }
 
 export type AccommodationServiceCreateInput = {
   id?: string
-  overridePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  overrideDurationMinutes?: number | null
-  isIncluded?: boolean
+  specialPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isFreeWithStay?: boolean
+  isExclusiveToGuests?: boolean
+  isUnlimitedTime?: boolean
   createdAt?: Date | string
-  updatedAt?: Date | string
-  accommodation: Prisma.AccommodationCreateNestedOneWithoutAccommodationServicesInput
-  service: Prisma.ServiceCreateNestedOneWithoutAccommodationServicesInput
+  accommodation: Prisma.AccommodationCreateNestedOneWithoutServicesInput
+  service: Prisma.ServiceCreateNestedOneWithoutAccommodationsInput
 }
 
 export type AccommodationServiceUncheckedCreateInput = {
   id?: string
   accommodationId: string
   serviceId: string
-  overridePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  overrideDurationMinutes?: number | null
-  isIncluded?: boolean
+  specialPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isFreeWithStay?: boolean
+  isExclusiveToGuests?: boolean
+  isUnlimitedTime?: boolean
   createdAt?: Date | string
-  updatedAt?: Date | string
 }
 
 export type AccommodationServiceUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  overridePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  overrideDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isIncluded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  specialPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isFreeWithStay?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isExclusiveToGuests?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isUnlimitedTime?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  accommodation?: Prisma.AccommodationUpdateOneRequiredWithoutAccommodationServicesNestedInput
-  service?: Prisma.ServiceUpdateOneRequiredWithoutAccommodationServicesNestedInput
+  accommodation?: Prisma.AccommodationUpdateOneRequiredWithoutServicesNestedInput
+  service?: Prisma.ServiceUpdateOneRequiredWithoutAccommodationsNestedInput
 }
 
 export type AccommodationServiceUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   accommodationId?: Prisma.StringFieldUpdateOperationsInput | string
   serviceId?: Prisma.StringFieldUpdateOperationsInput | string
-  overridePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  overrideDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isIncluded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  specialPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isFreeWithStay?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isExclusiveToGuests?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isUnlimitedTime?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AccommodationServiceCreateManyInput = {
   id?: string
   accommodationId: string
   serviceId: string
-  overridePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  overrideDurationMinutes?: number | null
-  isIncluded?: boolean
+  specialPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isFreeWithStay?: boolean
+  isExclusiveToGuests?: boolean
+  isUnlimitedTime?: boolean
   createdAt?: Date | string
-  updatedAt?: Date | string
 }
 
 export type AccommodationServiceUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  overridePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  overrideDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isIncluded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  specialPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isFreeWithStay?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isExclusiveToGuests?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isUnlimitedTime?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AccommodationServiceUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   accommodationId?: Prisma.StringFieldUpdateOperationsInput | string
   serviceId?: Prisma.StringFieldUpdateOperationsInput | string
-  overridePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  overrideDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isIncluded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  specialPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isFreeWithStay?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isExclusiveToGuests?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isUnlimitedTime?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AccommodationServiceListRelationFilter = {
@@ -402,43 +398,41 @@ export type AccommodationServiceCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   accommodationId?: Prisma.SortOrder
   serviceId?: Prisma.SortOrder
-  overridePrice?: Prisma.SortOrder
-  overrideDurationMinutes?: Prisma.SortOrder
-  isIncluded?: Prisma.SortOrder
+  specialPrice?: Prisma.SortOrder
+  isFreeWithStay?: Prisma.SortOrder
+  isExclusiveToGuests?: Prisma.SortOrder
+  isUnlimitedTime?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
 }
 
 export type AccommodationServiceAvgOrderByAggregateInput = {
-  overridePrice?: Prisma.SortOrder
-  overrideDurationMinutes?: Prisma.SortOrder
+  specialPrice?: Prisma.SortOrder
 }
 
 export type AccommodationServiceMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   accommodationId?: Prisma.SortOrder
   serviceId?: Prisma.SortOrder
-  overridePrice?: Prisma.SortOrder
-  overrideDurationMinutes?: Prisma.SortOrder
-  isIncluded?: Prisma.SortOrder
+  specialPrice?: Prisma.SortOrder
+  isFreeWithStay?: Prisma.SortOrder
+  isExclusiveToGuests?: Prisma.SortOrder
+  isUnlimitedTime?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
 }
 
 export type AccommodationServiceMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   accommodationId?: Prisma.SortOrder
   serviceId?: Prisma.SortOrder
-  overridePrice?: Prisma.SortOrder
-  overrideDurationMinutes?: Prisma.SortOrder
-  isIncluded?: Prisma.SortOrder
+  specialPrice?: Prisma.SortOrder
+  isFreeWithStay?: Prisma.SortOrder
+  isExclusiveToGuests?: Prisma.SortOrder
+  isUnlimitedTime?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
 }
 
 export type AccommodationServiceSumOrderByAggregateInput = {
-  overridePrice?: Prisma.SortOrder
-  overrideDurationMinutes?: Prisma.SortOrder
+  specialPrice?: Prisma.SortOrder
 }
 
 export type AccommodationServiceCreateNestedManyWithoutAccommodationInput = {
@@ -527,22 +521,22 @@ export type AccommodationServiceUncheckedUpdateManyWithoutServiceNestedInput = {
 
 export type AccommodationServiceCreateWithoutAccommodationInput = {
   id?: string
-  overridePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  overrideDurationMinutes?: number | null
-  isIncluded?: boolean
+  specialPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isFreeWithStay?: boolean
+  isExclusiveToGuests?: boolean
+  isUnlimitedTime?: boolean
   createdAt?: Date | string
-  updatedAt?: Date | string
-  service: Prisma.ServiceCreateNestedOneWithoutAccommodationServicesInput
+  service: Prisma.ServiceCreateNestedOneWithoutAccommodationsInput
 }
 
 export type AccommodationServiceUncheckedCreateWithoutAccommodationInput = {
   id?: string
   serviceId: string
-  overridePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  overrideDurationMinutes?: number | null
-  isIncluded?: boolean
+  specialPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isFreeWithStay?: boolean
+  isExclusiveToGuests?: boolean
+  isUnlimitedTime?: boolean
   createdAt?: Date | string
-  updatedAt?: Date | string
 }
 
 export type AccommodationServiceCreateOrConnectWithoutAccommodationInput = {
@@ -578,31 +572,31 @@ export type AccommodationServiceScalarWhereInput = {
   id?: Prisma.StringFilter<"AccommodationService"> | string
   accommodationId?: Prisma.StringFilter<"AccommodationService"> | string
   serviceId?: Prisma.StringFilter<"AccommodationService"> | string
-  overridePrice?: Prisma.DecimalNullableFilter<"AccommodationService"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  overrideDurationMinutes?: Prisma.IntNullableFilter<"AccommodationService"> | number | null
-  isIncluded?: Prisma.BoolFilter<"AccommodationService"> | boolean
+  specialPrice?: Prisma.DecimalNullableFilter<"AccommodationService"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isFreeWithStay?: Prisma.BoolFilter<"AccommodationService"> | boolean
+  isExclusiveToGuests?: Prisma.BoolFilter<"AccommodationService"> | boolean
+  isUnlimitedTime?: Prisma.BoolFilter<"AccommodationService"> | boolean
   createdAt?: Prisma.DateTimeFilter<"AccommodationService"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"AccommodationService"> | Date | string
 }
 
 export type AccommodationServiceCreateWithoutServiceInput = {
   id?: string
-  overridePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  overrideDurationMinutes?: number | null
-  isIncluded?: boolean
+  specialPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isFreeWithStay?: boolean
+  isExclusiveToGuests?: boolean
+  isUnlimitedTime?: boolean
   createdAt?: Date | string
-  updatedAt?: Date | string
-  accommodation: Prisma.AccommodationCreateNestedOneWithoutAccommodationServicesInput
+  accommodation: Prisma.AccommodationCreateNestedOneWithoutServicesInput
 }
 
 export type AccommodationServiceUncheckedCreateWithoutServiceInput = {
   id?: string
   accommodationId: string
-  overridePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  overrideDurationMinutes?: number | null
-  isIncluded?: boolean
+  specialPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isFreeWithStay?: boolean
+  isExclusiveToGuests?: boolean
+  isUnlimitedTime?: boolean
   createdAt?: Date | string
-  updatedAt?: Date | string
 }
 
 export type AccommodationServiceCreateOrConnectWithoutServiceInput = {
@@ -634,81 +628,81 @@ export type AccommodationServiceUpdateManyWithWhereWithoutServiceInput = {
 export type AccommodationServiceCreateManyAccommodationInput = {
   id?: string
   serviceId: string
-  overridePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  overrideDurationMinutes?: number | null
-  isIncluded?: boolean
+  specialPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isFreeWithStay?: boolean
+  isExclusiveToGuests?: boolean
+  isUnlimitedTime?: boolean
   createdAt?: Date | string
-  updatedAt?: Date | string
 }
 
 export type AccommodationServiceUpdateWithoutAccommodationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  overridePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  overrideDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isIncluded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  specialPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isFreeWithStay?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isExclusiveToGuests?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isUnlimitedTime?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  service?: Prisma.ServiceUpdateOneRequiredWithoutAccommodationServicesNestedInput
+  service?: Prisma.ServiceUpdateOneRequiredWithoutAccommodationsNestedInput
 }
 
 export type AccommodationServiceUncheckedUpdateWithoutAccommodationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   serviceId?: Prisma.StringFieldUpdateOperationsInput | string
-  overridePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  overrideDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isIncluded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  specialPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isFreeWithStay?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isExclusiveToGuests?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isUnlimitedTime?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AccommodationServiceUncheckedUpdateManyWithoutAccommodationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   serviceId?: Prisma.StringFieldUpdateOperationsInput | string
-  overridePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  overrideDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isIncluded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  specialPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isFreeWithStay?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isExclusiveToGuests?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isUnlimitedTime?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AccommodationServiceCreateManyServiceInput = {
   id?: string
   accommodationId: string
-  overridePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  overrideDurationMinutes?: number | null
-  isIncluded?: boolean
+  specialPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isFreeWithStay?: boolean
+  isExclusiveToGuests?: boolean
+  isUnlimitedTime?: boolean
   createdAt?: Date | string
-  updatedAt?: Date | string
 }
 
 export type AccommodationServiceUpdateWithoutServiceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  overridePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  overrideDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isIncluded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  specialPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isFreeWithStay?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isExclusiveToGuests?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isUnlimitedTime?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  accommodation?: Prisma.AccommodationUpdateOneRequiredWithoutAccommodationServicesNestedInput
+  accommodation?: Prisma.AccommodationUpdateOneRequiredWithoutServicesNestedInput
 }
 
 export type AccommodationServiceUncheckedUpdateWithoutServiceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   accommodationId?: Prisma.StringFieldUpdateOperationsInput | string
-  overridePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  overrideDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isIncluded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  specialPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isFreeWithStay?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isExclusiveToGuests?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isUnlimitedTime?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AccommodationServiceUncheckedUpdateManyWithoutServiceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   accommodationId?: Prisma.StringFieldUpdateOperationsInput | string
-  overridePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  overrideDurationMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isIncluded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  specialPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isFreeWithStay?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isExclusiveToGuests?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isUnlimitedTime?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -717,11 +711,11 @@ export type AccommodationServiceSelect<ExtArgs extends runtime.Types.Extensions.
   id?: boolean
   accommodationId?: boolean
   serviceId?: boolean
-  overridePrice?: boolean
-  overrideDurationMinutes?: boolean
-  isIncluded?: boolean
+  specialPrice?: boolean
+  isFreeWithStay?: boolean
+  isExclusiveToGuests?: boolean
+  isUnlimitedTime?: boolean
   createdAt?: boolean
-  updatedAt?: boolean
   accommodation?: boolean | Prisma.AccommodationDefaultArgs<ExtArgs>
   service?: boolean | Prisma.ServiceDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["accommodationService"]>
@@ -730,11 +724,11 @@ export type AccommodationServiceSelectCreateManyAndReturn<ExtArgs extends runtim
   id?: boolean
   accommodationId?: boolean
   serviceId?: boolean
-  overridePrice?: boolean
-  overrideDurationMinutes?: boolean
-  isIncluded?: boolean
+  specialPrice?: boolean
+  isFreeWithStay?: boolean
+  isExclusiveToGuests?: boolean
+  isUnlimitedTime?: boolean
   createdAt?: boolean
-  updatedAt?: boolean
   accommodation?: boolean | Prisma.AccommodationDefaultArgs<ExtArgs>
   service?: boolean | Prisma.ServiceDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["accommodationService"]>
@@ -743,11 +737,11 @@ export type AccommodationServiceSelectUpdateManyAndReturn<ExtArgs extends runtim
   id?: boolean
   accommodationId?: boolean
   serviceId?: boolean
-  overridePrice?: boolean
-  overrideDurationMinutes?: boolean
-  isIncluded?: boolean
+  specialPrice?: boolean
+  isFreeWithStay?: boolean
+  isExclusiveToGuests?: boolean
+  isUnlimitedTime?: boolean
   createdAt?: boolean
-  updatedAt?: boolean
   accommodation?: boolean | Prisma.AccommodationDefaultArgs<ExtArgs>
   service?: boolean | Prisma.ServiceDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["accommodationService"]>
@@ -756,14 +750,14 @@ export type AccommodationServiceSelectScalar = {
   id?: boolean
   accommodationId?: boolean
   serviceId?: boolean
-  overridePrice?: boolean
-  overrideDurationMinutes?: boolean
-  isIncluded?: boolean
+  specialPrice?: boolean
+  isFreeWithStay?: boolean
+  isExclusiveToGuests?: boolean
+  isUnlimitedTime?: boolean
   createdAt?: boolean
-  updatedAt?: boolean
 }
 
-export type AccommodationServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "accommodationId" | "serviceId" | "overridePrice" | "overrideDurationMinutes" | "isIncluded" | "createdAt" | "updatedAt", ExtArgs["result"]["accommodationService"]>
+export type AccommodationServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "accommodationId" | "serviceId" | "specialPrice" | "isFreeWithStay" | "isExclusiveToGuests" | "isUnlimitedTime" | "createdAt", ExtArgs["result"]["accommodationService"]>
 export type AccommodationServiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   accommodation?: boolean | Prisma.AccommodationDefaultArgs<ExtArgs>
   service?: boolean | Prisma.ServiceDefaultArgs<ExtArgs>
@@ -787,11 +781,11 @@ export type $AccommodationServicePayload<ExtArgs extends runtime.Types.Extension
     id: string
     accommodationId: string
     serviceId: string
-    overridePrice: runtime.Decimal | null
-    overrideDurationMinutes: number | null
-    isIncluded: boolean
+    specialPrice: runtime.Decimal | null
+    isFreeWithStay: boolean
+    isExclusiveToGuests: boolean
+    isUnlimitedTime: boolean
     createdAt: Date
-    updatedAt: Date
   }, ExtArgs["result"]["accommodationService"]>
   composites: {}
 }
@@ -1220,11 +1214,11 @@ export interface AccommodationServiceFieldRefs {
   readonly id: Prisma.FieldRef<"AccommodationService", 'String'>
   readonly accommodationId: Prisma.FieldRef<"AccommodationService", 'String'>
   readonly serviceId: Prisma.FieldRef<"AccommodationService", 'String'>
-  readonly overridePrice: Prisma.FieldRef<"AccommodationService", 'Decimal'>
-  readonly overrideDurationMinutes: Prisma.FieldRef<"AccommodationService", 'Int'>
-  readonly isIncluded: Prisma.FieldRef<"AccommodationService", 'Boolean'>
+  readonly specialPrice: Prisma.FieldRef<"AccommodationService", 'Decimal'>
+  readonly isFreeWithStay: Prisma.FieldRef<"AccommodationService", 'Boolean'>
+  readonly isExclusiveToGuests: Prisma.FieldRef<"AccommodationService", 'Boolean'>
+  readonly isUnlimitedTime: Prisma.FieldRef<"AccommodationService", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"AccommodationService", 'DateTime'>
-  readonly updatedAt: Prisma.FieldRef<"AccommodationService", 'DateTime'>
 }
     
 

@@ -20,14 +20,34 @@ export type PricingTemplateModel = runtime.Types.Result.DefaultSelection<Prisma.
 
 export type AggregatePricingTemplate = {
   _count: PricingTemplateCountAggregateOutputType | null
+  _avg: PricingTemplateAvgAggregateOutputType | null
+  _sum: PricingTemplateSumAggregateOutputType | null
   _min: PricingTemplateMinAggregateOutputType | null
   _max: PricingTemplateMaxAggregateOutputType | null
+}
+
+export type PricingTemplateAvgAggregateOutputType = {
+  pricePerNight: runtime.Decimal | null
+  weekendPrice: runtime.Decimal | null
+  capacityIncluded: number | null
+  extraGuestFee: runtime.Decimal | null
+}
+
+export type PricingTemplateSumAggregateOutputType = {
+  pricePerNight: runtime.Decimal | null
+  weekendPrice: runtime.Decimal | null
+  capacityIncluded: number | null
+  extraGuestFee: runtime.Decimal | null
 }
 
 export type PricingTemplateMinAggregateOutputType = {
   id: string | null
   locationId: string | null
   name: string | null
+  pricePerNight: runtime.Decimal | null
+  weekendPrice: runtime.Decimal | null
+  capacityIncluded: number | null
+  extraGuestFee: runtime.Decimal | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -36,6 +56,10 @@ export type PricingTemplateMaxAggregateOutputType = {
   id: string | null
   locationId: string | null
   name: string | null
+  pricePerNight: runtime.Decimal | null
+  weekendPrice: runtime.Decimal | null
+  capacityIncluded: number | null
+  extraGuestFee: runtime.Decimal | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -44,16 +68,38 @@ export type PricingTemplateCountAggregateOutputType = {
   id: number
   locationId: number
   name: number
+  pricePerNight: number
+  weekendPrice: number
+  capacityIncluded: number
+  extraGuestFee: number
   createdAt: number
   updatedAt: number
   _all: number
 }
 
 
+export type PricingTemplateAvgAggregateInputType = {
+  pricePerNight?: true
+  weekendPrice?: true
+  capacityIncluded?: true
+  extraGuestFee?: true
+}
+
+export type PricingTemplateSumAggregateInputType = {
+  pricePerNight?: true
+  weekendPrice?: true
+  capacityIncluded?: true
+  extraGuestFee?: true
+}
+
 export type PricingTemplateMinAggregateInputType = {
   id?: true
   locationId?: true
   name?: true
+  pricePerNight?: true
+  weekendPrice?: true
+  capacityIncluded?: true
+  extraGuestFee?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -62,6 +108,10 @@ export type PricingTemplateMaxAggregateInputType = {
   id?: true
   locationId?: true
   name?: true
+  pricePerNight?: true
+  weekendPrice?: true
+  capacityIncluded?: true
+  extraGuestFee?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -70,6 +120,10 @@ export type PricingTemplateCountAggregateInputType = {
   id?: true
   locationId?: true
   name?: true
+  pricePerNight?: true
+  weekendPrice?: true
+  capacityIncluded?: true
+  extraGuestFee?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -113,6 +167,18 @@ export type PricingTemplateAggregateArgs<ExtArgs extends runtime.Types.Extension
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: PricingTemplateAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: PricingTemplateSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: PricingTemplateMinAggregateInputType
@@ -143,6 +209,8 @@ export type PricingTemplateGroupByArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   _count?: PricingTemplateCountAggregateInputType | true
+  _avg?: PricingTemplateAvgAggregateInputType
+  _sum?: PricingTemplateSumAggregateInputType
   _min?: PricingTemplateMinAggregateInputType
   _max?: PricingTemplateMaxAggregateInputType
 }
@@ -151,9 +219,15 @@ export type PricingTemplateGroupByOutputType = {
   id: string
   locationId: string
   name: string
+  pricePerNight: runtime.Decimal
+  weekendPrice: runtime.Decimal | null
+  capacityIncluded: number
+  extraGuestFee: runtime.Decimal
   createdAt: Date
   updatedAt: Date
   _count: PricingTemplateCountAggregateOutputType | null
+  _avg: PricingTemplateAvgAggregateOutputType | null
+  _sum: PricingTemplateSumAggregateOutputType | null
   _min: PricingTemplateMinAggregateOutputType | null
   _max: PricingTemplateMaxAggregateOutputType | null
 }
@@ -180,24 +254,32 @@ export type PricingTemplateWhereInput = {
   id?: Prisma.StringFilter<"PricingTemplate"> | string
   locationId?: Prisma.StringFilter<"PricingTemplate"> | string
   name?: Prisma.StringFilter<"PricingTemplate"> | string
+  pricePerNight?: Prisma.DecimalFilter<"PricingTemplate"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  weekendPrice?: Prisma.DecimalNullableFilter<"PricingTemplate"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: Prisma.IntFilter<"PricingTemplate"> | number
+  extraGuestFee?: Prisma.DecimalFilter<"PricingTemplate"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"PricingTemplate"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PricingTemplate"> | Date | string
   location?: Prisma.XOR<Prisma.LocationScalarRelationFilter, Prisma.LocationWhereInput>
-  config?: Prisma.XOR<Prisma.PricingConfigNullableScalarRelationFilter, Prisma.PricingConfigWhereInput> | null
   accommodations?: Prisma.AccommodationListRelationFilter
   services?: Prisma.ServiceListRelationFilter
+  seasons?: Prisma.SeasonalRateListRelationFilter
 }
 
 export type PricingTemplateOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  pricePerNight?: Prisma.SortOrder
+  weekendPrice?: Prisma.SortOrderInput | Prisma.SortOrder
+  capacityIncluded?: Prisma.SortOrder
+  extraGuestFee?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   location?: Prisma.LocationOrderByWithRelationInput
-  config?: Prisma.PricingConfigOrderByWithRelationInput
   accommodations?: Prisma.AccommodationOrderByRelationAggregateInput
   services?: Prisma.ServiceOrderByRelationAggregateInput
+  seasons?: Prisma.SeasonalRateOrderByRelationAggregateInput
 }
 
 export type PricingTemplateWhereUniqueInput = Prisma.AtLeast<{
@@ -207,23 +289,33 @@ export type PricingTemplateWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.PricingTemplateWhereInput | Prisma.PricingTemplateWhereInput[]
   locationId?: Prisma.StringFilter<"PricingTemplate"> | string
   name?: Prisma.StringFilter<"PricingTemplate"> | string
+  pricePerNight?: Prisma.DecimalFilter<"PricingTemplate"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  weekendPrice?: Prisma.DecimalNullableFilter<"PricingTemplate"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: Prisma.IntFilter<"PricingTemplate"> | number
+  extraGuestFee?: Prisma.DecimalFilter<"PricingTemplate"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"PricingTemplate"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PricingTemplate"> | Date | string
   location?: Prisma.XOR<Prisma.LocationScalarRelationFilter, Prisma.LocationWhereInput>
-  config?: Prisma.XOR<Prisma.PricingConfigNullableScalarRelationFilter, Prisma.PricingConfigWhereInput> | null
   accommodations?: Prisma.AccommodationListRelationFilter
   services?: Prisma.ServiceListRelationFilter
+  seasons?: Prisma.SeasonalRateListRelationFilter
 }, "id">
 
 export type PricingTemplateOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  pricePerNight?: Prisma.SortOrder
+  weekendPrice?: Prisma.SortOrderInput | Prisma.SortOrder
+  capacityIncluded?: Prisma.SortOrder
+  extraGuestFee?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.PricingTemplateCountOrderByAggregateInput
+  _avg?: Prisma.PricingTemplateAvgOrderByAggregateInput
   _max?: Prisma.PricingTemplateMaxOrderByAggregateInput
   _min?: Prisma.PricingTemplateMinOrderByAggregateInput
+  _sum?: Prisma.PricingTemplateSumOrderByAggregateInput
 }
 
 export type PricingTemplateScalarWhereWithAggregatesInput = {
@@ -233,6 +325,10 @@ export type PricingTemplateScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"PricingTemplate"> | string
   locationId?: Prisma.StringWithAggregatesFilter<"PricingTemplate"> | string
   name?: Prisma.StringWithAggregatesFilter<"PricingTemplate"> | string
+  pricePerNight?: Prisma.DecimalWithAggregatesFilter<"PricingTemplate"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  weekendPrice?: Prisma.DecimalNullableWithAggregatesFilter<"PricingTemplate"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: Prisma.IntWithAggregatesFilter<"PricingTemplate"> | number
+  extraGuestFee?: Prisma.DecimalWithAggregatesFilter<"PricingTemplate"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PricingTemplate"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"PricingTemplate"> | Date | string
 }
@@ -240,51 +336,71 @@ export type PricingTemplateScalarWhereWithAggregatesInput = {
 export type PricingTemplateCreateInput = {
   id?: string
   name: string
+  pricePerNight: runtime.Decimal | runtime.DecimalJsLike | number | string
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
   location: Prisma.LocationCreateNestedOneWithoutPricingTemplatesInput
-  config?: Prisma.PricingConfigCreateNestedOneWithoutTemplateInput
   accommodations?: Prisma.AccommodationCreateNestedManyWithoutPricingTemplateInput
   services?: Prisma.ServiceCreateNestedManyWithoutPricingTemplateInput
+  seasons?: Prisma.SeasonalRateCreateNestedManyWithoutTemplateInput
 }
 
 export type PricingTemplateUncheckedCreateInput = {
   id?: string
   locationId: string
   name: string
+  pricePerNight: runtime.Decimal | runtime.DecimalJsLike | number | string
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
-  config?: Prisma.PricingConfigUncheckedCreateNestedOneWithoutTemplateInput
   accommodations?: Prisma.AccommodationUncheckedCreateNestedManyWithoutPricingTemplateInput
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutPricingTemplateInput
+  seasons?: Prisma.SeasonalRateUncheckedCreateNestedManyWithoutTemplateInput
 }
 
 export type PricingTemplateUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  pricePerNight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
+  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.LocationUpdateOneRequiredWithoutPricingTemplatesNestedInput
-  config?: Prisma.PricingConfigUpdateOneWithoutTemplateNestedInput
   accommodations?: Prisma.AccommodationUpdateManyWithoutPricingTemplateNestedInput
   services?: Prisma.ServiceUpdateManyWithoutPricingTemplateNestedInput
+  seasons?: Prisma.SeasonalRateUpdateManyWithoutTemplateNestedInput
 }
 
 export type PricingTemplateUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  pricePerNight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
+  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  config?: Prisma.PricingConfigUncheckedUpdateOneWithoutTemplateNestedInput
   accommodations?: Prisma.AccommodationUncheckedUpdateManyWithoutPricingTemplateNestedInput
   services?: Prisma.ServiceUncheckedUpdateManyWithoutPricingTemplateNestedInput
+  seasons?: Prisma.SeasonalRateUncheckedUpdateManyWithoutTemplateNestedInput
 }
 
 export type PricingTemplateCreateManyInput = {
   id?: string
   locationId: string
   name: string
+  pricePerNight: runtime.Decimal | runtime.DecimalJsLike | number | string
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -292,6 +408,10 @@ export type PricingTemplateCreateManyInput = {
 export type PricingTemplateUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  pricePerNight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
+  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -300,6 +420,10 @@ export type PricingTemplateUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  pricePerNight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
+  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -314,23 +438,33 @@ export type PricingTemplateOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type PricingTemplateNullableScalarRelationFilter = {
-  is?: Prisma.PricingTemplateWhereInput | null
-  isNot?: Prisma.PricingTemplateWhereInput | null
-}
-
 export type PricingTemplateCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  pricePerNight?: Prisma.SortOrder
+  weekendPrice?: Prisma.SortOrder
+  capacityIncluded?: Prisma.SortOrder
+  extraGuestFee?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type PricingTemplateAvgOrderByAggregateInput = {
+  pricePerNight?: Prisma.SortOrder
+  weekendPrice?: Prisma.SortOrder
+  capacityIncluded?: Prisma.SortOrder
+  extraGuestFee?: Prisma.SortOrder
 }
 
 export type PricingTemplateMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  pricePerNight?: Prisma.SortOrder
+  weekendPrice?: Prisma.SortOrder
+  capacityIncluded?: Prisma.SortOrder
+  extraGuestFee?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -339,8 +473,24 @@ export type PricingTemplateMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  pricePerNight?: Prisma.SortOrder
+  weekendPrice?: Prisma.SortOrder
+  capacityIncluded?: Prisma.SortOrder
+  extraGuestFee?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type PricingTemplateSumOrderByAggregateInput = {
+  pricePerNight?: Prisma.SortOrder
+  weekendPrice?: Prisma.SortOrder
+  capacityIncluded?: Prisma.SortOrder
+  extraGuestFee?: Prisma.SortOrder
+}
+
+export type PricingTemplateNullableScalarRelationFilter = {
+  is?: Prisma.PricingTemplateWhereInput | null
+  isNot?: Prisma.PricingTemplateWhereInput | null
 }
 
 export type PricingTemplateCreateNestedManyWithoutLocationInput = {
@@ -385,6 +535,22 @@ export type PricingTemplateUncheckedUpdateManyWithoutLocationNestedInput = {
   deleteMany?: Prisma.PricingTemplateScalarWhereInput | Prisma.PricingTemplateScalarWhereInput[]
 }
 
+export type DecimalFieldUpdateOperationsInput = {
+  set?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
+}
+
+export type NullableDecimalFieldUpdateOperationsInput = {
+  set?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
+}
+
 export type PricingTemplateCreateNestedOneWithoutAccommodationsInput = {
   create?: Prisma.XOR<Prisma.PricingTemplateCreateWithoutAccommodationsInput, Prisma.PricingTemplateUncheckedCreateWithoutAccommodationsInput>
   connectOrCreate?: Prisma.PricingTemplateCreateOrConnectWithoutAccommodationsInput
@@ -417,40 +583,48 @@ export type PricingTemplateUpdateOneWithoutServicesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PricingTemplateUpdateToOneWithWhereWithoutServicesInput, Prisma.PricingTemplateUpdateWithoutServicesInput>, Prisma.PricingTemplateUncheckedUpdateWithoutServicesInput>
 }
 
-export type PricingTemplateCreateNestedOneWithoutConfigInput = {
-  create?: Prisma.XOR<Prisma.PricingTemplateCreateWithoutConfigInput, Prisma.PricingTemplateUncheckedCreateWithoutConfigInput>
-  connectOrCreate?: Prisma.PricingTemplateCreateOrConnectWithoutConfigInput
+export type PricingTemplateCreateNestedOneWithoutSeasonsInput = {
+  create?: Prisma.XOR<Prisma.PricingTemplateCreateWithoutSeasonsInput, Prisma.PricingTemplateUncheckedCreateWithoutSeasonsInput>
+  connectOrCreate?: Prisma.PricingTemplateCreateOrConnectWithoutSeasonsInput
   connect?: Prisma.PricingTemplateWhereUniqueInput
 }
 
-export type PricingTemplateUpdateOneWithoutConfigNestedInput = {
-  create?: Prisma.XOR<Prisma.PricingTemplateCreateWithoutConfigInput, Prisma.PricingTemplateUncheckedCreateWithoutConfigInput>
-  connectOrCreate?: Prisma.PricingTemplateCreateOrConnectWithoutConfigInput
-  upsert?: Prisma.PricingTemplateUpsertWithoutConfigInput
+export type PricingTemplateUpdateOneWithoutSeasonsNestedInput = {
+  create?: Prisma.XOR<Prisma.PricingTemplateCreateWithoutSeasonsInput, Prisma.PricingTemplateUncheckedCreateWithoutSeasonsInput>
+  connectOrCreate?: Prisma.PricingTemplateCreateOrConnectWithoutSeasonsInput
+  upsert?: Prisma.PricingTemplateUpsertWithoutSeasonsInput
   disconnect?: Prisma.PricingTemplateWhereInput | boolean
   delete?: Prisma.PricingTemplateWhereInput | boolean
   connect?: Prisma.PricingTemplateWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.PricingTemplateUpdateToOneWithWhereWithoutConfigInput, Prisma.PricingTemplateUpdateWithoutConfigInput>, Prisma.PricingTemplateUncheckedUpdateWithoutConfigInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PricingTemplateUpdateToOneWithWhereWithoutSeasonsInput, Prisma.PricingTemplateUpdateWithoutSeasonsInput>, Prisma.PricingTemplateUncheckedUpdateWithoutSeasonsInput>
 }
 
 export type PricingTemplateCreateWithoutLocationInput = {
   id?: string
   name: string
+  pricePerNight: runtime.Decimal | runtime.DecimalJsLike | number | string
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
-  config?: Prisma.PricingConfigCreateNestedOneWithoutTemplateInput
   accommodations?: Prisma.AccommodationCreateNestedManyWithoutPricingTemplateInput
   services?: Prisma.ServiceCreateNestedManyWithoutPricingTemplateInput
+  seasons?: Prisma.SeasonalRateCreateNestedManyWithoutTemplateInput
 }
 
 export type PricingTemplateUncheckedCreateWithoutLocationInput = {
   id?: string
   name: string
+  pricePerNight: runtime.Decimal | runtime.DecimalJsLike | number | string
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
-  config?: Prisma.PricingConfigUncheckedCreateNestedOneWithoutTemplateInput
   accommodations?: Prisma.AccommodationUncheckedCreateNestedManyWithoutPricingTemplateInput
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutPricingTemplateInput
+  seasons?: Prisma.SeasonalRateUncheckedCreateNestedManyWithoutTemplateInput
 }
 
 export type PricingTemplateCreateOrConnectWithoutLocationInput = {
@@ -486,6 +660,10 @@ export type PricingTemplateScalarWhereInput = {
   id?: Prisma.StringFilter<"PricingTemplate"> | string
   locationId?: Prisma.StringFilter<"PricingTemplate"> | string
   name?: Prisma.StringFilter<"PricingTemplate"> | string
+  pricePerNight?: Prisma.DecimalFilter<"PricingTemplate"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  weekendPrice?: Prisma.DecimalNullableFilter<"PricingTemplate"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: Prisma.IntFilter<"PricingTemplate"> | number
+  extraGuestFee?: Prisma.DecimalFilter<"PricingTemplate"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"PricingTemplate"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PricingTemplate"> | Date | string
 }
@@ -493,21 +671,29 @@ export type PricingTemplateScalarWhereInput = {
 export type PricingTemplateCreateWithoutAccommodationsInput = {
   id?: string
   name: string
+  pricePerNight: runtime.Decimal | runtime.DecimalJsLike | number | string
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
   location: Prisma.LocationCreateNestedOneWithoutPricingTemplatesInput
-  config?: Prisma.PricingConfigCreateNestedOneWithoutTemplateInput
   services?: Prisma.ServiceCreateNestedManyWithoutPricingTemplateInput
+  seasons?: Prisma.SeasonalRateCreateNestedManyWithoutTemplateInput
 }
 
 export type PricingTemplateUncheckedCreateWithoutAccommodationsInput = {
   id?: string
   locationId: string
   name: string
+  pricePerNight: runtime.Decimal | runtime.DecimalJsLike | number | string
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
-  config?: Prisma.PricingConfigUncheckedCreateNestedOneWithoutTemplateInput
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutPricingTemplateInput
+  seasons?: Prisma.SeasonalRateUncheckedCreateNestedManyWithoutTemplateInput
 }
 
 export type PricingTemplateCreateOrConnectWithoutAccommodationsInput = {
@@ -529,41 +715,57 @@ export type PricingTemplateUpdateToOneWithWhereWithoutAccommodationsInput = {
 export type PricingTemplateUpdateWithoutAccommodationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  pricePerNight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
+  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.LocationUpdateOneRequiredWithoutPricingTemplatesNestedInput
-  config?: Prisma.PricingConfigUpdateOneWithoutTemplateNestedInput
   services?: Prisma.ServiceUpdateManyWithoutPricingTemplateNestedInput
+  seasons?: Prisma.SeasonalRateUpdateManyWithoutTemplateNestedInput
 }
 
 export type PricingTemplateUncheckedUpdateWithoutAccommodationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  pricePerNight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
+  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  config?: Prisma.PricingConfigUncheckedUpdateOneWithoutTemplateNestedInput
   services?: Prisma.ServiceUncheckedUpdateManyWithoutPricingTemplateNestedInput
+  seasons?: Prisma.SeasonalRateUncheckedUpdateManyWithoutTemplateNestedInput
 }
 
 export type PricingTemplateCreateWithoutServicesInput = {
   id?: string
   name: string
+  pricePerNight: runtime.Decimal | runtime.DecimalJsLike | number | string
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
   location: Prisma.LocationCreateNestedOneWithoutPricingTemplatesInput
-  config?: Prisma.PricingConfigCreateNestedOneWithoutTemplateInput
   accommodations?: Prisma.AccommodationCreateNestedManyWithoutPricingTemplateInput
+  seasons?: Prisma.SeasonalRateCreateNestedManyWithoutTemplateInput
 }
 
 export type PricingTemplateUncheckedCreateWithoutServicesInput = {
   id?: string
   locationId: string
   name: string
+  pricePerNight: runtime.Decimal | runtime.DecimalJsLike | number | string
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
-  config?: Prisma.PricingConfigUncheckedCreateNestedOneWithoutTemplateInput
   accommodations?: Prisma.AccommodationUncheckedCreateNestedManyWithoutPricingTemplateInput
+  seasons?: Prisma.SeasonalRateUncheckedCreateNestedManyWithoutTemplateInput
 }
 
 export type PricingTemplateCreateOrConnectWithoutServicesInput = {
@@ -585,26 +787,38 @@ export type PricingTemplateUpdateToOneWithWhereWithoutServicesInput = {
 export type PricingTemplateUpdateWithoutServicesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  pricePerNight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
+  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.LocationUpdateOneRequiredWithoutPricingTemplatesNestedInput
-  config?: Prisma.PricingConfigUpdateOneWithoutTemplateNestedInput
   accommodations?: Prisma.AccommodationUpdateManyWithoutPricingTemplateNestedInput
+  seasons?: Prisma.SeasonalRateUpdateManyWithoutTemplateNestedInput
 }
 
 export type PricingTemplateUncheckedUpdateWithoutServicesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  pricePerNight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
+  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  config?: Prisma.PricingConfigUncheckedUpdateOneWithoutTemplateNestedInput
   accommodations?: Prisma.AccommodationUncheckedUpdateManyWithoutPricingTemplateNestedInput
+  seasons?: Prisma.SeasonalRateUncheckedUpdateManyWithoutTemplateNestedInput
 }
 
-export type PricingTemplateCreateWithoutConfigInput = {
+export type PricingTemplateCreateWithoutSeasonsInput = {
   id?: string
   name: string
+  pricePerNight: runtime.Decimal | runtime.DecimalJsLike | number | string
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
   location: Prisma.LocationCreateNestedOneWithoutPricingTemplatesInput
@@ -612,35 +826,43 @@ export type PricingTemplateCreateWithoutConfigInput = {
   services?: Prisma.ServiceCreateNestedManyWithoutPricingTemplateInput
 }
 
-export type PricingTemplateUncheckedCreateWithoutConfigInput = {
+export type PricingTemplateUncheckedCreateWithoutSeasonsInput = {
   id?: string
   locationId: string
   name: string
+  pricePerNight: runtime.Decimal | runtime.DecimalJsLike | number | string
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
   accommodations?: Prisma.AccommodationUncheckedCreateNestedManyWithoutPricingTemplateInput
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutPricingTemplateInput
 }
 
-export type PricingTemplateCreateOrConnectWithoutConfigInput = {
+export type PricingTemplateCreateOrConnectWithoutSeasonsInput = {
   where: Prisma.PricingTemplateWhereUniqueInput
-  create: Prisma.XOR<Prisma.PricingTemplateCreateWithoutConfigInput, Prisma.PricingTemplateUncheckedCreateWithoutConfigInput>
+  create: Prisma.XOR<Prisma.PricingTemplateCreateWithoutSeasonsInput, Prisma.PricingTemplateUncheckedCreateWithoutSeasonsInput>
 }
 
-export type PricingTemplateUpsertWithoutConfigInput = {
-  update: Prisma.XOR<Prisma.PricingTemplateUpdateWithoutConfigInput, Prisma.PricingTemplateUncheckedUpdateWithoutConfigInput>
-  create: Prisma.XOR<Prisma.PricingTemplateCreateWithoutConfigInput, Prisma.PricingTemplateUncheckedCreateWithoutConfigInput>
+export type PricingTemplateUpsertWithoutSeasonsInput = {
+  update: Prisma.XOR<Prisma.PricingTemplateUpdateWithoutSeasonsInput, Prisma.PricingTemplateUncheckedUpdateWithoutSeasonsInput>
+  create: Prisma.XOR<Prisma.PricingTemplateCreateWithoutSeasonsInput, Prisma.PricingTemplateUncheckedCreateWithoutSeasonsInput>
   where?: Prisma.PricingTemplateWhereInput
 }
 
-export type PricingTemplateUpdateToOneWithWhereWithoutConfigInput = {
+export type PricingTemplateUpdateToOneWithWhereWithoutSeasonsInput = {
   where?: Prisma.PricingTemplateWhereInput
-  data: Prisma.XOR<Prisma.PricingTemplateUpdateWithoutConfigInput, Prisma.PricingTemplateUncheckedUpdateWithoutConfigInput>
+  data: Prisma.XOR<Prisma.PricingTemplateUpdateWithoutSeasonsInput, Prisma.PricingTemplateUncheckedUpdateWithoutSeasonsInput>
 }
 
-export type PricingTemplateUpdateWithoutConfigInput = {
+export type PricingTemplateUpdateWithoutSeasonsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  pricePerNight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
+  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.LocationUpdateOneRequiredWithoutPricingTemplatesNestedInput
@@ -648,10 +870,14 @@ export type PricingTemplateUpdateWithoutConfigInput = {
   services?: Prisma.ServiceUpdateManyWithoutPricingTemplateNestedInput
 }
 
-export type PricingTemplateUncheckedUpdateWithoutConfigInput = {
+export type PricingTemplateUncheckedUpdateWithoutSeasonsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  pricePerNight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
+  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accommodations?: Prisma.AccommodationUncheckedUpdateManyWithoutPricingTemplateNestedInput
@@ -661,6 +887,10 @@ export type PricingTemplateUncheckedUpdateWithoutConfigInput = {
 export type PricingTemplateCreateManyLocationInput = {
   id?: string
   name: string
+  pricePerNight: runtime.Decimal | runtime.DecimalJsLike | number | string
+  weekendPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: number
+  extraGuestFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -668,26 +898,38 @@ export type PricingTemplateCreateManyLocationInput = {
 export type PricingTemplateUpdateWithoutLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  pricePerNight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
+  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  config?: Prisma.PricingConfigUpdateOneWithoutTemplateNestedInput
   accommodations?: Prisma.AccommodationUpdateManyWithoutPricingTemplateNestedInput
   services?: Prisma.ServiceUpdateManyWithoutPricingTemplateNestedInput
+  seasons?: Prisma.SeasonalRateUpdateManyWithoutTemplateNestedInput
 }
 
 export type PricingTemplateUncheckedUpdateWithoutLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  pricePerNight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
+  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  config?: Prisma.PricingConfigUncheckedUpdateOneWithoutTemplateNestedInput
   accommodations?: Prisma.AccommodationUncheckedUpdateManyWithoutPricingTemplateNestedInput
   services?: Prisma.ServiceUncheckedUpdateManyWithoutPricingTemplateNestedInput
+  seasons?: Prisma.SeasonalRateUncheckedUpdateManyWithoutTemplateNestedInput
 }
 
 export type PricingTemplateUncheckedUpdateManyWithoutLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  pricePerNight?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  weekendPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  capacityIncluded?: Prisma.IntFieldUpdateOperationsInput | number
+  extraGuestFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -700,11 +942,13 @@ export type PricingTemplateUncheckedUpdateManyWithoutLocationInput = {
 export type PricingTemplateCountOutputType = {
   accommodations: number
   services: number
+  seasons: number
 }
 
 export type PricingTemplateCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   accommodations?: boolean | PricingTemplateCountOutputTypeCountAccommodationsArgs
   services?: boolean | PricingTemplateCountOutputTypeCountServicesArgs
+  seasons?: boolean | PricingTemplateCountOutputTypeCountSeasonsArgs
 }
 
 /**
@@ -731,17 +975,28 @@ export type PricingTemplateCountOutputTypeCountServicesArgs<ExtArgs extends runt
   where?: Prisma.ServiceWhereInput
 }
 
+/**
+ * PricingTemplateCountOutputType without action
+ */
+export type PricingTemplateCountOutputTypeCountSeasonsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SeasonalRateWhereInput
+}
+
 
 export type PricingTemplateSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   locationId?: boolean
   name?: boolean
+  pricePerNight?: boolean
+  weekendPrice?: boolean
+  capacityIncluded?: boolean
+  extraGuestFee?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-  config?: boolean | Prisma.PricingTemplate$configArgs<ExtArgs>
   accommodations?: boolean | Prisma.PricingTemplate$accommodationsArgs<ExtArgs>
   services?: boolean | Prisma.PricingTemplate$servicesArgs<ExtArgs>
+  seasons?: boolean | Prisma.PricingTemplate$seasonsArgs<ExtArgs>
   _count?: boolean | Prisma.PricingTemplateCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["pricingTemplate"]>
 
@@ -749,6 +1004,10 @@ export type PricingTemplateSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   id?: boolean
   locationId?: boolean
   name?: boolean
+  pricePerNight?: boolean
+  weekendPrice?: boolean
+  capacityIncluded?: boolean
+  extraGuestFee?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
@@ -758,6 +1017,10 @@ export type PricingTemplateSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   id?: boolean
   locationId?: boolean
   name?: boolean
+  pricePerNight?: boolean
+  weekendPrice?: boolean
+  capacityIncluded?: boolean
+  extraGuestFee?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
@@ -767,16 +1030,20 @@ export type PricingTemplateSelectScalar = {
   id?: boolean
   locationId?: boolean
   name?: boolean
+  pricePerNight?: boolean
+  weekendPrice?: boolean
+  capacityIncluded?: boolean
+  extraGuestFee?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type PricingTemplateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "locationId" | "name" | "createdAt" | "updatedAt", ExtArgs["result"]["pricingTemplate"]>
+export type PricingTemplateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "locationId" | "name" | "pricePerNight" | "weekendPrice" | "capacityIncluded" | "extraGuestFee" | "createdAt" | "updatedAt", ExtArgs["result"]["pricingTemplate"]>
 export type PricingTemplateInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
-  config?: boolean | Prisma.PricingTemplate$configArgs<ExtArgs>
   accommodations?: boolean | Prisma.PricingTemplate$accommodationsArgs<ExtArgs>
   services?: boolean | Prisma.PricingTemplate$servicesArgs<ExtArgs>
+  seasons?: boolean | Prisma.PricingTemplate$seasonsArgs<ExtArgs>
   _count?: boolean | Prisma.PricingTemplateCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PricingTemplateIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -790,14 +1057,18 @@ export type $PricingTemplatePayload<ExtArgs extends runtime.Types.Extensions.Int
   name: "PricingTemplate"
   objects: {
     location: Prisma.$LocationPayload<ExtArgs>
-    config: Prisma.$PricingConfigPayload<ExtArgs> | null
     accommodations: Prisma.$AccommodationPayload<ExtArgs>[]
     services: Prisma.$ServicePayload<ExtArgs>[]
+    seasons: Prisma.$SeasonalRatePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     locationId: string
     name: string
+    pricePerNight: runtime.Decimal
+    weekendPrice: runtime.Decimal | null
+    capacityIncluded: number
+    extraGuestFee: runtime.Decimal
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["pricingTemplate"]>
@@ -1195,9 +1466,9 @@ readonly fields: PricingTemplateFieldRefs;
 export interface Prisma__PricingTemplateClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   location<T extends Prisma.LocationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LocationDefaultArgs<ExtArgs>>): Prisma.Prisma__LocationClient<runtime.Types.Result.GetResult<Prisma.$LocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  config<T extends Prisma.PricingTemplate$configArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PricingTemplate$configArgs<ExtArgs>>): Prisma.Prisma__PricingConfigClient<runtime.Types.Result.GetResult<Prisma.$PricingConfigPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   accommodations<T extends Prisma.PricingTemplate$accommodationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PricingTemplate$accommodationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccommodationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   services<T extends Prisma.PricingTemplate$servicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PricingTemplate$servicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ServicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  seasons<T extends Prisma.PricingTemplate$seasonsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PricingTemplate$seasonsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SeasonalRatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1230,6 +1501,10 @@ export interface PricingTemplateFieldRefs {
   readonly id: Prisma.FieldRef<"PricingTemplate", 'String'>
   readonly locationId: Prisma.FieldRef<"PricingTemplate", 'String'>
   readonly name: Prisma.FieldRef<"PricingTemplate", 'String'>
+  readonly pricePerNight: Prisma.FieldRef<"PricingTemplate", 'Decimal'>
+  readonly weekendPrice: Prisma.FieldRef<"PricingTemplate", 'Decimal'>
+  readonly capacityIncluded: Prisma.FieldRef<"PricingTemplate", 'Int'>
+  readonly extraGuestFee: Prisma.FieldRef<"PricingTemplate", 'Decimal'>
   readonly createdAt: Prisma.FieldRef<"PricingTemplate", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"PricingTemplate", 'DateTime'>
 }
@@ -1633,25 +1908,6 @@ export type PricingTemplateDeleteManyArgs<ExtArgs extends runtime.Types.Extensio
 }
 
 /**
- * PricingTemplate.config
- */
-export type PricingTemplate$configArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PricingConfig
-   */
-  select?: Prisma.PricingConfigSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the PricingConfig
-   */
-  omit?: Prisma.PricingConfigOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PricingConfigInclude<ExtArgs> | null
-  where?: Prisma.PricingConfigWhereInput
-}
-
-/**
  * PricingTemplate.accommodations
  */
 export type PricingTemplate$accommodationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1697,6 +1953,30 @@ export type PricingTemplate$servicesArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.ServiceScalarFieldEnum | Prisma.ServiceScalarFieldEnum[]
+}
+
+/**
+ * PricingTemplate.seasons
+ */
+export type PricingTemplate$seasonsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SeasonalRate
+   */
+  select?: Prisma.SeasonalRateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SeasonalRate
+   */
+  omit?: Prisma.SeasonalRateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SeasonalRateInclude<ExtArgs> | null
+  where?: Prisma.SeasonalRateWhereInput
+  orderBy?: Prisma.SeasonalRateOrderByWithRelationInput | Prisma.SeasonalRateOrderByWithRelationInput[]
+  cursor?: Prisma.SeasonalRateWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SeasonalRateScalarFieldEnum | Prisma.SeasonalRateScalarFieldEnum[]
 }
 
 /**

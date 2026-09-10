@@ -2,7 +2,7 @@
 
 > **Мета документа**: Покроковий, структурований інженерний план для побудови надійного production-ready SaaS бекенду для онлайн-бронювання глемпінгів та погодинних послуг на базі фреймворку **NestJS**, **Prisma ORM**, **PostgreSQL** та **TypeScript**.
 >
-> Цей план спроєктовано як навчальний гайд: кожен крок детально розкриває ключові концепції NestJS (Modules, Dependency Injection, Controllers, Providers, DTO, Pipes, Guards, Interceptors, Filters, Transactions, Scheduling, Swagger), логіку ціноутворення, розрахунку доступності та запобігання конфліктам ресурсів.
+> Цей план спроєктовано як навчальний гайд: кожен крок детально розкриває ключові концепції NestJS (Modules, Dependency Injection, Controllers, Providers, DTO, Pipes, Guards, Interceptors, Filters, Transactions, Scheduling, WebSockets, Swagger), логіку ціноутворення, розрахунку доступності, живого блокування слотів та запобігання конфліктам ресурсів.
 
 ---
 
@@ -18,29 +18,34 @@
    - [Фаза 3: B2B Адмін-модулі управління ресурсами](#фаза-3-b2b-адмін-модулі-управління-ресурсами)
    - [Фаза 4: Двигун тарифних планів та ціноутворення (Pricing Engine)](#фаза-4-двигун-тарифних-планів-та-ціноутворення-pricing-engine)
    - [Фаза 5: Двигун розрахунку доступності та календарів (Availability Engine)](#фаза-5-двигун-розрахунку-доступності-та-календарів-availability-engine)
-   - [Фаза 6: Кошик та ACID-чекаут із захистом від Race Conditions](#фаза-6-кошик-та-acid-чекаут-із-захистом-від-race-conditions)
-   - [Фаза 7: Модуль оплат, Вебхуки та Життєвий цикл замовлення](#фаза-7-модуль-оплат-вебхуки-та-життєвий-цикл-замовлення)
-   - [Фаза 8: Фонові процеси та Cron (TTL очистка слотів)](#фаза-8-фонові-процеси-та-cron-ttl-очистка-слотів)
-   - [Фаза 9: Публічний каталог та клієнтське API](#фаза-9-публічний-каталог-та-клієнтське-api)
-   - [Фаза 10: Тестування (Unit + E2E), Swagger та Docker](#фаза-10-тестування-unit--e2e-swagger-та-docker)
+   - [Фаза 6: Завантаження медіа (Cloudinary Uploads)](#фаза-6-завантаження-медіа-cloudinary-uploads)
+   - [Фаза 7: WebSockets & Живе блокування слотів (Real-Time Availability)](#фаза-7-websockets--живе-блокування-слотів-real-time-availability)
+   - [Фаза 8: Кошик та Гнучкий Чекаут (Guest Checkout: Ручне підтвердження або Онлайн-оплата)](#фаза-8-кошик-та-гнучкий-чекаут)
+   - [Фаза 9: Модуль оплат, Вебхуки та Життєвий цикл замовлення](#фаза-9-модуль-оплат-вебхуки-та-життєвий-цикл-замовлення)
+   - [Фаза 10: Фонові процеси та Cron (TTL очистка слотів)](#фаза-10-фонові-процеси-та-cron-ttl-очистка-слотів)
+   - [Фаза 11: Модуль сповіщень (Resend Email)](#фаза-11-модуль-сповіщень-resend-email)
+   - [Фаза 12: Публічний каталог та клієнтське API](#фаза-12-публічний-каталог-та-клієнтське-api)
+   - [Фаза 13: Тестування (Unit + E2E), Swagger та Docker](#фаза-13-тестування-unit--e2e-swagger-та-docker)
 5. [Критичні нюанси та вирішення підводних каменів](#5-критичні-нюанси-та-вирішення-підводних-каменів)
 
 ---
 
 ## 1. Архітектурна концепція
 
-Система будується навколо **двох фундаментальних типів ресурсів** та **двох ключових оптимізацій**:
+Система будується навколо **двох фундаментальних типів ресурсів** та **ключових інженерних оптимізацій**:
 
 1. **Добове житло (`Accommodation`)**: куполи, A-frame котеджі, будиночки. Одиниця виміру — доба (ніч) із фіксованим check-in (14:00), check-out (11:00) та буфером прибирання (наприклад, 180 хв).
 2. **Погодинні послуги (`Service`)**: чани, електро-джакузі, бані, масажі, мангальні зони. Одиниця виміру — сеанс (наприклад, 120 хв) або погодинно, з буферами до (натопити) та після (помити).
 3. **Шаблони тарифів (`PricingTemplate`)**: дозволяють власнику налаштувати ціни один раз для 5–7 однакових куполів. Зміна ціни в шаблоні автоматично оновлює всі пов'язані об'єкти.
 4. **Спільні фізичні ресурси (`SharedAsset`)**: елегантно вирішує взаємовиключні послуги на одному обладнанні (наприклад, чан на дровах vs електро-джакузі в одній чаші на терасі).
+5. **Гнучкий чекаут (Guest Booking)**: гість бронює швидко без обов'язкової реєстрації. Хост може обрати: ручне підтвердження (хост сам зв'язується з клієнтом) або миттєва онлайн-оплата (100% або завдаток, наприклад, 30%).
+6. **Живий статус доступності (WebSockets)**: коли клієнт заповнює форму та переходить до оплати, через WebSockets слот тимчасово блокується на 15 хвилин для всіх інших користувачів у реальному часі.
 
 ---
 
 ## 2. Оптимізована Prisma-схема
 
-Схема позбавлена небезпечних JSON-полів у бізнес-правилах та містить усі необхідні складені індекси для високошвидкісного пошуку за датами:
+Схема позбавлена небезпечних JSON-полів у бізнес-правилах та містить складені індекси для високошвидкісного пошуку за датами:
 
 ```prisma
 datasource db {
@@ -49,7 +54,9 @@ datasource db {
 }
 
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  moduleFormat = "cjs"
 }
 
 // ─── Enums ───────────────────────────────────────────────
@@ -77,27 +84,39 @@ enum ServiceCategory {
 
 enum OrderStatus {
   CART
-  PENDING
-  CONFIRMED
-  CANCELLED
-  COMPLETED
+  PENDING_PAYMENT      // Очікує оплати (діє TTL 15 хв)
+  PENDING_CONFIRMATION  // Очікує ручного підтвердження хостом
+  CONFIRMED            // Підтверджено (оплачено або схвалено хостом)
+  CANCELLED            // Скасовано / час оплати вийшов
+  COMPLETED            // Успішно завершено
 }
 
 enum PaymentStatus {
   UNPAID
-  PENDING
-  PAID
+  DEPOSIT_PAID         // Сплачено завдаток
+  PAID                 // Сплачено 100%
   REFUNDED
   FAILED
 }
 
-enum DiscountType {
-  LENGTH_OF_STAY // Від N ночей (напр. від 3 ночей -10%)
-  EARLY_BIRD     // Раннє бронювання (напр. за 30 днів -15%)
-  LAST_MINUTE    // Гарячі дати (напр. за 2 дні -20%)
+enum BookingType {
+  ONLINE_PAYMENT        // З обов'язковою онлайн-оплатою
+  MANUAL_CONFIRMATION   // Без онлайн-оплати (хост зв'язується особисто)
 }
 
-// ─── Користувачі ─────────────────────────────────────────
+enum PaymentType {
+  FULL                  // 100% суми
+  DEPOSIT               // Завдаток (наприклад, 30%)
+  ON_ARRIVAL            // Розрахунок на місці
+}
+
+enum DiscountType {
+  LENGTH_OF_STAY        // Від N ночей (напр. від 3 ночей -10%)
+  EARLY_BIRD            // Раннє бронювання (напр. за 30 днів -15%)
+  LAST_MINUTE           // Гарячі дати (напр. за 2 дні -20%)
+}
+
+// ─── Користувачі (Хости та Адміни) ────────────────────────
 
 model User {
   id                    String           @id @default(uuid())
@@ -117,7 +136,7 @@ model User {
   @@index([role])
 }
 
-// ─── Локація (Комплекс) ───────────────────────────────────
+// ─── Локація (Комплекс відпочинку) ────────────────────────
 
 model Location {
   id               String   @id @default(uuid())
@@ -137,6 +156,12 @@ model Location {
   workEndHour      Int      @default(22)
   maxDaysInAdvance Int      @default(180)
 
+  // Налаштування правил бронювання локації
+  allowManualBooking   Boolean  @default(true) // Дозволити бронювання без онлайн-оплати
+  allowDeposit         Boolean  @default(false) // Дозволити частковий завдаток
+  depositPercent       Int?     @default(30)   // Розмір завдатку у %
+  paymentMerchantToken String?                 // Токен еквайрингу хоста
+
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
 
@@ -152,13 +177,13 @@ model Location {
   @@index([isPublished])
 }
 
-// ─── Спільні фізичні ресурси (Чан/Джакузі на 1 чашу, Тераса) ───
+// ─── Спільні фізичні ресурси (Чан/Джакузі 2-в-1, Тераса) ──
 
 model SharedAsset {
   id          String   @id @default(uuid())
   locationId  String
   location    Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
-  name        String   // Напр. "Гідромасажна чаша на терасі №1"
+  name        String   // "Гідромасажна чаша на терасі №1"
 
   accommodations Accommodation[]
   services       Service[]
@@ -167,7 +192,7 @@ model SharedAsset {
   @@index([locationId])
 }
 
-// ─── Шаблони тарифів / Тарифні плани (для масового застосування) ───
+// ─── Шаблони тарифів (Rate Plans для 5-7 однакових куполів) ─
 
 model PricingTemplate {
   id             String   @id @default(uuid())
@@ -175,7 +200,6 @@ model PricingTemplate {
   location       Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
   name           String   // Напр. "Тариф: Стандартний Купол"
 
-  // Базові тарифи шаблону
   pricePerNight  Decimal  @db.Decimal(10, 2)
   weekendPrice   Decimal? @db.Decimal(10, 2)
   
@@ -205,7 +229,7 @@ model Accommodation {
   area               Int?
   bedrooms           Int?     @default(1)
 
-  // Зв'язок із загальним шаблоном тарифу (якщо один для 5-7 будиночків)
+  // Зв'язок із загальним шаблоном тарифу
   pricingTemplateId  String?
   pricingTemplate    PricingTemplate? @relation(fields: [pricingTemplateId], references: [id], onDelete: SetNull)
 
@@ -253,11 +277,9 @@ model Service {
   description        String?
   images             String[]        @default([])
 
-  // Зв'язок із шаблоном тарифу (опціонально)
   pricingTemplateId  String?
   pricingTemplate    PricingTemplate? @relation(fields: [pricingTemplateId], references: [id], onDelete: SetNull)
 
-  // Базова ціна за сеанс
   basePrice          Decimal         @db.Decimal(10, 2)
   durationMinutes    Int             @default(120)
   pricePerExtraHour  Decimal?        @db.Decimal(10, 2)
@@ -267,7 +289,6 @@ model Service {
   sharedAssetId      String?
   sharedAsset        SharedAsset?    @relation(fields: [sharedAssetId], references: [id], onDelete: SetNull)
 
-  // Буфери підготовки
   bufferBeforeMin    Int             @default(30) // Натопити
   bufferAfterMin     Int             @default(30) // Помити/злити воду
   minNoticeHours     Int             @default(2)
@@ -362,7 +383,7 @@ model DiscountRule {
   name            String       // "Знижка від 3 ночей (-10%)"
   type            DiscountType
   discountPercent Float
-  thresholdValue  Int          // значення днів або ночей
+  thresholdValue  Int          // кількість днів або ночей
   isActive        Boolean      @default(true)
 
   @@index([locationId, isActive])
@@ -400,6 +421,8 @@ model Order {
 
   status           OrderStatus   @default(CART)
   paymentStatus    PaymentStatus @default(UNPAID)
+  bookingType      BookingType   @default(ONLINE_PAYMENT)
+  paymentType      PaymentType   @default(FULL)
   paymentProvider  String?
   cartToken        String?
 
@@ -407,7 +430,9 @@ model Order {
   guestEmail       String?
   guestPhone       String?
   notes            String?
+
   totalPrice       Decimal       @db.Decimal(10, 2) @default(0)
+  depositAmount    Decimal?      @db.Decimal(10, 2) // Сума завдатку
   currency         String        @default("UAH")
   
   expiresAt        DateTime?     // TTL для блокування слотів (15 хв на оплату)
@@ -488,13 +513,13 @@ src/
 ├── config/                         # Конфігурація середовища (ConfigModule)
 │   ├── app.config.ts
 │   ├── database.config.ts
-│   └── subscription.config.ts
-├── database/                       # Prisma Module
-│   ├── prisma.module.ts            # @Global() PrismaModule
-│   └── prisma.service.ts           # Сервіс Prisma з hooks onModuleInit/onModuleDestroy
+│   ├── cloudinary.config.ts
+│   └── resend.config.ts
+├── lib/
+│   └── prisma.ts                   # Централізований екземпляр PrismaClient
 └── modules/                        # Бізнес-модулі
     ├── auth/                       # Реєстрація, JWT/сесії, хешування bcrypt
-    ├── users/                      # Профіль користувача
+    ├── users/                      # Профіль користувача (тільки SUPER_ADMIN)
     ├── admin/                      # B2B Функціонал для ролі HOST
     │   ├── locations/              # Локації та перевірка тарифних лімітів
     │   ├── shared-assets/          # Спільне обладнання (чани/джакузі на одній терасі)
@@ -504,20 +529,17 @@ src/
     │   ├── seasonal-rates/         # Сезонні та святкові тарифи
     │   ├── discount-rules/         # Знижки (LOS, Early Bird, Last Minute)
     │   ├── blackout-dates/         # Закриття дат на ремонт
-    │   └── bookings/               # Управління замовленнями власником
+    │   └── orders/                 # Керування бронюваннями (підтвердження, скасування)
+    ├── uploads/                    # Завантаження та стиснення фото (Cloudinary)
+    ├── events/                     # WebSockets (AvailabilityGateway: живий статус слотів)
     ├── pricing/                    # Двигун розрахунку цін (чистий домен)
-    │   ├── pricing.module.ts
-    │   └── pricing-engine.service.ts
     ├── availability/               # Двигун перевірки доступності та календарів
-    │   ├── availability.module.ts
-    │   ├── availability.controller.ts
-    │   ├── availability.service.ts
-    │   └── engines/                # AccommodationAvailability, ServiceAvailability
     ├── cart/                       # Кошик та розрахунок вартості
-    ├── orders/                     # Оформлення замовлення (ACID чекаут з concurrency-lock)
-    ├── payments/                   # Обробка оплат (Stripe/LiqPay/Mock) + Webhooks
+    ├── orders/                     # Оформлення замовлення (ACID чекаут + Guest Booking)
+    ├── payments/                   # Обробка оплат (Monobank/LiqPay/Mock) + Webhooks
+    ├── notifications/              # Транзакційні листи (Resend Email)
     ├── catalog/                    # Публічний каталог локацій для сайту/віджету
-    └── tasks/                      # @nestjs/schedule (Cron очистка слотів по TTL)
+    └── tasks/                      # @nestjs/schedule (Cron очистка слотів по TTL 15 хв)
 ```
 
 ---
@@ -526,246 +548,154 @@ src/
 
 ### Фаза 0: Ініціалізація проєкту, Config та Prisma
 
-#### Що вивчаємо в NestJS:
-- Структура Nest CLI, створення модулів, файли конфігурацій `ConfigModule`, життєвий цикл сервісів (`OnModuleInit`, `OnModuleDestroy`).
+#### Залежності:
+```bash
+npm i @nestjs/config @nestjs/swagger swagger-ui-express
+npm i class-validator class-transformer
+npm i @prisma/client @prisma/adapter-pg pg
+npm i -D prisma @types/pg
+npm i bcryptjs cookie-parser date-fns date-fns-tz
+npm i -D @types/bcryptjs @types/cookie-parser
+# Медіа, сокети та пошта:
+npm i cloudinary multer resend
+npm i -D @types/multer
+npm i @nestjs/websockets @nestjs/platform-socket.io socket.io
+npm i @nestjs/schedule
+```
 
 #### Кроки:
-1. **Створення проєкту**:
-   ```bash
-   npm i -g @nestjs/cli
-   nest new glampick-backend --package-manager npm
-   ```
-2. **Встановлення необхідних залежностей**:
-   ```bash
-   npm i @nestjs/config @nestjs/swagger swagger-ui-express
-   npm i class-validator class-transformer
-   npm i @prisma/client @prisma/adapter-pg pg
-   npm i -D prisma @types/pg
-   npm i bcryptjs cookie-parser date-fns date-fns-tz
-   npm i -D @types/bcryptjs @types/cookie-parser
-   ```
-3. **Налаштування `.env` та `ConfigModule`**:
-   - Створити типізований конфіг середовища (`DATABASE_URL`, `JWT_SECRET`, `PORT`, `FRONTEND_URL`).
-4. **Підключення Prisma**:
-   - Скопіювати схему з Розділу 2 у `prisma/schema.prisma`.
-   - Створити `DatabaseModule` та `PrismaService` з глобальним експортом `@Global()`.
-   - Запустити початкову міграцію: `npx prisma migrate dev --name init_database`.
+1. Оновити схему `prisma/schema.prisma` під фінальну структуру.
+2. Запустити міграцію `npx prisma migrate dev --name sync_schema_v2` та згенерувати клієнт `npx prisma generate`.
 
 ---
 
 ### Фаза 1: Common / Core інфраструктура
-
-#### Що вивчаємо в NestJS:
-- **Pipes** (трансформація та валідація DTO).
-- **Exception Filters** (централізована обробка помилок та статус-кодів).
-- **Interceptors** (уніфікація відповідей API, логування).
-- **Swagger / OpenAPI** (автоматична генерація інтерактивної документації).
-
-#### Кроки:
-1. **Глобальний `ValidationPipe`** у `main.ts`:
-   - Налаштувати `whitelist: true`, `forbidNonWhitelisted: true`, `transform: true`.
-2. **Глобальний `AllExceptionsFilter`**:
-   - Перехоплення стандартних помилок та помилок Prisma (код `P2002` -> `409 Conflict`, `P2025` -> `404 Not Found`).
-   - Уніфікований JSON відповіді: `{ statusCode, message, error, timestamp, path }`.
-3. **`TransformResponseInterceptor`**:
-   - Автоматичне обгортання успішних результатів у `{ success: true, data: ... }`.
-4. **Swagger документація**:
-   - Налаштування `DocumentBuilder` за шляхом `/api/docs`.
+- Глобальний `ValidationPipe` у `main.ts` (`whitelist: true`, `transform: true`).
+- Централізований `AllExceptionsFilter` з перехопленням кодів помилок Prisma (`P2002`, `P2025`).
+- `TransformResponseInterceptor` для уніфікації `{ success: true, data: ... }`.
+- Swagger документація `/api/docs`.
 
 ---
 
-### Фаза 2: Аутентифікація, Користувачі та SaaS-ліміти
-
-#### Що вивчаємо в NestJS:
-- **Guards** (`CanActivate`) для перевірки прав.
-- **Custom Decorators** (`@CurrentUser()`, `@Roles()`).
-- **Passport.js / JWT Strategy** або сесійні куки.
-
-#### Кроки:
-1. **`UsersModule`**:
-   - Методи пошуку користувача, створення, безпечний селект без повернення `passwordHash`.
-2. **`AuthModule`**:
-   - Ендпоінти: `POST /auth/register`, `POST /auth/login`, `POST /auth/logout`, `GET /auth/me`.
-   - Хешування через `bcryptjs`.
-   - Генерація JWT токенів або безпечних httpOnly cookies.
-3. **`JwtAuthGuard` та `RolesGuard`**:
-   - Захист адміністративних маршрутів для ролей `HOST` та `SUPER_ADMIN`.
-4. **SaaS-ліміти (`subscription.config.ts`)**:
-   - Створення конфігурації квот тарифів (`FREE`, `STANDARD`, `EXTENDED`).
-   - Додавання перевірки лімітів при створенні нових ресурсів.
+### Фаза 2: Аутентифікація, Користувачі та Ролі
+- `AuthModule`: реєстрація хостів `POST /auth/register`, логін `POST /auth/login`, захист Bearer JWT.
+- `UsersModule`: керування акаунтами, захищено `SUPER_ADMIN`.
+- `RolesGuard` + `@Roles(...)` + `@CurrentUser()`.
 
 ---
 
 ### Фаза 3: B2B Адмін-модулі управління ресурсами
-
-#### Що вивчаємо в NestJS:
-- CRUD контролери, валідація DTO за допомогою `class-validator` (`@IsString()`, `@IsNumber()`, `@IsOptional()`, `@Min()`).
-- Впровадження залежностей (Dependency Injection) між сервісами.
-
-#### Кроки:
-1. **`LocationsModule`**:
-   - Створення та налаштування локації комплексу (назва, адреса, часовий пояс `timezone`, робочі години).
-   - Перевірка власності об'єкта (`ownerId === currentUser.id`).
-2. **`SharedAssetsModule`**:
-   - Управління спільним фізичним обладнанням (наприклад: *"Чаша на терасі Купола №1"*).
-3. **`PricingTemplatesModule`**:
-   - Створення шаблонів тарифів для 5–7 однакових куполів (ціна за будень, вихідний, доплата за гостя).
-4. **`AccommodationsModule`**:
-   - Управління купольними будинками/котеджами.
-   - Можливість обрати `pricingTemplateId` або задати індивідуальні ціни.
-   - Прив'язка до `sharedAssetId` за потреби.
-5. **`ServicesModule` & `ServiceOptionsModule`**:
-   - Управління послугами (чани, бані, джакузі, масажі) та додатковими опціями (віники, масла).
-   - Налаштування `durationMinutes`, буферів `bufferBeforeMin`/`bufferAfterMin`, прив'язка до `sharedAssetId`.
-6. **`AccommodationServicesModule`**:
-   - Зв'язок житло-послуга (спеціальна ціна `specialPrice`, `isFreeWithStay`, `isExclusiveToGuests`).
-7. **`SeasonalRatesModule` & `DiscountRulesModule` & `BlackoutDatesModule`**:
-   - Створення святкових періодів, знижок за тривалість (LOS) та закриття дат на ремонт.
+1. **`LocationsModule`**: налаштування комплексу, робочі години, таймзона, прапорці `allowManualBooking`, `allowDeposit`, `depositPercent`.
+2. **`SharedAssetsModule`**: спільне фізичне обладнання (чаша чану/джакузі на терасі).
+3. **`PricingTemplatesModule`**: шаблони тарифів для однакових будиночків.
+4. **`AccommodationsModule`**: CRUD куполів/котеджів (прив'язка до шаблону цін, буфер прибирання `cleaningBufferMin`, місткість).
+5. **`ServicesModule` & `ServiceOptionsModule`**: послуги з буферами до/після та платними опціями.
+6. **`AccommodationServicesModule`**: зв'язок житло-послуга (спецціна, безкоштовно з котеджем, ексклюзивність).
+7. **`SeasonalRatesModule`, `DiscountRulesModule`, `BlackoutDatesModule`**: сезони, автоматичні знижки, закриття дат на ремонт.
+8. **`AdminOrdersModule`**: перегляд списку бронювань хостом, кнопки "Підтвердити" (для ручного підтвердження) та "Скасувати", а також можливість для хоста вручну додати послугу (чан/джакузі на місці) до існуючого замовлення гостя або зафіксувати це вручну.
 
 ---
 
 ### Фаза 4: Двигун тарифних планів та ціноутворення (Pricing Engine)
-
-Створюємо ізольований модуль `PricingModule` із сервісом `PricingEngineService`.
-
-#### Що робить алгоритм:
-1. Отримує `accommodationId` або `serviceId`, діапазон дат `[checkIn, checkOut]` та кількість гостей `guestCount`.
-2. Визначає діючий тариф:
-   - Якщо об'єкт має `pricingTemplateId` — бере ціни з шаблону `PricingTemplate`.
-   - Якщо ні — бере індивідуальні ціни об'єкта.
-3. Для кожної доби/ночі:
-   - Перевіряє, чи день є вихідним (Пт, Сб).
-   - Шукає активний `SeasonalRate` (наприклад, свято Новий Рік). Якщо є — бере ціну сезону. Якщо немає — базову (будень чи вихідний).
-   - Додає доплату за додаткових гостей: `(guestCount - capacityIncluded) * extraGuestFee`.
-4. Для послуг: додає доплату за додаткові години `extraHours * pricePerExtraHour`.
-5. Застосовує активні знижки `DiscountRule` (наприклад, від 3 ночей -10%).
-6. Повертає детальний breakdown по днях і загальну суму.
+Ізольований сервіс `PricingEngineService`:
+1. Отримує об'єкт, діапазон дат та кількість гостей.
+2. Визначає діючий тариф (Шаблон або власні ціни об'єкта).
+3. Для кожної доби/слоту:
+   - Враховує вихідні дні (Пт, Сб).
+   - Шукає активний `SeasonalRate` (свята/сезони).
+   - Додає доплату за гостей понад `capacityIncluded`.
+   - Застосовує знижки `DiscountRule` (LOS, Early Bird).
+4. Якщо увімкнено завдаток (`allowDeposit: true`), вираховує `depositAmount = totalPrice * (depositPercent / 100)`.
+5. Повертає прозорий breakdown вартості та фінальну суму.
 
 ---
 
 ### Фаза 5: Двигун розрахунку доступності та календарів (Availability Engine)
-
-Створюємо модуль `AvailabilityModule`.
-
-#### Кроки:
-1. **Утиліти часових поясів (`src/common/utils/timezone.util.ts`)**:
-   - Робота з локальним часом локації (`date-fns-tz`) з конвертацією в UTC для бази даних.
+1. **Timezone helpers (`date-fns-tz`)**: локальний час `Europe/Kyiv` -> збереження в UTC.
 2. **`AccommodationAvailabilityEngine`**:
-   - Розрахунок добового календаря для купола/котеджу.
-   - Ніч недоступна, якщо:
-     - Є активне замовлення в `OrderItem` (з урахуванням `cleaningBufferMin`).
-     - Є `BlackoutDate`.
-     - Спільний фізичний ресурс `sharedAssetId` зайнятий.
+   - Розрахунок доступних ночей (з урахуванням замовлень, буфера прибирання, ремонту та `SharedAsset`).
 3. **`ServiceAvailabilityEngine`**:
-   - Генерація сітки слотів з урахуванням робочих годин `workStartHour` .. `workEndHour` та кроку сеансу.
-   - Слот недоступний, якщо:
-     - Порушується `minNoticeHours`.
-     - Перетинається з іншим сеансом з урахуванням `bufferBeforeMin` та `bufferAfterMin`.
-     - **Конфлікт обладнання**: Інша послуга з цим самим `sharedAssetId` (наприклад, Джакузі замість Чана) зайнята в цей час.
-     - **Ексклюзивність**: Послуга має `isExclusiveToGuests: true`, а котедж зайнятий.
-4. **Публічний ендпоінт пошуку**:
-   - `GET /public/availability/search?locationId=...&startDate=...&endDate=...&guests=...` — повертає список вільних об'єктів із точними цінами.
+   - Генерація слотів у межах робочих годин з урахуванням буферів `bufferBeforeMin`/`bufferAfterMin`, завчасного попередження `minNoticeHours`, конфліктів обладнання `SharedAsset` та ексклюзивності.
+4. Публічний ендпоінт: `GET /public/availability/search`.
 
 ---
 
-### Фаза 6: Кошик та ACID-чекаут із захистом від Race Conditions
-
-Створюємо модулі `CartModule` та `OrdersModule`.
-
-#### Крок 6.1: Кошик (`CartService`)
-- Додавання житла, додаткових послуг (Add-ons) та платних опцій за токеном `cartToken`.
-- Валідація сумісності елементів між собою.
-- Розрахунок попередньої вартості через `PricingEngineService`.
-
-#### Крок 6.2: Оформлення (`CheckoutService`) — ACID Транзакція
-> 🔒 **Захист від подвійного бронювання (Double Booking)**:
-> Використовуємо інтерактивну транзакцію `prisma.$transaction`.
-
-**Алгоритм оформлення**:
-1. Усередині транзакції виконуємо фінальну повторну перевірку доступності обраних дат/слотів.
-2. Якщо будь-який слот вже зайнятий іншим користувачем — викидаємо `409 Conflict ("Слот щойно забронювали")`.
-3. Розраховуємо актуальну фінальну суму через `PricingEngineService` (гарантія 100% відповідності ціни).
-4. Створюємо `Order` зі статусом `PENDING` та `expiresAt = now + 15 хвилин`.
-5. Створюємо `OrderItem` із технологічними часовими рамками `blockStartTime` та `blockEndTime` (з урахуванням буферів) та записуємо `sharedAssetId`.
-6. Створюємо `OrderItemOption` для додаткових товарів.
-7. Повертаємо `orderId` та лінк на оплату.
+### Фаза 6: Завантаження медіа (Cloudinary Uploads)
+Створюємо модуль `UploadsModule`:
+1. `CloudinaryService`: налаштування API credentials, завантаження зображення через потік (stream).
+2. Автоматична оптимізація: конвертація у WebP, зменшення роздільної здатності до оптимальних для мобільних пристроїв розмірів.
+3. Ендпоінт: `POST /admin/uploads/image` з використанням `FileInterceptor('file')`.
 
 ---
 
-### Фаза 7: Модуль оплат, Вебхуки та Життєвий цикл замовлення
-
-Створюємо модуль `PaymentsModule`.
-
-#### Кроки:
-1. **Інтерфейс платіжного шлюзу (`PaymentGateway`)**:
-   - Методи: `createPaymentSession(order)`, `verifyWebhook(headers, body)`.
-   - Реалізація `MockPaymentGateway` (для тестів/розробки) та `StripePaymentGateway` / `LiqPayGateway`.
-2. **Обробка Webhook (`POST /payments/webhook/:provider`)**:
-   - Перевірка підпису вебхуку.
-   - При успішній оплаті: оновлення `Order`: `status = CONFIRMED`, `paymentStatus = PAID`.
-   - При невдалій оплаті: `paymentStatus = FAILED`.
+### Фаза 7: WebSockets & Живе блокування слотів (Real-Time Availability)
+Створюємо модуль `EventsModule` із шлюзом `AvailabilityGateway`:
+1. Клієнт на сторінці бронювання підключається до кімнати локації: `joinLocation(locationId)`.
+2. Коли клієнт натискає "Перейти до оплати", сервер надсилає подію `slot:hold`:
+   - Усі інші відкриті вкладки отримують сигнал про тимчасову зайнятість слоту.
+3. Якщо час оплати вичерпано (15 хв) або оплату скасовано, сервер надсилає `slot:release`.
 
 ---
 
-### Фаза 8: Фонові процеси та Cron (TTL очистка слотів)
-
-Використовуємо `@nestjs/schedule` (`npm i @nestjs/schedule`).
-
-#### Кроки:
-1. **Реєстрація `ScheduleModule.forRoot()`** у `app.module.ts`.
-2. **Створення задачі `OrderCleanupTask` (`src/tasks/order-cleanup.task.ts`)**:
-   ```typescript
-   @Injectable()
-   export class OrderCleanupTask {
-     private readonly logger = new Logger(OrderCleanupTask.name);
-
-     constructor(private readonly prisma: PrismaService) {}
-
-     // Запуск кожну хвилину
-     @Cron(CronExpression.EVERY_MINUTE)
-     async releaseExpiredPendingOrders() {
-       const now = new Date();
-       const result = await this.prisma.order.updateMany({
-         where: {
-           status: OrderStatus.PENDING,
-           expiresAt: { lt: now },
-         },
-         data: {
-           status: OrderStatus.CANCELLED,
-         },
-       });
-
-       if (result.count > 0) {
-         this.logger.log(`Автоматично скасовано ${result.count} прострочених замовлень.`);
-       }
-     }
-   }
-   ```
+### Фаза 8: Кошик та Гнучкий Чекаут
+Створюємо модулі `CartModule` та `OrdersModule`:
+1. **Кошик (`CartService`)**: зберігання вибраних послуг/житла за `cartToken`, валідація сумісності.
+2. **Оформлення (`CheckoutService`)**:
+   - **Guest Booking**: гість не зобов'язаний реєструватись (вводить ім'я, телефон, email).
+   - Генерація захищеного токена скасування `cancellationSecretToken`.
+   - Транзакція `prisma.$transaction`:
+     - **Сценарій 1 (Ручне підтвердження)**: статус `PENDING_CONFIRMATION` -> надсилання листа гостю та сповіщення хосту -> очікування дзвінка або кліку хоста.
+     - **Сценарій 2 (Онлайн-оплата)**: статус `PENDING_PAYMENT` + `expiresAt = now + 15 хв` -> трансляція `slot:hold` через WebSocket -> генерація лінка на оплату повної вартості або завдатку.
+3. **Ендпоінт самостійного скасування гостем (`POST /public/orders/cancel`)**:
+   - Авторизація за `cancellationSecretToken`.
+   - Перевірка правил політики скасування локації (`cancellationDeadlineDays`, утримання завдатку або ступенева шкала).
+   - Переведення замовлення у статус `CANCELLED`, вивільнення слотів у календарі та надсилання подій через WebSocket.
 
 ---
 
-### Фаза 9: Публічний каталог та клієнтське API
-
-Створюємо модуль `CatalogModule`.
-
-#### Кроки:
-1. `GET /public/locations/:id` — отримання публічної інформації про комплекс (фото, опис, робочі години).
-2. `GET /public/locations/:id/catalog` — список усіх активних купольних будиночків та послуг із фотографіями, місткістю та базовими цінами.
-3. Підключення кешування `@nestjs/cache-manager` для оптимізації частих публічних запитів.
+### Фаза 9: Модуль оплат, Вебхуки та Життєвий цикл замовлення
+Створюємо модуль `PaymentsModule`:
+1. `PaymentGateway` інтерфейс (`MockPaymentGateway`, `MonobankPaymentGateway`):
+   - Створення сесії оплати.
+   - Метод повернення коштів (`refundPayment(orderId, amount)`) згідно з політикою скасування.
+2. Вебхук `POST /payments/webhook/:provider`:
+   - Валідація криптографічного підпису.
+   - Успіх: переведення в `CONFIRMED` та `PAID` (або `DEPOSIT_PAID`).
+   - Відхилення: переведення в `FAILED`, звільнення слотів.
 
 ---
 
-### Фаза 10: Тестування (Unit + E2E), Swagger та Docker
+### Фаза 10: Фонові процеси та Cron (TTL очистка слотів)
+1. Підключення `ScheduleModule.forRoot()`.
+2. `OrderCleanupTask`:
+   - Що 1 хвилину шукає замовлення зі статусом `PENDING_PAYMENT` та `expiresAt < now()`.
+   - Переводить їх у `CANCELLED`.
+   - Емітить `slot:release` через WebSocket.
 
-#### Кроки:
-1. **Unit-тести ядра (Jest)**:
-   - `pricing-engine.spec.ts`: тестування вихідних днів, святкових періодів, доплат за гостей, знижок за 3+ ночі.
-   - `availability-engine.spec.ts`: тестування перетину буферів та блокування `SharedAsset` (чан/джакузі).
-2. **E2E Інтеграційні тести (Supertest)**:
-   - Повний флоу: `Створення шаблону -> Створення купола -> Пошук доступності -> Чекаут -> Вебхук оплати -> Перевірка зайнятості слоту`.
-3. **Production Dockerfile**:
-   - Multi-stage build (build stage + minimal node runner stage).
-   - Health-check ендпоінт `/health` через `@nestjs/terminus`.
+---
+
+### Фаза 11: Модуль сповіщень (Resend Email)
+Створюємо модуль `NotificationsModule`:
+1. Інтеграція з SDK `resend`.
+2. Шаблони листів:
+   - Підтвердження бронювання з електронним ваучером, деталями заїзду та персональним посиланням на скасування броні (`cancelToken`).
+   - Сповіщення для хоста про нове бронювання.
+   - Сповіщення про скасування гостем або хостом (з розрахунком повернутих коштів).
+
+---
+
+### Фаза 12: Публічний каталог та клієнтське API
+1. `GET /public/locations/:id` — картка локації з фото з Cloudinary.
+2. `GET /public/locations/:id/catalog` — список усіх об'єктів та послуг.
+3. `GET /public/orders/:id` — сторінка замовлення гостя.
+4. Кешування частих запитів через `@nestjs/cache-manager`.
+
+---
+
+### Фаза 13: Тестування (Unit + E2E), Swagger та Docker
+1. Unit-тести для `PricingEngineService` та `AvailabilityEngine`.
+2. E2E тести (ручне підтвердження, онлайн-оплата, таймаут слотів, скасування замовлення за посиланням).
+3. Dockerfile для production-збірки.
 
 ---
 
@@ -775,7 +705,27 @@ src/
 |---|---|---|
 | **Конфлікт обладнання (Чан/Джакузі)** | Кілька послуг ділять одну фізичну чашу на терасі | Патерн `SharedAsset`: обидві послуги мають однаковий `sharedAssetId`. Зайнятість однієї автоматично блокує іншу |
 | **Редагування 5-7 однакових куполів** | Власнику незручно міняти ціни окремо в кожному котеджі | Патерн `PricingTemplate` (Тарифний план): зміна ціни в одному шаблоні оновлює всі 7 куполів |
-| **Гонка бронювань (Race Condition)** | Одночасне натискання "Забронювати" двома гостями | Інтерактивна транзакція `prisma.$transaction` з повторною перевіркою зайнятості слоту перед записом |
-| **Завислі слоти при закритті вкладки оплати** | Гість не завершив платіж | Поле `expiresAt` на моделі `Order` (TTL 15 хв) + щохвилинний Cron-таск переводить у `CANCELLED` |
-| **Плутанина з часовими поясами (DST)** | Сервер у UTC, а глемпінг у `Europe/Kyiv` | Усі дати в базі зберігаються в UTC, а генерація слотів та розрахунок ночей виконується через `date-fns-tz` за таймзоною локації |
-| **Float-помилки в грошах** | Розрахунок `Number()` у JS може давати `2999.999999` | Prisma тип `Decimal(10,2)` + фіксоване округлення до 2 знаків або використання копійок |
+| **Гонка бронювань (Race Condition)** | Одночасне натискання "Забронювати" двома гостями | Подвійний захист: **WebSockets** (блокує слот на UI) + **ACID транзакція `prisma.$transaction`** на рівні БД |
+| **Завислі слоти при закритті вікна оплати** | Гість передумав оплачувати | Поле `expiresAt` (TTL 15 хв) + щохвилинний Cron скасовує замовлення та надсилає `slot:release` |
+| **Бар'єр реєстрації для гостя** | Гість кидає кошик, якщо треба створювати акаунт | **Guest Checkout**: бронювання за 30 секунд без паролів (ім'я, телефон, email записуються в замовлення) |
+| **Гнучкість оплати (завдаток vs 100%)** | Не всі гості готові одразу платити всю суму | Підтримка налаштування завдатку `allowDeposit` (наприклад, 30%) + режим без оплати з ручним узгодженням |
+| **Скасування гостем та повернення коштів** | Гість не може приїхати і хоче скасувати без дзвінка | Self-service посилання в email (`cancellationSecretToken`) + гнучкі правила повернення (дедлайн, завдаток або східчаста шкала) |
+| **Важкі фотографії сповільнюють сайт** | Хости завантажують фото з iPhone по 10-15 МБ | Модуль **Cloudinary**: автоконвертація у WebP, зменшення ваги файлу до 90% без втрати якості |
+| **Плутанина з часовими поясами (DST)** | Сервер у UTC, а глемпінг у `Europe/Kyiv` | Усі дати в базі зберігаються в UTC, а генерація слотів виконується через `date-fns-tz` за таймзоною комплексу |
+| **Float-помилки в грошах** | Розрахунок `Number()` у JS може давати `2999.999999` | Prisma тип `Decimal(10,2)` + фіксоване округлення до 2 знаків |
+
+---
+
+## 6. Стратегічні напрямки розвитку на майбутнє
+
+1. **No-Code конструктор сайтів з вбудованим Booking Engine**:
+   - Готові дизайн-шаблони для куполів, глемпінгів, котеджних містечок та SPA.
+   - Нативна інтеграція календаря доступності та чекауту в сторінки сайту.
+   - Підключення кастомних доменів.
+2. **AI Co-Pilot в адмін-панелі хоста**:
+   - Аналіз бізнес-показників (ADR, Occupancy, дохідність послуг).
+   - Створення та конфігурація сутностей через природну мову.
+   - AI-помічник для правил блокування та колізій `SharedAsset`.
+3. **Telegram-бот для хоста та сервісного персоналу**:
+   - Миттєві пуші з inline-кнопками «Підтвердити» / «Скасувати».
+   - Ранковий чек-лист прибирань для покоївок та графік підготовки чанів/бань для операторів.

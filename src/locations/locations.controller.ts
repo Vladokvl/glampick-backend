@@ -1,15 +1,7 @@
-import {
-  Controller,
-  Get,
-  Post,
-  Delete,
-  Param,
-  Body,
-  UseGuards,
-} from '@nestjs/common';
+import { Controller, Get, Post, Patch, Delete, Param, Body, UseGuards } from '@nestjs/common';
 import { LocationsService } from './locations.service';
 import { CreateLocationDto } from './dto/create-location.dto';
-import { AddStaffDto } from './dto/add-staff.dto';
+import { UpdateLocationDto } from './dto/update-location.dto';
 import { AuthGuard } from '@/auth/guards/auth.guard';
 import { CurrentUser } from '@/auth/decorators/current-user.decorator';
 import { Role } from '@/generated/prisma/enums';
@@ -21,19 +13,13 @@ export class LocationsController {
 
   // 1. Створити нову локацію (автоматично призначає поточного користувача власником)
   @Post()
-  create(
-    @Body() createLocationDto: CreateLocationDto,
-    @CurrentUser('sub') userId: string,
-  ) {
+  create(@Body() createLocationDto: CreateLocationDto, @CurrentUser('sub') userId: string) {
     return this.locationsService.create(createLocationDto, userId);
   }
 
-  // 2. Отримати мої локації (якщо SUPER_ADMIN — усі, якщо HOST/Staff — тільки ті, де має доступ)
+  // 2. Отримати мої локації (якщо SUPER_ADMIN — усі, якщо HOST — тільки свої)
   @Get()
-  findAll(
-    @CurrentUser('sub') userId: string,
-    @CurrentUser('role') role: Role,
-  ) {
+  findAll(@CurrentUser('sub') userId: string, @CurrentUser('role') role: Role) {
     return this.locationsService.findAllForUser(userId, role);
   }
 
@@ -47,41 +33,24 @@ export class LocationsController {
     return this.locationsService.findOne(id, userId, role);
   }
 
-  // 4. Додати або змінити роль працівника в моїй локації (тільки для власника або SUPER_ADMIN)
-  @Post(':id/staff')
-  addStaff(
-    @Param('id') locationId: string,
-    @Body() addStaffDto: AddStaffDto,
+  // 4. Оновити локацію (тільки власник або SUPER_ADMIN)
+  @Patch(':id')
+  update(
+    @Param('id') id: string,
+    @Body() updateLocationDto: UpdateLocationDto,
     @CurrentUser('sub') userId: string,
     @CurrentUser('role') role: Role,
   ) {
-    return this.locationsService.addStaff(locationId, addStaffDto, userId, role);
+    return this.locationsService.update(id, updateLocationDto, userId, role);
   }
 
-  // 5. Подивитися персонал моєї локації (для власника або менеджера)
-  @Get(':id/staff')
-  getStaff(
-    @Param('id') locationId: string,
+  // 5. Видалити локацію (тільки власник або SUPER_ADMIN)
+  @Delete(':id')
+  remove(
+    @Param('id') id: string,
     @CurrentUser('sub') userId: string,
     @CurrentUser('role') role: Role,
   ) {
-    return this.locationsService.getStaff(locationId, userId, role);
-  }
-
-  // 6. Видалити працівника з локації
-  @Delete(':id/staff/:userId')
-  removeStaff(
-    @Param('id') locationId: string,
-    @Param('userId') targetUserId: string,
-    @CurrentUser('sub') currentUserId: string,
-    @CurrentUser('role') role: Role,
-  ) {
-    return this.locationsService.removeStaff(
-      locationId,
-      targetUserId,
-      currentUserId,
-      role,
-    );
+    return this.locationsService.remove(id, userId, role);
   }
 }
-

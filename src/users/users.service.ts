@@ -7,7 +7,8 @@ import { SafeUserEntity } from './entities/user.entity';
 
 @Injectable()
 export class UsersService {
-  async create({ password, name, email }: CreateUserDto) {
+  async create(dto: CreateUserDto) {
+    const { password, email, ...rest } = dto;
     const userExist = await prisma.user.findUnique({
       where: { email },
     });
@@ -18,7 +19,12 @@ export class UsersService {
 
     const passwordHash = await bcrypt.hash(password, 10);
 
-    const newUser = { name, passwordHash, email };
+    const newUser = {
+      ...rest,
+      email,
+      passwordHash,
+      subscriptionExpiresAt: rest.subscriptionExpiresAt ? new Date(rest.subscriptionExpiresAt) : undefined,
+    };
     const returnedUser = await prisma.user.create({
       data: newUser,
       omit: {
@@ -61,6 +67,9 @@ export class UsersService {
 
     if (password) {
       data.passwordHash = await bcrypt.hash(password, 10);
+    }
+    if (dataToUpdate.subscriptionExpiresAt) {
+      data.subscriptionExpiresAt = new Date(dataToUpdate.subscriptionExpiresAt);
     }
     if (dataToUpdate.email) {
       const emailTaken = await prisma.user.findUnique({

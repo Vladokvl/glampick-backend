@@ -5,15 +5,33 @@ import { AppService } from './app.service';
 import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
 import { LocationsModule } from './locations/locations.module';
+import { SharedAssetsModule } from './shared-assets/shared-assets.module';
+import { PricingTemplatesModule } from './pricing-templates/pricing-templates.module';
+import { AccommodationsModule } from './accommodations/accommodations.module';
+import { ServicesModule } from './services/services.module';
+import { AccommodationServicesModule } from './accommodation-services/accommodation-services.module';
+import { SpecialRulesModule } from './special-rules/special-rules.module';
+import { AdminOrdersModule } from './admin-orders/admin-orders.module';
+import { PricingModule } from './pricing/pricing.module';
+import { AvailabilityModule } from './availability/availability.module';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
-      isGlobal: true, // робить змінні доступними по всьому проєкту
+      isGlobal: true,
     }),
     UsersModule,
     AuthModule,
     LocationsModule,
+    SharedAssetsModule,
+    PricingTemplatesModule,
+    AccommodationsModule,
+    ServicesModule,
+    AccommodationServicesModule,
+    SpecialRulesModule,
+    AdminOrdersModule,
+    PricingModule,
+    AvailabilityModule,
   ],
   controllers: [AppController],
   providers: [AppService],
