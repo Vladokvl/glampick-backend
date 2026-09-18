@@ -6,6 +6,7 @@ import { ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import helmet from 'helmet';
 import * as path from 'path';
+import * as fs from 'fs';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
@@ -67,6 +68,7 @@ async function bootstrap() {
     .build();
 
   const document = SwaggerModule.createDocument(app, swaggerConfig);
+  fs.writeFileSync(path.join(process.cwd(), 'swagger.json'), JSON.stringify(document, null, 2));
   SwaggerModule.setup('api/docs', app, document, {
     customSiteTitle: 'GlamPick API Docs',
     swaggerOptions: {
