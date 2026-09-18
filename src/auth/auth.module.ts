@@ -3,17 +3,30 @@ import { AuthService } from './auth.service';
 import { AuthController } from './auth.controller';
 import { UsersModule } from '@/users/users.module';
 import { JwtModule } from '@nestjs/jwt';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 
 @Module({
   imports: [
     UsersModule,
-    JwtModule.register({
+    JwtModule.registerAsync({
       global: true,
-      secret: process.env.JWT_SECRET || 'superSecretJwtKey123',
-      signOptions: { expiresIn: '1d' },
+      imports: [ConfigModule],
+      useFactory: (configService: ConfigService) => {
+        const secret = configService.get<string>('JWT_SECRET');
+        if (!secret) {
+          throw new Error('КРИТИЧНА ПОМИЛКА БЕЗПЕКИ: JWT_SECRET не задано у файлі .env!');
+        }
+        const hours = configService.get<string>('ACCESS_TOKEN_EXPIRES_HOURS') ?? '3';
+        return {
+          secret,
+          signOptions: { expiresIn: `${hours}h` as any },
+        };
+      },
+      inject: [ConfigService],
     }),
   ],
   providers: [AuthService],
   controllers: [AuthController],
+  exports: [AuthService],
 })
 export class AuthModule {}
