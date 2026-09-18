@@ -14,6 +14,9 @@ import { SpecialRulesModule } from './special-rules/special-rules.module';
 import { AdminOrdersModule } from './admin-orders/admin-orders.module';
 import { PricingModule } from './pricing/pricing.module';
 import { AvailabilityModule } from './availability/availability.module';
+import { UploadsModule } from './uploads/uploads.module';
+import { EventsModule } from './events/events.module';
+import { OrdersModule } from './orders/orders.module';
 
 @Module({
   imports: [
@@ -32,6 +35,9 @@ import { AvailabilityModule } from './availability/availability.module';
     AdminOrdersModule,
     PricingModule,
     AvailabilityModule,
+    UploadsModule,
+    EventsModule,
+    OrdersModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -26,7 +26,7 @@ enum SubscriptionTier {
 }
 
 enum ServiceCategory {
-  HOT_TUB  // Чан
+  HOT_TUB  // Чан 
   SAUNA    // Лазня / Сауна
   MASSAGE  // Масаж / СПА
   HOOKAH   // Кальян
@@ -389,6 +389,7 @@ model Order {
   paymentType      PaymentType   @default(FULL)
   paymentProvider  String?
   cartToken        String?
+  cancellationSecretToken String? @unique
 
   guestName        String?
   guestEmail       String?

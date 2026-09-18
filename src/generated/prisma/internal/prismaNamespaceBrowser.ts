@@ -292,6 +292,7 @@ export const OrderScalarFieldEnum = {
   paymentType: 'paymentType',
   paymentProvider: 'paymentProvider',
   cartToken: 'cartToken',
+  cancellationSecretToken: 'cancellationSecretToken',
   guestName: 'guestName',
   guestEmail: 'guestEmail',
   guestPhone: 'guestPhone',
