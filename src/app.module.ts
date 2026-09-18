@@ -24,6 +24,7 @@ import { ScheduleModule } from '@nestjs/schedule';
 import { TasksModule } from './tasks/tasks.module';
 import { NotificationsModule } from './notifications/notifications.module';
 import { CatalogModule } from './catalog/catalog.module';
+import { SubscriptionsModule } from './subscriptions/subscriptions.module';
 
 @Module({
   imports: [
@@ -56,6 +57,7 @@ import { CatalogModule } from './catalog/catalog.module';
     TasksModule,
     NotificationsModule,
     CatalogModule,
+    SubscriptionsModule,
   ],
   controllers: [AppController],
   providers: [

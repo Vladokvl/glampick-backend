@@ -799,10 +799,6 @@ export type EnumOrderStatusFieldUpdateOperationsInput = {
   set?: $Enums.OrderStatus
 }
 
-export type EnumPaymentStatusFieldUpdateOperationsInput = {
-  set?: $Enums.PaymentStatus
-}
-
 export type EnumBookingTypeFieldUpdateOperationsInput = {
   set?: $Enums.BookingType
 }

@@ -463,6 +463,95 @@ socket.on('slot:booked', (data: { orderId: string }) => {
 - `POST /api/uploads/images` (form-data: `files` до 10 фото, `folder`) -> `{ urls: [...] }`
 - `DELETE /api/uploads` (Body: `{ "url": "/uploads/accommodations/abc.webp" }`)
 
+#### 7.3. Підключення власного ФОП/еквайрингу хоста (`Locations`)
+- `PATCH /api/locations/:id`
+- **Тіло запиту**:
+```json
+{
+  "paymentMerchantToken": "mb_token_live_xyz...", // Персональний токен еквайрингу хоста з кабінету Monobank
+  "allowManualBooking": true,                      // Дозволити ручне підтвердження без передоплати
+  "allowDeposit": true,                            // Дозволити приймати завдаток замість 100%
+  "depositPercent": 30                             // Розмір завдатку у %
+}
+```
+*Коли гість оплачує котедж цієї локації, система формує інвойс саме за токеном цього хоста — гроші гостей надходять напряму на рахунок ФОП хоста!*
+
+---
+
+### РІВЕНЬ 8: Тарифи та Підписки SaaS для хостів (`Subscriptions`)
+*Оплати підписок надходять напряму на розрахунковий рахунок ФОП платформи GlamPick.*
+
+#### 8.1. Список тарифних планів платформи
+- **Маршрут**: `GET /api/subscriptions/plans` (Публічний)
+- **Відповідь `200 OK`**:
+```json
+[
+  {
+    "tier": "FREE",
+    "name": "Базовий (Free)",
+    "priceMonthly": 0,
+    "maxAccommodations": 1,
+    "features": ["1 купол або котедж", "Ручне підтвердження замовлень", "Базовий календар"]
+  },
+  {
+    "tier": "STANDARD",
+    "name": "Стандарт (Standard)",
+    "priceMonthly": 800,
+    "maxAccommodations": 5,
+    "features": ["До 5 котеджів", "Власний еквайринг Monobank на ФОП", "Погодинні послуги (чани/бані)", "Resend Email-сповіщення", "WebSockets живі слоти"]
+  },
+  {
+    "tier": "EXTENDED",
+    "name": "Профі (Extended)",
+    "priceMonthly": 2000,
+    "maxAccommodations": 9999,
+    "features": ["Необмежено котеджів", "Власний домен", "Пріоритет у каталозі", "Розширена аналітика", "Підтримка 24/7"]
+  }
+]
+```
+
+#### 8.2. Статус поточної підписки хоста
+- **Маршрут**: `GET /api/subscriptions/my` (Заголовок: `Bearer <token>`)
+- **Відповідь `200 OK`**:
+```json
+{
+  "tier": "STANDARD",
+  "isExpired": false,
+  "expiresAt": "2026-10-18T19:00:00.000Z",
+  "daysRemaining": 30,
+  "plan": { ... }
+}
+```
+
+#### 8.3. Створення рахунку на підписку (Checkout)
+- **Маршрут**: `POST /api/subscriptions/checkout` (Заголовок: `Bearer <token>`)
+- **Тіло запиту**:
+```json
+{
+  "tier": "STANDARD",
+  "periodMonths": 1,   // від 1 до 12 місяців
+  "provider": "MOCK"  // "MOCK" у режимі розробки, "MONOBANK" для бойового ФОП платформи
+}
+```
+- **Відповідь `201 Created`**:
+```json
+{
+  "invoiceId": "inv-uuid-123",
+  "tier": "STANDARD",
+  "periodMonths": 1,
+  "amount": 800,
+  "currency": "UAH",
+  "checkoutUrl": "/api/subscriptions/mock/success/inv-uuid-123"
+}
+```
+
+#### 8.4. Симуляція оплати підписки в один клік (для тестування)
+- **Маршрут**: `POST /api/subscriptions/mock/success/:invoiceId`
+- **Призначення**: Миттєво переводить статус у `PAID`, оновлює тариф хоста в базі на `STANDARD` та подовжує термін підписки на +30 днів (множиться на кількість місяців).
+
+#### 8.5. Історія рахунків та квитанцій хоста
+- **Маршрут**: `GET /api/subscriptions/invoices` (Заголовок: `Bearer <token>`)
+
 ---
 
 ## 🧭 5. Карта основних сторінок фронтенду (UI Pages & Components)

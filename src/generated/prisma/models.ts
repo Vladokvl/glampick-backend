@@ -10,6 +10,7 @@
  */
 export type * from './models/User'
 export type * from './models/Session'
+export type * from './models/SubscriptionInvoice'
 export type * from './models/Location'
 export type * from './models/SharedAsset'
 export type * from './models/PricingTemplate'

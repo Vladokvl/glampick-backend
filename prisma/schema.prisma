@@ -85,6 +85,7 @@ model User {
   locations Location[]
   orders    Order[]
   sessions  Session[]
+  invoices  SubscriptionInvoice[]
 
   @@index([role])
 }
@@ -102,6 +103,24 @@ model Session {
   updatedAt        DateTime @updatedAt
 
   @@index([userId, isRevoked])
+}
+
+// ─── Рахунки та оплати підписок SaaS (B2B Хости) ─────────
+
+model SubscriptionInvoice {
+  id           String           @id @default(uuid())
+  userId       String
+  user         User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tier         SubscriptionTier
+  amount       Decimal          @db.Decimal(10, 2)
+  currency     String           @default("UAH")
+  status       PaymentStatus    @default(UNPAID)
+  provider     String?          @default("MOCK")
+  periodMonths Int              @default(1)
+  createdAt    DateTime         @default(now())
+  paidAt       DateTime?
+
+  @@index([userId, status])
 }
 
 // ─── Локація (Комплекс відпочинку) ────────────────────────
