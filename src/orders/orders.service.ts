@@ -17,6 +17,7 @@ import {
   assertAccommodationFree,
   assertSharedAssetFree,
 } from './helpers/conflict-detector.helper';
+import { NotificationsService } from '../notifications/notifications.service';
 import {
   BookingType,
   OrderStatus,
@@ -33,6 +34,7 @@ export class OrdersService {
   constructor(
     private readonly pricingEngine: PricingEngineService,
     private readonly eventsGateway: EventsGateway,
+    private readonly notificationsService: NotificationsService,
   ) {}
 
   async getCheckoutConfig(locationId: string) {
@@ -46,6 +48,7 @@ export class OrdersService {
         allowDeposit: true,
         depositPercent: true,
         currency: true,
+        owner: { select: { email: true } },
       },
     });
 
@@ -240,6 +243,29 @@ export class OrdersService {
         orderId: order.id,
         accommodationId: dto.accommodationId,
       });
+
+      // Send email notifications for manual booking
+      const emailPayload = {
+        id: order.id,
+        guestName: order.guestName,
+        guestEmail: order.guestEmail,
+        guestPhone: order.guestPhone,
+        locationName: location.name,
+        totalPrice: order.totalPrice.toString(),
+        currency: order.currency,
+        cancellationSecretToken: token,
+        checkInDate: dto.checkInDate,
+        checkOutDate: dto.checkOutDate,
+      };
+
+      void this.notificationsService.sendOrderReceived(emailPayload);
+
+      if (location.owner?.email) {
+        void this.notificationsService.sendHostNewBooking(
+          emailPayload,
+          location.owner.email,
+        );
+      }
     }
 
     return {
@@ -281,7 +307,7 @@ export class OrdersService {
   async cancelOrderByGuest(dto: CancelOrderDto) {
     const order = await prisma.order.findUnique({
       where: { cancellationSecretToken: dto.token },
-      include: { items: true },
+      include: { items: true, location: true },
     });
 
     if (!order) {
@@ -307,6 +333,17 @@ export class OrdersService {
     this.eventsGateway.notifySlotRelease({
       locationId: order.locationId,
       orderId: order.id,
+    });
+
+    // Send cancellation email to guest
+    void this.notificationsService.sendOrderCancelled({
+      id: order.id,
+      guestName: order.guestName,
+      guestEmail: order.guestEmail,
+      guestPhone: order.guestPhone,
+      locationName: order.location?.name ?? 'GlamPick',
+      totalPrice: order.totalPrice ? order.totalPrice.toString() : '0',
+      currency: order.currency ?? 'UAH',
     });
 
     return {

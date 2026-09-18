@@ -17,12 +17,18 @@ import { AvailabilityModule } from './availability/availability.module';
 import { UploadsModule } from './uploads/uploads.module';
 import { EventsModule } from './events/events.module';
 import { OrdersModule } from './orders/orders.module';
+import { PaymentsModule } from './payments/payments.module';
+import { ScheduleModule } from '@nestjs/schedule';
+import { TasksModule } from './tasks/tasks.module';
+import { NotificationsModule } from './notifications/notifications.module';
+import { CatalogModule } from './catalog/catalog.module';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
     }),
+    ScheduleModule.forRoot(),
     UsersModule,
     AuthModule,
     LocationsModule,
@@ -38,6 +44,10 @@ import { OrdersModule } from './orders/orders.module';
     UploadsModule,
     EventsModule,
     OrdersModule,
+    PaymentsModule,
+    TasksModule,
+    NotificationsModule,
+    CatalogModule,
   ],
   controllers: [AppController],
   providers: [AppService],

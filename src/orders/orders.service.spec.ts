@@ -71,7 +71,18 @@ describe('OrdersService', () => {
       notifySlotBooked: jest.fn(),
     } as any;
 
-    service = new OrdersService(pricingEngine, eventsGateway);
+    const notificationsService = {
+      sendOrderReceived: jest.fn().mockResolvedValue(true),
+      sendOrderConfirmed: jest.fn().mockResolvedValue(true),
+      sendOrderCancelled: jest.fn().mockResolvedValue(true),
+      sendHostNewBooking: jest.fn().mockResolvedValue(true),
+    } as any;
+
+    service = new OrdersService(
+      pricingEngine,
+      eventsGateway,
+      notificationsService,
+    );
     jest.clearAllMocks();
   });
 
@@ -246,6 +257,8 @@ describe('OrdersService', () => {
         id: 'ord-1',
         locationId: 'loc-1',
         status: OrderStatus.PENDING_PAYMENT,
+        totalPrice: 5000,
+        currency: 'UAH',
         items: [],
       });
 
