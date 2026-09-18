@@ -1,28 +1,51 @@
 services:
   db:
     container_name: postgres
-    image: postgres:16-alpine # краще зафіксувати версію замість latest
+    image: postgres:16-alpine
     environment:
-      POSTGRES_USER: ${DB_USER}
-      POSTGRES_PASSWORD: ${DB_PASSWORD}
-      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER:-glampick}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-glampick_secret}
+      POSTGRES_DB: ${DB_NAME:-glampick}
       PGDATA: /data/postgres
     volumes:
       - db:/data/postgres
     ports:
-      - "${DB_PORT}:5432"
+      - "${DB_PORT:-5432}:5432"
     networks:
-      - db
+      - app-network
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-glampick} -d ${DB_NAME:-glampick}"]
       interval: 10s
       timeout: 5s
       retries: 5
 
+  api:
+    container_name: glampick_api
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: postgresql://${DB_USER:-glampick}:${DB_PASSWORD:-glampick_secret}@db:5432/${DB_NAME:-glampick}?schema=public
+      JWT_SECRET: ${JWT_SECRET:-super_secret_jwt_key_glampick}
+      RESEND_KEY: ${RESEND_KEY:-}
+    volumes:
+      - uploads_data:/usr/src/app/uploads
+    ports:
+      - "4000:4000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - app-network
+    restart: unless-stopped
+
 networks:
-  db:
+  app-network:
     driver: bridge
 
 volumes:
   db:
+  uploads_data:

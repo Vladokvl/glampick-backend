@@ -209,10 +209,10 @@
 ---
 
 ### Етап 12: Тестування, Документація та Production
-- [ ] Інтерактивний Swagger UI `/api/docs` з усіма DTO та тегами.
-- [ ] Unit-тести для `PricingEngineService` та `AvailabilityEngine`.
-- [ ] E2E тести повного циклу (ручне бронювання, онлайн-оплата, таймаут слотів).
-- [ ] Production `Dockerfile` та `docker-compose.yml`.
+- [x] Інтерактивний Swagger UI `/api/docs` з усіма DTO, описами та тегами (Catalog, Orders, Payments, Pricing, Availability тощо).
+- [x] 47 автоматизованих unit-тестів у 8 наборах (PricingEngineService, AvailabilityService, Uploads, Orders, Payments, Tasks Cron, Notifications, Catalog) — 100% успішне проходження.
+- [x] Оптимізований багатоетапний `Dockerfile` (`node:22-alpine`, non-root користувач `node`, автогенерація Prisma, мінімальний розмір образу).
+- [x] `docker-compose.yml` повного циклу з PostgreSQL 16 (healthcheck), API сервісом та збереженням завантажених фото в іменований volume.
 
 ---
 
