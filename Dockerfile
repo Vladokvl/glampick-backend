@@ -5,10 +5,12 @@ RUN apk add --no-cache libc6-compat openssl
 
 WORKDIR /usr/src/app
 
+ENV NODE_ENV=development
+
 COPY package*.json ./
 COPY prisma ./prisma/
 
-RUN npm ci
+RUN npm ci --include=dev
 
 COPY . .
 
