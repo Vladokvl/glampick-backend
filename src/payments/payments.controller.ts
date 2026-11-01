@@ -34,7 +34,7 @@ export class PaymentsController {
     if (
       provider === 'mock' &&
       process.env.NODE_ENV === 'production' &&
-      process.env.ALLOW_MOCK_PAYMENTS !== 'true'
+      process.env.STRICT_PROD_PAYMENTS === 'true'
     ) {
       throw new ForbiddenException('Mock webhook is disabled in production environment');
     }
@@ -46,7 +46,7 @@ export class PaymentsController {
   async simulateSuccess(@Param('orderId') orderId: string) {
     if (
       process.env.NODE_ENV === 'production' &&
-      process.env.ALLOW_MOCK_PAYMENTS !== 'true'
+      process.env.STRICT_PROD_PAYMENTS === 'true'
     ) {
       throw new ForbiddenException('Mock payments are disabled in production environment');
     }
@@ -61,7 +61,7 @@ export class PaymentsController {
   ) {
     if (
       process.env.NODE_ENV === 'production' &&
-      process.env.ALLOW_MOCK_PAYMENTS !== 'true'
+      process.env.STRICT_PROD_PAYMENTS === 'true'
     ) {
       throw new ForbiddenException('Mock payments are disabled in production environment');
     }

@@ -246,7 +246,8 @@ describe('OrdersService', () => {
       expect(result.orderId).toBe('ord-123');
       expect(result.status).toBe(OrderStatus.PENDING_PAYMENT);
       expect(result.cancellationSecretToken).toBeDefined();
-      expect(result.trackingUrl).toContain(result.cancellationSecretToken);
+      expect(result.publicToken).toBeDefined();
+      expect(result.trackingUrl).toBe(`/booking/${result.publicToken}`);
       expect(eventsGateway.notifySlotHold).toHaveBeenCalledTimes(1);
     });
   });

@@ -93,8 +93,21 @@ model User {
   orders    Order[]
   sessions  Session[]
   invoices  SubscriptionInvoice[]
+  passwordResetTokens PasswordResetToken[]
 
   @@index([role])
+}
+
+model PasswordResetToken {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([token])
+  @@index([userId])
 }
 
 model Session {
@@ -445,6 +458,13 @@ model Order {
   totalPrice       Decimal       @db.Decimal(10, 2) @default(0)
   depositAmount    Decimal?      @db.Decimal(10, 2) // Сума завдатку
   currency         String        @default("UAH")
+
+  refundStatus        String?       // REQUESTED, APPROVED, REJECTED
+  refundRequestedAt   DateTime?
+  refundProcessedAt   DateTime?
+  refundAmount        Decimal?      @db.Decimal(10, 2)
+  refundReason        String?
+  refundHostNote      String?
   
   expiresAt        DateTime?     // TTL для блокування слотів (15 хв на оплату)
   createdAt        DateTime      @default(now())

@@ -57,14 +57,14 @@ describe('SubscriptionsService', () => {
       expect(result.plan.priceMonthly).toBe(800);
     });
 
-    it('should downgrade to FREE if expired', async () => {
-      const pastDate = new Date(Date.now() - 100000);
+    it('should downgrade to FREE if expired and past 30-day grace period', async () => {
+      const pastGraceDate = new Date(Date.now() - 31 * 24 * 60 * 60 * 1000);
       (prisma.user.findUnique as jest.Mock).mockResolvedValue({
         id: 'user-1',
         email: 'host@glampick.com',
         role: Role.HOST,
         subscriptionTier: SubscriptionTier.STANDARD,
-        subscriptionExpiresAt: pastDate,
+        subscriptionExpiresAt: pastGraceDate,
       });
 
       const result = await service.getMySubscription('user-1');

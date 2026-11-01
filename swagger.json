@@ -301,6 +301,56 @@
         ]
       }
     },
+    "/api/auth/forgot-password": {
+      "post": {
+        "operationId": "AuthController_forgotPassword",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForgotPasswordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Запит на відновлення пароля (надсилання одноразового посилання на email)",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/auth/reset-password": {
+      "post": {
+        "operationId": "AuthController_resetPassword",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResetPasswordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Встановлення нового пароля за секретним токеном з email",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
     "/api/locations": {
       "post": {
         "operationId": "LocationsController_create",
@@ -1747,6 +1797,52 @@
         ]
       }
     },
+    "/api/admin/orders/{id}/refund/approve": {
+      "patch": {
+        "operationId": "AdminOrdersController_approveRefund",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AdminOrders"
+        ]
+      }
+    },
+    "/api/admin/orders/{id}/refund/reject": {
+      "patch": {
+        "operationId": "AdminOrdersController_rejectRefund",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AdminOrders"
+        ]
+      }
+    },
     "/api/admin/orders/{id}/items": {
       "post": {
         "operationId": "AdminOrdersController_addServiceItem",
@@ -2249,14 +2345,7 @@
         ],
         "responses": {
           "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
+            "description": ""
           }
         },
         "summary": "Перегляд електронного квитка та статусу замовлення за секретним токеном",
@@ -2290,14 +2379,7 @@
         },
         "responses": {
           "201": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
+            "description": ""
           }
         },
         "summary": "Дозамовлення додаткової послуги (чану/джакузі) гостем за секретним токеном квитка",
@@ -2322,7 +2404,14 @@
         },
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         },
         "summary": "Самостійне скасування замовлення гостем за токеном скасування",
@@ -2763,6 +2852,21 @@
           "Subscriptions"
         ]
       }
+    },
+    "/api/health": {
+      "get": {
+        "operationId": "HealthController_check",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Перевірка працездатності бекенду, БД та пам’яті",
+        "tags": [
+          "Health"
+        ]
+      }
     }
   },
   "info": {
@@ -2933,6 +3037,37 @@
         },
         "required": [
           "refreshToken"
+        ]
+      },
+      "ForgotPasswordDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "example": "host@glampick.ua"
+          }
+        },
+        "required": [
+          "email"
+        ]
+      },
+      "ResetPasswordDto": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "Секретний токен відновлення з email"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 6,
+            "description": "Новий пароль користувача (мінімум 6 символів)"
+          }
+        },
+        "required": [
+          "token",
+          "password"
         ]
       },
       "CreateLocationDto": {
@@ -3619,6 +3754,9 @@
         "type": "object",
         "properties": {
           "token": {
+            "type": "string"
+          },
+          "cancellationSecret": {
             "type": "string"
           },
           "reason": {

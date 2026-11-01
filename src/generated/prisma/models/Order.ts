@@ -29,11 +29,13 @@ export type AggregateOrder = {
 export type OrderAvgAggregateOutputType = {
   totalPrice: runtime.Decimal | null
   depositAmount: runtime.Decimal | null
+  refundAmount: runtime.Decimal | null
 }
 
 export type OrderSumAggregateOutputType = {
   totalPrice: runtime.Decimal | null
   depositAmount: runtime.Decimal | null
+  refundAmount: runtime.Decimal | null
 }
 
 export type OrderMinAggregateOutputType = {
@@ -55,6 +57,12 @@ export type OrderMinAggregateOutputType = {
   totalPrice: runtime.Decimal | null
   depositAmount: runtime.Decimal | null
   currency: string | null
+  refundStatus: string | null
+  refundRequestedAt: Date | null
+  refundProcessedAt: Date | null
+  refundAmount: runtime.Decimal | null
+  refundReason: string | null
+  refundHostNote: string | null
   expiresAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -79,6 +87,12 @@ export type OrderMaxAggregateOutputType = {
   totalPrice: runtime.Decimal | null
   depositAmount: runtime.Decimal | null
   currency: string | null
+  refundStatus: string | null
+  refundRequestedAt: Date | null
+  refundProcessedAt: Date | null
+  refundAmount: runtime.Decimal | null
+  refundReason: string | null
+  refundHostNote: string | null
   expiresAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -103,6 +117,12 @@ export type OrderCountAggregateOutputType = {
   totalPrice: number
   depositAmount: number
   currency: number
+  refundStatus: number
+  refundRequestedAt: number
+  refundProcessedAt: number
+  refundAmount: number
+  refundReason: number
+  refundHostNote: number
   expiresAt: number
   createdAt: number
   updatedAt: number
@@ -113,11 +133,13 @@ export type OrderCountAggregateOutputType = {
 export type OrderAvgAggregateInputType = {
   totalPrice?: true
   depositAmount?: true
+  refundAmount?: true
 }
 
 export type OrderSumAggregateInputType = {
   totalPrice?: true
   depositAmount?: true
+  refundAmount?: true
 }
 
 export type OrderMinAggregateInputType = {
@@ -139,6 +161,12 @@ export type OrderMinAggregateInputType = {
   totalPrice?: true
   depositAmount?: true
   currency?: true
+  refundStatus?: true
+  refundRequestedAt?: true
+  refundProcessedAt?: true
+  refundAmount?: true
+  refundReason?: true
+  refundHostNote?: true
   expiresAt?: true
   createdAt?: true
   updatedAt?: true
@@ -163,6 +191,12 @@ export type OrderMaxAggregateInputType = {
   totalPrice?: true
   depositAmount?: true
   currency?: true
+  refundStatus?: true
+  refundRequestedAt?: true
+  refundProcessedAt?: true
+  refundAmount?: true
+  refundReason?: true
+  refundHostNote?: true
   expiresAt?: true
   createdAt?: true
   updatedAt?: true
@@ -187,6 +221,12 @@ export type OrderCountAggregateInputType = {
   totalPrice?: true
   depositAmount?: true
   currency?: true
+  refundStatus?: true
+  refundRequestedAt?: true
+  refundProcessedAt?: true
+  refundAmount?: true
+  refundReason?: true
+  refundHostNote?: true
   expiresAt?: true
   createdAt?: true
   updatedAt?: true
@@ -298,6 +338,12 @@ export type OrderGroupByOutputType = {
   totalPrice: runtime.Decimal
   depositAmount: runtime.Decimal | null
   currency: string
+  refundStatus: string | null
+  refundRequestedAt: Date | null
+  refundProcessedAt: Date | null
+  refundAmount: runtime.Decimal | null
+  refundReason: string | null
+  refundHostNote: string | null
   expiresAt: Date | null
   createdAt: Date
   updatedAt: Date
@@ -345,6 +391,12 @@ export type OrderWhereInput = {
   totalPrice?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   depositAmount?: Prisma.DecimalNullableFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringFilter<"Order"> | string
+  refundStatus?: Prisma.StringNullableFilter<"Order"> | string | null
+  refundRequestedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
+  refundProcessedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
+  refundAmount?: Prisma.DecimalNullableFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundReason?: Prisma.StringNullableFilter<"Order"> | string | null
+  refundHostNote?: Prisma.StringNullableFilter<"Order"> | string | null
   expiresAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
@@ -372,6 +424,12 @@ export type OrderOrderByWithRelationInput = {
   totalPrice?: Prisma.SortOrder
   depositAmount?: Prisma.SortOrderInput | Prisma.SortOrder
   currency?: Prisma.SortOrder
+  refundStatus?: Prisma.SortOrderInput | Prisma.SortOrder
+  refundRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  refundProcessedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  refundAmount?: Prisma.SortOrderInput | Prisma.SortOrder
+  refundReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  refundHostNote?: Prisma.SortOrderInput | Prisma.SortOrder
   expiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -402,6 +460,12 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   totalPrice?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   depositAmount?: Prisma.DecimalNullableFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringFilter<"Order"> | string
+  refundStatus?: Prisma.StringNullableFilter<"Order"> | string | null
+  refundRequestedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
+  refundProcessedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
+  refundAmount?: Prisma.DecimalNullableFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundReason?: Prisma.StringNullableFilter<"Order"> | string | null
+  refundHostNote?: Prisma.StringNullableFilter<"Order"> | string | null
   expiresAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
@@ -429,6 +493,12 @@ export type OrderOrderByWithAggregationInput = {
   totalPrice?: Prisma.SortOrder
   depositAmount?: Prisma.SortOrderInput | Prisma.SortOrder
   currency?: Prisma.SortOrder
+  refundStatus?: Prisma.SortOrderInput | Prisma.SortOrder
+  refundRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  refundProcessedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  refundAmount?: Prisma.SortOrderInput | Prisma.SortOrder
+  refundReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  refundHostNote?: Prisma.SortOrderInput | Prisma.SortOrder
   expiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -461,6 +531,12 @@ export type OrderScalarWhereWithAggregatesInput = {
   totalPrice?: Prisma.DecimalWithAggregatesFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   depositAmount?: Prisma.DecimalNullableWithAggregatesFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringWithAggregatesFilter<"Order"> | string
+  refundStatus?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  refundRequestedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
+  refundProcessedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
+  refundAmount?: Prisma.DecimalNullableWithAggregatesFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundReason?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  refundHostNote?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   expiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
@@ -483,6 +559,12 @@ export type OrderCreateInput = {
   totalPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string
   depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string
+  refundStatus?: string | null
+  refundRequestedAt?: Date | string | null
+  refundProcessedAt?: Date | string | null
+  refundAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundReason?: string | null
+  refundHostNote?: string | null
   expiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -510,6 +592,12 @@ export type OrderUncheckedCreateInput = {
   totalPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string
   depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string
+  refundStatus?: string | null
+  refundRequestedAt?: Date | string | null
+  refundProcessedAt?: Date | string | null
+  refundAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundReason?: string | null
+  refundHostNote?: string | null
   expiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -533,6 +621,12 @@ export type OrderUpdateInput = {
   totalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   depositAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  refundStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundProcessedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundHostNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -560,6 +654,12 @@ export type OrderUncheckedUpdateInput = {
   totalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   depositAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  refundStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundProcessedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundHostNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -585,6 +685,12 @@ export type OrderCreateManyInput = {
   totalPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string
   depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string
+  refundStatus?: string | null
+  refundRequestedAt?: Date | string | null
+  refundProcessedAt?: Date | string | null
+  refundAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundReason?: string | null
+  refundHostNote?: string | null
   expiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -607,6 +713,12 @@ export type OrderUpdateManyMutationInput = {
   totalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   depositAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  refundStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundProcessedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundHostNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -631,6 +743,12 @@ export type OrderUncheckedUpdateManyInput = {
   totalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   depositAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  refundStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundProcessedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundHostNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -665,6 +783,12 @@ export type OrderCountOrderByAggregateInput = {
   totalPrice?: Prisma.SortOrder
   depositAmount?: Prisma.SortOrder
   currency?: Prisma.SortOrder
+  refundStatus?: Prisma.SortOrder
+  refundRequestedAt?: Prisma.SortOrder
+  refundProcessedAt?: Prisma.SortOrder
+  refundAmount?: Prisma.SortOrder
+  refundReason?: Prisma.SortOrder
+  refundHostNote?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -673,6 +797,7 @@ export type OrderCountOrderByAggregateInput = {
 export type OrderAvgOrderByAggregateInput = {
   totalPrice?: Prisma.SortOrder
   depositAmount?: Prisma.SortOrder
+  refundAmount?: Prisma.SortOrder
 }
 
 export type OrderMaxOrderByAggregateInput = {
@@ -694,6 +819,12 @@ export type OrderMaxOrderByAggregateInput = {
   totalPrice?: Prisma.SortOrder
   depositAmount?: Prisma.SortOrder
   currency?: Prisma.SortOrder
+  refundStatus?: Prisma.SortOrder
+  refundRequestedAt?: Prisma.SortOrder
+  refundProcessedAt?: Prisma.SortOrder
+  refundAmount?: Prisma.SortOrder
+  refundReason?: Prisma.SortOrder
+  refundHostNote?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -718,6 +849,12 @@ export type OrderMinOrderByAggregateInput = {
   totalPrice?: Prisma.SortOrder
   depositAmount?: Prisma.SortOrder
   currency?: Prisma.SortOrder
+  refundStatus?: Prisma.SortOrder
+  refundRequestedAt?: Prisma.SortOrder
+  refundProcessedAt?: Prisma.SortOrder
+  refundAmount?: Prisma.SortOrder
+  refundReason?: Prisma.SortOrder
+  refundHostNote?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -726,6 +863,7 @@ export type OrderMinOrderByAggregateInput = {
 export type OrderSumOrderByAggregateInput = {
   totalPrice?: Prisma.SortOrder
   depositAmount?: Prisma.SortOrder
+  refundAmount?: Prisma.SortOrder
 }
 
 export type OrderScalarRelationFilter = {
@@ -860,6 +998,12 @@ export type OrderCreateWithoutUserInput = {
   totalPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string
   depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string
+  refundStatus?: string | null
+  refundRequestedAt?: Date | string | null
+  refundProcessedAt?: Date | string | null
+  refundAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundReason?: string | null
+  refundHostNote?: string | null
   expiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -885,6 +1029,12 @@ export type OrderUncheckedCreateWithoutUserInput = {
   totalPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string
   depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string
+  refundStatus?: string | null
+  refundRequestedAt?: Date | string | null
+  refundProcessedAt?: Date | string | null
+  refundAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundReason?: string | null
+  refundHostNote?: string | null
   expiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -939,6 +1089,12 @@ export type OrderScalarWhereInput = {
   totalPrice?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   depositAmount?: Prisma.DecimalNullableFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringFilter<"Order"> | string
+  refundStatus?: Prisma.StringNullableFilter<"Order"> | string | null
+  refundRequestedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
+  refundProcessedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
+  refundAmount?: Prisma.DecimalNullableFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundReason?: Prisma.StringNullableFilter<"Order"> | string | null
+  refundHostNote?: Prisma.StringNullableFilter<"Order"> | string | null
   expiresAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
@@ -961,6 +1117,12 @@ export type OrderCreateWithoutLocationInput = {
   totalPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string
   depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string
+  refundStatus?: string | null
+  refundRequestedAt?: Date | string | null
+  refundProcessedAt?: Date | string | null
+  refundAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundReason?: string | null
+  refundHostNote?: string | null
   expiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -986,6 +1148,12 @@ export type OrderUncheckedCreateWithoutLocationInput = {
   totalPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string
   depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string
+  refundStatus?: string | null
+  refundRequestedAt?: Date | string | null
+  refundProcessedAt?: Date | string | null
+  refundAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundReason?: string | null
+  refundHostNote?: string | null
   expiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1035,6 +1203,12 @@ export type OrderCreateWithoutItemsInput = {
   totalPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string
   depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string
+  refundStatus?: string | null
+  refundRequestedAt?: Date | string | null
+  refundProcessedAt?: Date | string | null
+  refundAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundReason?: string | null
+  refundHostNote?: string | null
   expiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1061,6 +1235,12 @@ export type OrderUncheckedCreateWithoutItemsInput = {
   totalPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string
   depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string
+  refundStatus?: string | null
+  refundRequestedAt?: Date | string | null
+  refundProcessedAt?: Date | string | null
+  refundAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundReason?: string | null
+  refundHostNote?: string | null
   expiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1099,6 +1279,12 @@ export type OrderUpdateWithoutItemsInput = {
   totalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   depositAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  refundStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundProcessedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundHostNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1125,6 +1311,12 @@ export type OrderUncheckedUpdateWithoutItemsInput = {
   totalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   depositAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  refundStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundProcessedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundHostNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1148,6 +1340,12 @@ export type OrderCreateManyUserInput = {
   totalPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string
   depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string
+  refundStatus?: string | null
+  refundRequestedAt?: Date | string | null
+  refundProcessedAt?: Date | string | null
+  refundAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundReason?: string | null
+  refundHostNote?: string | null
   expiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1170,6 +1368,12 @@ export type OrderUpdateWithoutUserInput = {
   totalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   depositAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  refundStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundProcessedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundHostNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1195,6 +1399,12 @@ export type OrderUncheckedUpdateWithoutUserInput = {
   totalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   depositAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  refundStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundProcessedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundHostNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1219,6 +1429,12 @@ export type OrderUncheckedUpdateManyWithoutUserInput = {
   totalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   depositAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  refundStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundProcessedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundHostNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1242,6 +1458,12 @@ export type OrderCreateManyLocationInput = {
   totalPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string
   depositAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: string
+  refundStatus?: string | null
+  refundRequestedAt?: Date | string | null
+  refundProcessedAt?: Date | string | null
+  refundAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundReason?: string | null
+  refundHostNote?: string | null
   expiresAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1264,6 +1486,12 @@ export type OrderUpdateWithoutLocationInput = {
   totalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   depositAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  refundStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundProcessedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundHostNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1289,6 +1517,12 @@ export type OrderUncheckedUpdateWithoutLocationInput = {
   totalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   depositAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  refundStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundProcessedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundHostNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1313,6 +1547,12 @@ export type OrderUncheckedUpdateManyWithoutLocationInput = {
   totalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   depositAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
+  refundStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundProcessedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  refundAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundHostNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1368,6 +1608,12 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   totalPrice?: boolean
   depositAmount?: boolean
   currency?: boolean
+  refundStatus?: boolean
+  refundRequestedAt?: boolean
+  refundProcessedAt?: boolean
+  refundAmount?: boolean
+  refundReason?: boolean
+  refundHostNote?: boolean
   expiresAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1396,6 +1642,12 @@ export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   totalPrice?: boolean
   depositAmount?: boolean
   currency?: boolean
+  refundStatus?: boolean
+  refundRequestedAt?: boolean
+  refundProcessedAt?: boolean
+  refundAmount?: boolean
+  refundReason?: boolean
+  refundHostNote?: boolean
   expiresAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1422,6 +1674,12 @@ export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   totalPrice?: boolean
   depositAmount?: boolean
   currency?: boolean
+  refundStatus?: boolean
+  refundRequestedAt?: boolean
+  refundProcessedAt?: boolean
+  refundAmount?: boolean
+  refundReason?: boolean
+  refundHostNote?: boolean
   expiresAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1448,12 +1706,18 @@ export type OrderSelectScalar = {
   totalPrice?: boolean
   depositAmount?: boolean
   currency?: boolean
+  refundStatus?: boolean
+  refundRequestedAt?: boolean
+  refundProcessedAt?: boolean
+  refundAmount?: boolean
+  refundReason?: boolean
+  refundHostNote?: boolean
   expiresAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "locationId" | "userId" | "status" | "paymentStatus" | "bookingType" | "paymentType" | "paymentProvider" | "cartToken" | "publicToken" | "cancellationSecretToken" | "guestName" | "guestEmail" | "guestPhone" | "notes" | "totalPrice" | "depositAmount" | "currency" | "expiresAt" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
+export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "locationId" | "userId" | "status" | "paymentStatus" | "bookingType" | "paymentType" | "paymentProvider" | "cartToken" | "publicToken" | "cancellationSecretToken" | "guestName" | "guestEmail" | "guestPhone" | "notes" | "totalPrice" | "depositAmount" | "currency" | "refundStatus" | "refundRequestedAt" | "refundProcessedAt" | "refundAmount" | "refundReason" | "refundHostNote" | "expiresAt" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
 export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
   user?: boolean | Prisma.Order$userArgs<ExtArgs>
@@ -1495,6 +1759,12 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     totalPrice: runtime.Decimal
     depositAmount: runtime.Decimal | null
     currency: string
+    refundStatus: string | null
+    refundRequestedAt: Date | null
+    refundProcessedAt: Date | null
+    refundAmount: runtime.Decimal | null
+    refundReason: string | null
+    refundHostNote: string | null
     expiresAt: Date | null
     createdAt: Date
     updatedAt: Date
@@ -1942,6 +2212,12 @@ export interface OrderFieldRefs {
   readonly totalPrice: Prisma.FieldRef<"Order", 'Decimal'>
   readonly depositAmount: Prisma.FieldRef<"Order", 'Decimal'>
   readonly currency: Prisma.FieldRef<"Order", 'String'>
+  readonly refundStatus: Prisma.FieldRef<"Order", 'String'>
+  readonly refundRequestedAt: Prisma.FieldRef<"Order", 'DateTime'>
+  readonly refundProcessedAt: Prisma.FieldRef<"Order", 'DateTime'>
+  readonly refundAmount: Prisma.FieldRef<"Order", 'Decimal'>
+  readonly refundReason: Prisma.FieldRef<"Order", 'String'>
+  readonly refundHostNote: Prisma.FieldRef<"Order", 'String'>
   readonly expiresAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Order", 'DateTime'>

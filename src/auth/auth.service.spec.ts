@@ -50,9 +50,14 @@ describe('AuthService', () => {
       signAsync: jest.fn().mockResolvedValue('mock-access-token-3h'),
     };
 
+    const notificationsService = {
+      sendPasswordReset: jest.fn().mockResolvedValue(true),
+    };
+
     service = new AuthService(
       usersService as UsersService,
       jwtService as JwtService,
+      notificationsService as any,
     );
 
     jest.clearAllMocks();

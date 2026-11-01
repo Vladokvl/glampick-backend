@@ -21,7 +21,7 @@ RUN npm prune --omit=dev
 # ── Stage 2: Production runner stage ──
 FROM node:22-alpine AS runner
 
-RUN apk add --no-cache libc6-compat openssl
+RUN apk add --no-cache libc6-compat openssl curl
 
 WORKDIR /usr/src/app
 
@@ -39,4 +39,7 @@ USER node
 
 EXPOSE 4000
 
-CMD ["node", "dist/main.js"]
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD curl -f http://localhost:4000/api/health || exit 1
+
+CMD ["npm", "run", "start:prod"]

@@ -22,8 +22,12 @@ export class AdminOrdersService {
     await this.locationsService.findOne(locationId, userId, role);
 
     const where: any = { locationId };
-    if (filter.status) where.status = filter.status;
-    if (filter.paymentStatus) where.paymentStatus = filter.paymentStatus;
+    if ((filter as any).status === 'REFUND_REQUESTED' || (filter as any).refundStatus === 'REQUESTED') {
+      where.refundStatus = 'REQUESTED';
+    } else {
+      if (filter.status) where.status = filter.status;
+      if (filter.paymentStatus) where.paymentStatus = filter.paymentStatus;
+    }
 
     return await prisma.order.findMany({
       where,
@@ -199,12 +203,62 @@ export class AdminOrdersService {
       data: {
         status: OrderStatus.CANCELLED,
         paymentStatus: PaymentStatus.REFUNDED,
+        refundStatus: 'APPROVED',
+        refundProcessedAt: new Date(),
       },
     });
 
     this.eventsGateway.notifySlotRelease({
       locationId: order.locationId,
       orderId: order.id,
+    });
+
+    return updated;
+  }
+
+  // 5.3. Схвалити запит гостя на повернення коштів
+  async approveRefund(id: string, userId: string, role: Role) {
+    const order = await this.findOne(id, userId, role);
+
+    const updated = await prisma.order.update({
+      where: { id },
+      data: {
+        status: OrderStatus.CANCELLED,
+        paymentStatus: PaymentStatus.REFUNDED,
+        refundStatus: 'APPROVED',
+        refundProcessedAt: new Date(),
+      },
+    });
+
+    this.eventsGateway.notifySlotRelease({
+      locationId: order.locationId,
+      orderId: order.id,
+    });
+
+    void this.notificationsService.sendOrderCancelled({
+      id: order.id,
+      guestName: order.guestName,
+      guestEmail: order.guestEmail,
+      guestPhone: order.guestPhone,
+      locationName: order.location?.name ?? 'GlamPick',
+      totalPrice: order.totalPrice ? order.totalPrice.toString() : '0',
+      currency: order.currency ?? 'UAH',
+    });
+
+    return updated;
+  }
+
+  // 5.4. Відхилити запит гостя на повернення коштів
+  async rejectRefund(id: string, note: string | undefined, userId: string, role: Role) {
+    await this.findOne(id, userId, role);
+
+    const updated = await prisma.order.update({
+      where: { id },
+      data: {
+        refundStatus: 'REJECTED',
+        refundHostNote: note,
+        refundProcessedAt: new Date(),
+      },
     });
 
     return updated;

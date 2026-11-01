@@ -1,6 +1,9 @@
 import { SafeUserEntity } from '@/users/entities/user.entity';
 import { UsersService } from '@/users/users.service';
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { Injectable, UnauthorizedException, BadRequestException } from '@nestjs/common';
+import { NotificationsService } from '@/notifications/notifications.service';
+import { ForgotPasswordDto } from './dto/forgot-password.dto';
+import { ResetPasswordDto } from './dto/reset-password.dto';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
 import * as crypto from 'crypto';
@@ -20,6 +23,7 @@ export class AuthService {
   constructor(
     private readonly usersService: UsersService,
     private readonly jwtService: JwtService,
+    private readonly notificationsService: NotificationsService,
   ) {}
 
   private hashToken(token: string): string {
@@ -153,5 +157,71 @@ export class AuthService {
     });
 
     return { message: 'Усі активні сесії користувача відкликано' };
+  }
+
+  async forgotPassword(dto: ForgotPasswordDto) {
+    const user = await prisma.user.findUnique({
+      where: { email: dto.email.toLowerCase().trim() },
+    });
+
+    if (!user) {
+      return {
+        success: true,
+        message: 'Якщо обліковий запис із цією адресою існує, ми надіслали інструкції для скидання пароля.',
+      };
+    }
+
+    const token = crypto.randomBytes(32).toString('hex');
+    const expiresAt = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
+
+    await prisma.passwordResetToken.create({
+      data: {
+        token,
+        userId: user.id,
+        expiresAt,
+      },
+    });
+
+    const frontendUrl = process.env.FRONTEND_URL || 'https://glampick.zhovtok.work';
+    const resetLink = `${frontendUrl}/reset-password?token=${token}`;
+
+    void this.notificationsService.sendPasswordReset(user.email, resetLink, user.name || undefined);
+
+    return {
+      success: true,
+      message: 'Якщо обліковий запис із цією адресою існує, ми надіслали інструкції для скидання пароля.',
+    };
+  }
+
+  async resetPassword(dto: ResetPasswordDto) {
+    const resetRecord = await prisma.passwordResetToken.findUnique({
+      where: { token: dto.token },
+      include: { user: true },
+    });
+
+    if (!resetRecord || resetRecord.expiresAt < new Date()) {
+      throw new BadRequestException('Посилання для зміни пароля недійсне або термін його дії минув.');
+    }
+
+    const passwordHash = await bcrypt.hash(dto.password, 10);
+
+    await prisma.$transaction([
+      prisma.user.update({
+        where: { id: resetRecord.userId },
+        data: { passwordHash },
+      }),
+      prisma.passwordResetToken.delete({
+        where: { id: resetRecord.id },
+      }),
+      prisma.session.updateMany({
+        where: { userId: resetRecord.userId, isRevoked: false },
+        data: { isRevoked: true },
+      }),
+    ]);
+
+    return {
+      success: true,
+      message: 'Пароль успішно змінено. Тепер ви можете увійти з новим паролем.',
+    };
   }
 }

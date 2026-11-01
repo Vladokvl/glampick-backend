@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
+  PasswordResetToken: 'PasswordResetToken',
   Session: 'Session',
   SubscriptionInvoice: 'SubscriptionInvoice',
   Location: 'Location',
@@ -99,6 +100,17 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const PasswordResetTokenScalarFieldEnum = {
+  id: 'id',
+  token: 'token',
+  userId: 'userId',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type PasswordResetTokenScalarFieldEnum = (typeof PasswordResetTokenScalarFieldEnum)[keyof typeof PasswordResetTokenScalarFieldEnum]
 
 
 export const SessionScalarFieldEnum = {
@@ -335,6 +347,12 @@ export const OrderScalarFieldEnum = {
   totalPrice: 'totalPrice',
   depositAmount: 'depositAmount',
   currency: 'currency',
+  refundStatus: 'refundStatus',
+  refundRequestedAt: 'refundRequestedAt',
+  refundProcessedAt: 'refundProcessedAt',
+  refundAmount: 'refundAmount',
+  refundReason: 'refundReason',
+  refundHostNote: 'refundHostNote',
   expiresAt: 'expiresAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

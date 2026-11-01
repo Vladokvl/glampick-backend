@@ -14,6 +14,7 @@ import { assertSharedAssetFree } from './helpers/conflict-detector.helper';
 import { NotificationsService } from '../notifications/notifications.service';
 import {
   OrderStatus,
+  PaymentStatus,
 } from '../generated/prisma/enums';
 import { parseISO, addMinutes, differenceInMinutes } from 'date-fns';
 
@@ -60,60 +61,90 @@ export class OrdersService {
   }
 
   async trackOrderByToken(token: string) {
-    const order = await prisma.order.findUnique({
-      where: { cancellationSecretToken: token },
-      include: {
-        location: {
-          select: {
-            id: true,
-            name: true,
-            phone: true,
-            address: true,
-            city: true,
-            freeCancellationHours: true,
-            cancellationPolicyText: true,
-          },
+    const includeQuery = {
+      location: {
+        select: {
+          id: true,
+          name: true,
+          phone: true,
+          address: true,
+          city: true,
+          freeCancellationHours: true,
+          cancellationPolicyText: true,
         },
-        items: {
-          include: {
-            accommodation: {
-              select: {
-                id: true,
-                name: true,
-                images: true,
-                checkInTime: true,
-                checkOutTime: true,
-                services: {
-                  include: {
-                    service: {
-                      include: { options: true },
-                    },
+      },
+      items: {
+        include: {
+          accommodation: {
+            select: {
+              id: true,
+              name: true,
+              images: true,
+              checkInTime: true,
+              checkOutTime: true,
+              services: {
+                include: {
+                  service: {
+                    include: { options: true },
                   },
                 },
               },
             },
-            service: { select: { id: true, name: true, durationMinutes: true, category: true } },
-            selectedOptions: { include: { serviceOption: true } },
           },
+          service: { select: { id: true, name: true, durationMinutes: true, category: true } },
+          selectedOptions: { include: { serviceOption: true } },
         },
       },
+    };
+
+    let order = await prisma.order.findUnique({
+      where: { publicToken: token },
+      include: includeQuery,
     });
+
+    let isSecretOwner = false;
+    if (!order) {
+      order = await prisma.order.findUnique({
+        where: { cancellationSecretToken: token },
+        include: includeQuery,
+      });
+      if (order) {
+        isSecretOwner = true;
+      }
+    }
 
     if (!order) {
       throw new NotFoundException('Бронювання за цим посиланням не знайдено');
     }
 
-    return order;
+    // Exclude cancellationSecretToken if viewed via publicToken
+    const { cancellationSecretToken, ...safeOrder } = order;
+
+    return {
+      ...safeOrder,
+      cancellationSecretToken: isSecretOwner ? cancellationSecretToken : undefined,
+      isSecretOwner,
+    };
   }
 
   async addServiceItemByToken(token: string, itemDto: OrderItemServiceDto) {
-    const order = await prisma.order.findUnique({
-      where: { cancellationSecretToken: token },
+    let order = await prisma.order.findUnique({
+      where: { publicToken: token },
       include: {
         items: true,
         location: true,
       },
     });
+
+    if (!order) {
+      order = await prisma.order.findUnique({
+        where: { cancellationSecretToken: token },
+        include: {
+          items: true,
+          location: true,
+        },
+      });
+    }
 
     if (!order) {
       throw new NotFoundException('Бронювання не знайдено');
@@ -247,10 +278,25 @@ export class OrdersService {
   }
 
   async cancelOrderByGuest(dto: CancelOrderDto) {
-    const order = await prisma.order.findUnique({
+    let order = await prisma.order.findUnique({
       where: { cancellationSecretToken: dto.token },
       include: { items: true, location: true },
     });
+
+    if (!order) {
+      order = await prisma.order.findUnique({
+        where: { publicToken: dto.token },
+        include: { items: true, location: true },
+      });
+
+      if (order) {
+        if (!dto.cancellationSecret || dto.cancellationSecret !== order.cancellationSecretToken) {
+          throw new BadRequestException(
+            'Для скасування замовлення введіть секретний код скасування, надісланий на вашу пошту під час оформлення.',
+          );
+        }
+      }
+    }
 
     if (!order) {
       throw new NotFoundException('Бронювання не знайдено');
@@ -264,26 +310,58 @@ export class OrdersService {
       throw new BadRequestException('Неможливо скасувати вже завершене бронювання');
     }
 
-    // Перевірка політики безкоштовного скасування (freeCancellationHours) для підтверджених замовлень
-    if (
-      order.status === OrderStatus.CONFIRMED &&
-      order.items &&
-      order.items.length > 0 &&
-      (order.location?.freeCancellationHours ?? 0) > 0
-    ) {
+    if (order.refundStatus === 'REQUESTED') {
+      throw new BadRequestException(
+        'Запит на скасування та повернення вже передано на розгляд адміністрації комплексу',
+      );
+    }
+
+    const isPaid =
+      order.paymentStatus === PaymentStatus.PAID ||
+      order.paymentStatus === PaymentStatus.DEPOSIT_PAID ||
+      order.status === OrderStatus.CONFIRMED;
+
+    // Розрахунок терміну до заїзду за політикою скасування
+    const freeHours = order.location?.freeCancellationHours ?? 24;
+    let hoursUntilStart = 999;
+    if (order.items && order.items.length > 0) {
       const earliestStart = order.items.reduce(
         (minDate, item) => (item.startTime < minDate ? item.startTime : minDate),
         order.items[0].startTime,
       );
-      const hoursUntilStart =
-        (earliestStart.getTime() - Date.now()) / (1000 * 60 * 60);
-      const requiredHours = order.location?.freeCancellationHours ?? 24;
+      hoursUntilStart = (earliestStart.getTime() - Date.now()) / (1000 * 60 * 60);
+    }
 
-      if (hoursUntilStart < requiredHours) {
-        throw new BadRequestException(
-          `Самостійне скасування можливе не пізніше ніж за ${requiredHours} год. до початку. Будь ласка, зв’яжіться з адміністрацією комплексу за телефоном ${order.location?.phone || ''}.`,
-        );
-      }
+    if (isPaid) {
+      // Для оплачених замовлень — формуємо запит на повернення з розрахунком суми
+      const eligibleAmount =
+        hoursUntilStart >= freeHours
+          ? Number(order.depositAmount || order.totalPrice)
+          : 0;
+
+      await prisma.order.update({
+        where: { id: order.id },
+        data: {
+          refundStatus: 'REQUESTED',
+          refundRequestedAt: new Date(),
+          refundReason: dto.reason || 'Запит на скасування від гостя',
+          refundAmount: eligibleAmount,
+        },
+      });
+
+      this.eventsGateway.notifySlotBooked({
+        locationId: order.locationId,
+        orderId: order.id,
+      });
+
+      return {
+        success: true,
+        isRefundRequest: true,
+        message:
+          hoursUntilStart >= freeHours
+            ? `Запит на скасування та повернення ${eligibleAmount.toLocaleString('uk-UA')} ₴ подано адміністратору на підтвердження.`
+            : `Запит на скасування подано адміністратору на розгляд (термін безкоштовного скасування ${freeHours} год минув).`,
+      };
     }
 
     await prisma.order.update({

@@ -7,6 +7,7 @@ import {
   getOrderConfirmedHtml,
   getOrderCancelledHtml,
   getHostNewBookingHtml,
+  getPasswordResetHtml,
 } from './templates/email-templates';
 
 @Injectable()
@@ -101,5 +102,18 @@ export class NotificationsService {
     const html = getHostNewBookingHtml(order);
 
     return this.sendEmail(hostEmail, subject, html);
+  }
+
+  async sendPasswordReset(
+    email: string,
+    resetLink: string,
+    recipientName?: string,
+  ): Promise<boolean> {
+    if (!email) return false;
+
+    const subject = 'Відновлення пароля на платформі GlamPick';
+    const html = getPasswordResetHtml(resetLink, recipientName);
+
+    return this.sendEmail(email, subject, html);
   }
 }

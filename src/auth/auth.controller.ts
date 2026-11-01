@@ -16,6 +16,8 @@ import { AuthUserDto } from './dto/auth-user.dto';
 import { RefreshTokenDto } from './dto/refresh-token.dto';
 import { AuthGuard } from './guards/auth.guard';
 import { RegisterUserDto } from './dto/register-user.dto';
+import { ForgotPasswordDto } from './dto/forgot-password.dto';
+import { ResetPasswordDto } from './dto/reset-password.dto';
 import { Public } from './decorators/public.decorator';
 
 function getClientMetadata(req: Request) {
@@ -78,5 +80,23 @@ export class AuthController {
   @Get('me')
   async getProfile(@Req() req: any) {
     return this.authService.getMe(req.user.sub);
+  }
+
+  @ApiOperation({ summary: 'Запит на відновлення пароля (надсилання одноразового посилання на email)' })
+  @Throttle({ default: { limit: 5, ttl: 60000 } })
+  @Public()
+  @HttpCode(HttpStatus.OK)
+  @Post('forgot-password')
+  async forgotPassword(@Body() dto: ForgotPasswordDto) {
+    return this.authService.forgotPassword(dto);
+  }
+
+  @ApiOperation({ summary: 'Встановлення нового пароля за секретним токеном з email' })
+  @Throttle({ default: { limit: 10, ttl: 60000 } })
+  @Public()
+  @HttpCode(HttpStatus.OK)
+  @Post('reset-password')
+  async resetPassword(@Body() dto: ResetPasswordDto) {
+    return this.authService.resetPassword(dto);
   }
 }

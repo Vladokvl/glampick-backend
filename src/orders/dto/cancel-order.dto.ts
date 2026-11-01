@@ -6,5 +6,9 @@ export class CancelOrderDto {
 
   @IsOptional()
   @IsString()
+  cancellationSecret?: string;
+
+  @IsOptional()
+  @IsString()
   reason?: string;
 }
