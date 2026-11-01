@@ -22,7 +22,11 @@ export class LocationsService {
           owner: {
             select: { id: true, name: true, email: true },
           },
+          _count: {
+            select: { accommodations: true, services: true },
+          },
         },
+        orderBy: { createdAt: 'desc' },
       });
     }
 
@@ -30,6 +34,12 @@ export class LocationsService {
       where: {
         ownerId: userId,
       },
+      include: {
+        _count: {
+          select: { accommodations: true, services: true },
+        },
+      },
+      orderBy: { createdAt: 'desc' },
     });
   }
 
@@ -37,6 +47,11 @@ export class LocationsService {
   async findOne(id: string, userId: string, userRole: Role) {
     const location = await prisma.location.findUnique({
       where: { id },
+      include: {
+        owner: {
+          select: { id: true, name: true, email: true },
+        },
+      },
     });
 
     if (!location) {
