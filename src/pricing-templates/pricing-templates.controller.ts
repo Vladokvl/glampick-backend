@@ -3,10 +3,13 @@ import { PricingTemplatesService } from './pricing-templates.service';
 import { CreatePricingTemplateDto } from './dto/create-pricing-template.dto';
 import { UpdatePricingTemplateDto } from './dto/update-pricing-template.dto';
 import { AuthGuard } from '@/auth/guards/auth.guard';
+import { RolesGuard } from '@/auth/guards/roles.guard';
+import { Roles } from '@/auth/decorators/roles.decorator';
 import { CurrentUser } from '@/auth/decorators/current-user.decorator';
 import { Role } from '@/generated/prisma/enums';
 
-@UseGuards(AuthGuard)
+@UseGuards(AuthGuard, RolesGuard)
+@Roles(Role.HOST, Role.SUPER_ADMIN)
 @Controller()
 export class PricingTemplatesController {
   constructor(private readonly pricingTemplatesService: PricingTemplatesService) {}

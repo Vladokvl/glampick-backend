@@ -5,10 +5,13 @@ import { UpdateServiceDto } from './dto/update-service.dto';
 import { CreateServiceOptionDto } from './dto/create-service-option.dto';
 import { UpdateServiceOptionDto } from './dto/update-service-option.dto';
 import { AuthGuard } from '@/auth/guards/auth.guard';
+import { RolesGuard } from '@/auth/guards/roles.guard';
+import { Roles } from '@/auth/decorators/roles.decorator';
 import { CurrentUser } from '@/auth/decorators/current-user.decorator';
 import { Role } from '@/generated/prisma/enums';
 
-@UseGuards(AuthGuard)
+@UseGuards(AuthGuard, RolesGuard)
+@Roles(Role.HOST, Role.SUPER_ADMIN)
 @Controller()
 export class ServicesController {
   constructor(private readonly servicesService: ServicesService) {}
@@ -85,6 +88,7 @@ export class ServicesController {
   @Delete('services/options/:optionId')
   removeOption(
     @Param('optionId') optionId: string,
+    @Body() dto: UpdateServiceOptionDto,
     @CurrentUser('sub') userId: string,
     @CurrentUser('role') role: Role,
   ) {

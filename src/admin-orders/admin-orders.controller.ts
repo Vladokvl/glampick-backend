@@ -3,10 +3,13 @@ import { AdminOrdersService } from './admin-orders.service';
 import { OrderFilterDto } from './dto/order-filter.dto';
 import { AddServiceItemDto } from './dto/add-service-item.dto';
 import { AuthGuard } from '@/auth/guards/auth.guard';
+import { RolesGuard } from '@/auth/guards/roles.guard';
+import { Roles } from '@/auth/decorators/roles.decorator';
 import { CurrentUser } from '@/auth/decorators/current-user.decorator';
 import { Role } from '@/generated/prisma/enums';
 
-@UseGuards(AuthGuard)
+@UseGuards(AuthGuard, RolesGuard)
+@Roles(Role.HOST, Role.SUPER_ADMIN)
 @Controller()
 export class AdminOrdersController {
   constructor(private readonly adminOrdersService: AdminOrdersService) {}

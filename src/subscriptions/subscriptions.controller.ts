@@ -13,8 +13,11 @@ import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import { SubscriptionsService } from './subscriptions.service';
 import { CheckoutSubscriptionDto } from './dto/checkout-subscription.dto';
 import { AuthGuard } from '@/auth/guards/auth.guard';
+import { RolesGuard } from '@/auth/guards/roles.guard';
+import { Roles } from '@/auth/decorators/roles.decorator';
 import { CurrentUser } from '@/auth/decorators/current-user.decorator';
 import { Public } from '@/auth/decorators/public.decorator';
+import { Role } from '@/generated/prisma/enums';
 
 @ApiTags('Subscriptions')
 @Controller('subscriptions')
@@ -30,7 +33,8 @@ export class SubscriptionsController {
 
   @ApiBearerAuth('JWT-auth')
   @ApiOperation({ summary: 'Перегляд поточної підписки хоста (тариф, активність, дні до завершення)' })
-  @UseGuards(AuthGuard)
+  @UseGuards(AuthGuard, RolesGuard)
+  @Roles(Role.HOST, Role.SUPER_ADMIN)
   @Get('my')
   getMySubscription(@CurrentUser('sub') userId: string) {
     return this.subscriptionsService.getMySubscription(userId);
@@ -38,7 +42,8 @@ export class SubscriptionsController {
 
   @ApiBearerAuth('JWT-auth')
   @ApiOperation({ summary: 'Створення рахунку на покупку або подовження підписки (Mock або Monobank)' })
-  @UseGuards(AuthGuard)
+  @UseGuards(AuthGuard, RolesGuard)
+  @Roles(Role.HOST, Role.SUPER_ADMIN)
   @Post('checkout')
   createCheckout(
     @CurrentUser('sub') userId: string,
@@ -63,7 +68,8 @@ export class SubscriptionsController {
 
   @ApiBearerAuth('JWT-auth')
   @ApiOperation({ summary: 'Історія рахунків та оплат підписок хоста' })
-  @UseGuards(AuthGuard)
+  @UseGuards(AuthGuard, RolesGuard)
+  @Roles(Role.HOST, Role.SUPER_ADMIN)
   @Get('invoices')
   getInvoices(@CurrentUser('sub') userId: string) {
     return this.subscriptionsService.getInvoicesHistory(userId);

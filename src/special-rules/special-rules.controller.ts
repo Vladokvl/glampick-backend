@@ -4,10 +4,13 @@ import { CreateSeasonalRateDto } from './dto/create-seasonal-rate.dto';
 import { CreateDiscountRuleDto } from './dto/create-discount-rule.dto';
 import { CreateBlackoutDateDto } from './dto/create-blackout-date.dto';
 import { AuthGuard } from '@/auth/guards/auth.guard';
+import { RolesGuard } from '@/auth/guards/roles.guard';
+import { Roles } from '@/auth/decorators/roles.decorator';
 import { CurrentUser } from '@/auth/decorators/current-user.decorator';
 import { Role } from '@/generated/prisma/enums';
 
-@UseGuards(AuthGuard)
+@UseGuards(AuthGuard, RolesGuard)
+@Roles(Role.HOST, Role.SUPER_ADMIN)
 @Controller()
 export class SpecialRulesController {
   constructor(private readonly specialRulesService: SpecialRulesService) {}
@@ -44,7 +47,7 @@ export class SpecialRulesController {
 
   // ─── Знижки ─────────────────────────────────────────────
 
-  @Post('locations/:locationId/discount-rules')
+  @Post('locations/:locationId/discounts')
   createDiscountRule(
     @Param('locationId') locationId: string,
     @Body() dto: CreateDiscountRuleDto,
@@ -54,8 +57,8 @@ export class SpecialRulesController {
     return this.specialRulesService.createDiscountRule(locationId, dto, userId, role);
   }
 
-  @Get('locations/:locationId/discount-rules')
-  findDiscountRulesByLocation(
+  @Get('locations/:locationId/discounts')
+  findDiscountsByLocation(
     @Param('locationId') locationId: string,
     @CurrentUser('sub') userId: string,
     @CurrentUser('role') role: Role,
@@ -63,7 +66,7 @@ export class SpecialRulesController {
     return this.specialRulesService.findDiscountRulesByLocation(locationId, userId, role);
   }
 
-  @Delete('discount-rules/:id')
+  @Delete('discounts/:id')
   deleteDiscountRule(
     @Param('id') id: string,
     @CurrentUser('sub') userId: string,
@@ -72,7 +75,7 @@ export class SpecialRulesController {
     return this.specialRulesService.deleteDiscountRule(id, userId, role);
   }
 
-  // ─── Закриття дат на ремонт ─────────────────────────────
+  // ─── Закриття дат ───────────────────────────────────────
 
   @Post('locations/:locationId/blackout-dates')
   createBlackoutDate(

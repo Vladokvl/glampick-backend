@@ -1118,6 +1118,16 @@
             }
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateServiceOptionDto"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": ""
@@ -1364,7 +1374,7 @@
         ]
       }
     },
-    "/api/locations/{locationId}/discount-rules": {
+    "/api/locations/{locationId}/discounts": {
       "post": {
         "operationId": "SpecialRulesController_createDiscountRule",
         "parameters": [
@@ -1397,7 +1407,7 @@
         ]
       },
       "get": {
-        "operationId": "SpecialRulesController_findDiscountRulesByLocation",
+        "operationId": "SpecialRulesController_findDiscountsByLocation",
         "parameters": [
           {
             "name": "locationId",
@@ -1418,7 +1428,7 @@
         ]
       }
     },
-    "/api/discount-rules/{id}": {
+    "/api/discounts/{id}": {
       "delete": {
         "operationId": "SpecialRulesController_deleteDiscountRule",
         "parameters": [

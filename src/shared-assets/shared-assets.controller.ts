@@ -3,10 +3,13 @@ import { SharedAssetsService } from './shared-assets.service';
 import { CreateSharedAssetDto } from './dto/create-shared-asset.dto';
 import { UpdateSharedAssetDto } from './dto/update-shared-asset.dto';
 import { AuthGuard } from '@/auth/guards/auth.guard';
+import { RolesGuard } from '@/auth/guards/roles.guard';
+import { Roles } from '@/auth/decorators/roles.decorator';
 import { CurrentUser } from '@/auth/decorators/current-user.decorator';
 import { Role } from '@/generated/prisma/enums';
 
-@UseGuards(AuthGuard)
+@UseGuards(AuthGuard, RolesGuard)
+@Roles(Role.HOST, Role.SUPER_ADMIN)
 @Controller()
 export class SharedAssetsController {
   constructor(private readonly sharedAssetsService: SharedAssetsService) {}
