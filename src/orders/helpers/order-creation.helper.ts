@@ -22,7 +22,7 @@ import {
   PaymentType,
 } from '../../generated/prisma/enums';
 import { randomUUID } from 'crypto';
-import { parseISO, addMinutes, differenceInMinutes } from 'date-fns';
+import { parseISO, addMinutes, subMinutes, differenceInMinutes, isBefore } from 'date-fns';
 
 export interface OrderCreationContext {
   dto: CreateOrderDto;
@@ -61,9 +61,9 @@ export async function executeOrderCreation(ctx: OrderCreationContext) {
   }
 
   const checkInTimeStr = accommodation?.checkInTime || '14:00';
-  const checkOutTimeStr = accommodation?.checkOutTime || '12:00';
+  const checkOutTimeStr = accommodation?.checkOutTime || '11:00';
 
-  // Process services pricing
+  // Process services pricing and buffer calculations
   const serviceItemsData: any[] = [];
   let servicesTotal = 0;
 
@@ -91,6 +91,21 @@ export async function executeOrderCreation(ctx: OrderCreationContext) {
         throw new BadRequestException('Кінець слота повинен бути пізніше за його початок');
       }
 
+      // 1. Валідація: послуга не може починатися в минулому
+      if (isBefore(slotStart, new Date())) {
+        throw new BadRequestException(`Час початку послуги "${service.name}" не може бути в минулому`);
+      }
+
+      // 2. Валідація: мінімальний час завчасного замовлення (minNoticeHours)
+      if (service.minNoticeHours && service.minNoticeHours > 0) {
+        const earliestNotice = addMinutes(new Date(), service.minNoticeHours * 60);
+        if (isBefore(slotStart, earliestNotice)) {
+          throw new BadRequestException(
+            `Послугу "${service.name}" можна забронювати щонайменше за ${service.minNoticeHours} год до початку`,
+          );
+        }
+      }
+
       const computedDurationMin = differenceInMinutes(slotEnd, slotStart);
 
       const startTimeIso = item.slotStartTime
@@ -110,13 +125,19 @@ export async function executeOrderCreation(ctx: OrderCreationContext) {
 
       servicesTotal += calc.totalPrice;
 
+      // Фізичний інтервал зайнятості ресурсу з урахуванням часу на розігрів/підготовку (bufferBefore) та прибирання (bufferAfter)
+      const bufferBefore = service.bufferBeforeMin ?? 0;
+      const bufferAfter = service.bufferAfterMin ?? 0;
+      const blockStart = bufferBefore > 0 ? subMinutes(slotStart, bufferBefore) : slotStart;
+      const blockEnd = bufferAfter > 0 ? addMinutes(slotEnd, bufferAfter) : slotEnd;
+
       serviceItemsData.push({
         service,
         calc,
         slotStart,
         slotEnd,
-        blockStart: slotStart,
-        blockEnd: addMinutes(slotEnd, service.bufferAfterMin),
+        blockStart,
+        blockEnd,
         item,
       });
     }
@@ -127,10 +148,11 @@ export async function executeOrderCreation(ctx: OrderCreationContext) {
 
   if (location.allowDeposit && dto.paymentType === PaymentType.DEPOSIT) {
     const percent = location.depositPercent ?? 30;
-    depositAmount = Math.round((grandTotalPrice * percent) / 100);
+    depositAmount = Math.round(((grandTotalPrice * percent) / 100) * 100) / 100;
   }
 
   const token = randomUUID();
+  const publicToken = randomUUID();
   const isOnline = dto.bookingType === BookingType.ONLINE_PAYMENT;
   const status = isOnline ? OrderStatus.PENDING_PAYMENT : OrderStatus.PENDING_CONFIRMATION;
   const expiresAt = isOnline
@@ -142,16 +164,33 @@ export async function executeOrderCreation(ctx: OrderCreationContext) {
 
   // Atomic transaction to prevent double booking
   const order = await prisma.$transaction(async (tx) => {
-    // Advisory transaction lock in PostgreSQL to eliminate concurrent race condition
-    const lockResourceId = dto.accommodationId || serviceItemsData[0]?.service?.id;
-    if (lockResourceId && (tx as any).$executeRawUnsafe) {
-      try {
-        await (tx as any).$executeRawUnsafe(
-          `SELECT pg_advisory_xact_lock(hashtext($1))`,
-          lockResourceId,
-        );
-      } catch {
-        // Safe fallback for mocked test runners
+    // Advisory transaction locks in PostgreSQL for all affected physical resources (cottages, shared assets, services)
+    const resourcesToLock = new Set<string>();
+    if (dto.accommodationId) {
+      resourcesToLock.add(dto.accommodationId);
+    }
+    if (accommodation?.sharedAssetId) {
+      resourcesToLock.add(accommodation.sharedAssetId);
+    }
+    for (const s of serviceItemsData) {
+      if (s.service.id) {
+        resourcesToLock.add(s.service.id);
+      }
+      if (s.service.sharedAssetId) {
+        resourcesToLock.add(s.service.sharedAssetId);
+      }
+    }
+
+    if ((tx as any).$executeRawUnsafe) {
+      for (const resId of resourcesToLock) {
+        try {
+          await (tx as any).$executeRawUnsafe(
+            `SELECT pg_advisory_xact_lock(hashtext($1))`,
+            resId,
+          );
+        } catch {
+          // Safe fallback for mocked test runners
+        }
       }
     }
 
@@ -163,6 +202,7 @@ export async function executeOrderCreation(ctx: OrderCreationContext) {
         checkOut,
         accommodation?.sharedAssetId ?? null,
         accommodation?.blockServicesFullCheckInDay ?? true,
+        dto.locationId,
       );
     }
 
@@ -173,6 +213,7 @@ export async function executeOrderCreation(ctx: OrderCreationContext) {
         paymentStatus: PaymentStatus.UNPAID,
         bookingType: dto.bookingType,
         paymentType: dto.paymentType ?? PaymentType.FULL,
+        publicToken,
         cancellationSecretToken: token,
         guestName: dto.guestName,
         guestEmail: dto.guestEmail,
@@ -211,6 +252,7 @@ export async function executeOrderCreation(ctx: OrderCreationContext) {
         isResidentAddon: Boolean(dto.accommodationId),
         slotMode: s.service.slotMode,
         bufferBeforeMin: s.service.bufferBeforeMin,
+        locationId: dto.locationId,
       });
 
       const orderItem = await tx.orderItem.create({
@@ -269,6 +311,7 @@ export async function executeOrderCreation(ctx: OrderCreationContext) {
       locationName: location.name,
       totalPrice: order.totalPrice.toString(),
       currency: order.currency,
+      publicToken,
       cancellationSecretToken: token,
       checkInDate: dto.checkInDate,
       checkOutDate: dto.checkOutDate,
@@ -294,9 +337,10 @@ export async function executeOrderCreation(ctx: OrderCreationContext) {
     status: order.status,
     totalPrice: order.totalPrice,
     depositAmount: order.depositAmount,
+    publicToken,
     cancellationSecretToken: token,
     expiresAt: order.expiresAt,
-    trackingUrl: `/api/orders/track/${token}`,
+    trackingUrl: `/booking/${publicToken}`,
     message: isOnline
       ? 'Замовлення створено. У вас є 15 хвилин для оплати.'
       : 'Заявку успішно прийнято! Очікуйте на підтвердження хоста протягом 24 годин.',

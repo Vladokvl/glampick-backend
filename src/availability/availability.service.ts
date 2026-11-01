@@ -244,6 +244,11 @@ export class AvailabilityService {
     const availableResults: AvailableAccommodationSearchResult[] = [];
 
     for (const acc of accommodations) {
+      const checkInTimeStr = acc.checkInTime || '14:00';
+      const checkOutTimeStr = acc.checkOutTime || '11:00';
+      const effectiveCheckIn = parseISO(`${dto.checkIn}T${checkInTimeStr}:00`);
+      const effectiveCheckOut = parseISO(`${dto.checkOut}T${checkOutTimeStr}:00`);
+
       const conflicts = await prisma.orderItem.findFirst({
         where: {
           order: {
@@ -254,8 +259,8 @@ export class AvailabilityService {
             { accommodationId: acc.id },
             ...(acc.sharedAssetId ? [{ sharedAssetId: acc.sharedAssetId }] : []),
           ],
-          blockStartTime: { lt: checkOutDate },
-          blockEndTime: { gt: checkInDate },
+          blockStartTime: { lt: effectiveCheckOut },
+          blockEndTime: { gt: effectiveCheckIn },
         },
       });
 
@@ -267,8 +272,8 @@ export class AvailabilityService {
             { accommodationId: acc.id },
             { locationId: acc.locationId, accommodationId: null, serviceId: null },
           ],
-          startDate: { lt: checkOutDate },
-          endDate: { gt: checkInDate },
+          startDate: { lt: effectiveCheckOut },
+          endDate: { gt: effectiveCheckIn },
         },
       });
 

@@ -13,6 +13,29 @@ export class AccommodationsService {
   async create(locationId: string, dto: CreateAccommodationDto, userId: string, role: Role) {
     await this.locationsService.findOne(locationId, userId, role);
 
+    // Перевірка лімітів тарифного плану підписки хоста
+    if (role !== Role.SUPER_ADMIN) {
+      const user = await prisma.user.findUnique({
+        where: { id: userId },
+        select: { subscriptionTier: true },
+      });
+
+      const tier = user?.subscriptionTier ?? 'FREE';
+      const existingCount = await prisma.accommodation.count({
+        where: {
+          location: { ownerId: userId },
+          isArchived: false,
+        },
+      });
+
+      const maxAllowed = tier === 'EXTENDED' ? Infinity : tier === 'STANDARD' ? 5 : 1;
+      if (existingCount >= maxAllowed) {
+        throw new ForbiddenException(
+          `Ви вичерпали ліміт котеджів для вашого тарифу (${tier}: максимум ${maxAllowed}). Будь ласка, оновіть тарифний план у розділі Підписки.`,
+        );
+      }
+    }
+
     // Валідація pricingTemplateId (якщо передано)
     if (dto.pricingTemplateId) {
       const template = await prisma.pricingTemplate.findUnique({

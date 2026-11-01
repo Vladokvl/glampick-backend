@@ -232,13 +232,28 @@ export class AdminOrdersService {
       throw new BadRequestException('Початковий час має бути раніше за кінцевий');
     }
 
-    const blockStartTime = startTime;
-    const blockEndTime = addMinutes(endTime, service.bufferAfterMin);
+    const bufferBefore = service.bufferBeforeMin ?? 0;
+    const bufferAfter = service.bufferAfterMin ?? 0;
+    const blockStartTime = bufferBefore > 0 ? subMinutes(startTime, bufferBefore) : startTime;
+    const blockEndTime = bufferAfter > 0 ? addMinutes(endTime, bufferAfter) : endTime;
     const itemPrice = dto.customPrice !== undefined ? dto.customPrice : Number(service.basePrice);
 
     const accItem = order.items?.find((i) => i.accommodationId !== null);
 
     return await prisma.$transaction(async (tx) => {
+      // PostgreSQL Advisory lock on the shared physical asset or service
+      const lockId = service.sharedAssetId || service.id;
+      if (lockId && (tx as any).$executeRawUnsafe) {
+        try {
+          await (tx as any).$executeRawUnsafe(
+            `SELECT pg_advisory_xact_lock(hashtext($1))`,
+            lockId,
+          );
+        } catch {
+          // ignore
+        }
+      }
+
       // Перевірка зайнятості SharedAsset з урахуванням прав мешканця котеджу
       await assertSharedAssetFree(tx, service.sharedAssetId, blockStartTime, blockEndTime, {
         serviceId: service.id,
@@ -246,6 +261,7 @@ export class AdminOrdersService {
         isResidentAddon: Boolean(accItem),
         slotMode: service.slotMode,
         bufferBeforeMin: service.bufferBeforeMin,
+        locationId: order.locationId,
       });
 
       // Створюємо елемент замовлення

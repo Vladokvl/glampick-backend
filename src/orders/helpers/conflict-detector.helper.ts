@@ -15,25 +15,36 @@ export async function assertAccommodationFree(
   checkOut: Date,
   sharedAssetId?: string | null,
   blockServicesFullCheckInDay: boolean = true,
+  locationId?: string,
 ) {
   const now = new Date();
   const effectiveServiceCheckIn = blockServicesFullCheckInDay
     ? startOfDay(checkIn)
     : checkIn;
 
-  // 1. Перевірка закритих дат (Blackout dates)
+  // 1. Перевірка закритих дат (Blackout dates як для конкретного будиночка, так і для всього комплексу)
   if (tx.blackoutDate?.findFirst) {
+    const blackoutWhere: any = {
+      startDate: { lte: checkOut },
+      endDate: { gte: checkIn },
+    };
+
+    if (locationId) {
+      blackoutWhere.OR = [
+        { accommodationId },
+        { locationId, accommodationId: null, serviceId: null },
+      ];
+    } else {
+      blackoutWhere.accommodationId = accommodationId;
+    }
+
     const blackout = await tx.blackoutDate.findFirst({
-      where: {
-        accommodationId,
-        startDate: { lte: checkOut },
-        endDate: { gte: checkIn },
-      },
+      where: blackoutWhere,
     });
 
     if (blackout) {
       throw new ConflictException(
-        `Обрані дати закриті для бронювання (${blackout.reason || 'технічне обслуговування'})`,
+        `Обрані дати закриті для бронювання (${blackout.reason || 'технічне обслуговування комплексу'})`,
       );
     }
   }
@@ -84,6 +95,7 @@ export interface SharedAssetCheckOptions {
   isResidentAddon?: boolean;
   slotMode?: string;
   bufferBeforeMin?: number;
+  locationId?: string;
 }
 
 export async function assertSharedAssetFree(
@@ -109,17 +121,24 @@ export async function assertSharedAssetFree(
 
   // 1. Перевірка закритих дат/годин для послуги (Blackout dates)
   if (tx.blackoutDate?.findFirst && options?.serviceId) {
+    const blackoutWhere: any = {
+      startDate: { lte: effectiveCheckEnd },
+      endDate: { gte: effectiveCheckStart },
+      OR: [
+        { serviceId: options.serviceId },
+        ...(options?.locationId
+          ? [{ locationId: options.locationId, accommodationId: null, serviceId: null }]
+          : []),
+      ],
+    };
+
     const blackout = await tx.blackoutDate.findFirst({
-      where: {
-        serviceId: options.serviceId,
-        startDate: { lte: effectiveCheckEnd },
-        endDate: { gte: effectiveCheckStart },
-      },
+      where: blackoutWhere,
     });
 
     if (blackout) {
       throw new ConflictException(
-        `Обраний час для послуги недоступний (${blackout.reason || 'технічне обслуговування'})`,
+        `Обраний час для послуги недоступний (${blackout.reason || 'технічне обслуговування комплексу'})`,
       );
     }
   }

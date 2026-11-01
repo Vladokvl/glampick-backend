@@ -11,7 +11,9 @@ export interface DiscountRuleData {
 }
 
 /**
- * Розраховує всі застосовні автоматичні знижки для бронювання
+ * Розраховує всі застосовні автоматичні знижки для бронювання.
+ * Знижки одного типу (наприклад, тривалість проживання від 3 ночей та від 7 ночей)
+ * не складаються лінійно — застосовується найбільш вигідне правило для гостя.
  */
 export function calculateDiscounts(
   discountRules: DiscountRuleData[],
@@ -23,28 +25,39 @@ export function calculateDiscounts(
   const daysUntilCheckIn = differenceInCalendarDays(checkInDate, today);
   const appliedDiscounts: AppliedDiscount[] = [];
 
+  // Групуємо правила за типом знижки
+  const rulesByType = new Map<DiscountType, DiscountRuleData[]>();
   for (const rule of discountRules) {
-    let isApplicable = false;
+    const list = rulesByType.get(rule.type) || [];
+    list.push(rule);
+    rulesByType.set(rule.type, list);
+  }
 
-    switch (rule.type) {
-      case DiscountType.LENGTH_OF_STAY:
-        isApplicable = nightsCount >= rule.thresholdValue;
-        break;
-      case DiscountType.EARLY_BIRD:
-        isApplicable = daysUntilCheckIn >= rule.thresholdValue;
-        break;
-      case DiscountType.LAST_MINUTE:
-        isApplicable = daysUntilCheckIn <= rule.thresholdValue && daysUntilCheckIn >= 0;
-        break;
-    }
+  for (const [, rules] of rulesByType.entries()) {
+    const applicableRules = rules.filter((rule) => {
+      switch (rule.type) {
+        case DiscountType.LENGTH_OF_STAY:
+          return nightsCount >= rule.thresholdValue;
+        case DiscountType.EARLY_BIRD:
+          return daysUntilCheckIn >= rule.thresholdValue;
+        case DiscountType.LAST_MINUTE:
+          return daysUntilCheckIn <= rule.thresholdValue && daysUntilCheckIn >= 0;
+        default:
+          return false;
+      }
+    });
 
-    if (isApplicable) {
-      const discountAmount = Number(((subtotal * rule.discountPercent) / 100).toFixed(2));
+    if (applicableRules.length > 0) {
+      // Обираємо найбільш вигідну знижку даного типу (з найбільшим відсотком)
+      applicableRules.sort((a, b) => b.discountPercent - a.discountPercent);
+      const bestRule = applicableRules[0];
+
+      const discountAmount = Number(((subtotal * bestRule.discountPercent) / 100).toFixed(2));
       appliedDiscounts.push({
-        id: rule.id,
-        name: rule.name,
-        type: rule.type,
-        discountPercent: rule.discountPercent,
+        id: bestRule.id,
+        name: bestRule.name,
+        type: bestRule.type,
+        discountPercent: bestRule.discountPercent,
         amount: discountAmount,
       });
     }
