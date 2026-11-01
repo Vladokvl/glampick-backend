@@ -76,7 +76,7 @@ export class AuthController {
   @ApiOperation({ summary: 'Отримання профілю поточного авторизованого користувача' })
   @UseGuards(AuthGuard)
   @Get('me')
-  getProfile(@Req() req: any) {
-    return req.user;
+  async getProfile(@Req() req: any) {
+    return this.authService.getMe(req.user.sub);
   }
 }

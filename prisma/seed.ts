@@ -31,6 +31,11 @@ const CHAN_OPTIONS = [
 ];
 
 async function main() {
+  if (process.env.NODE_ENV === 'production' && !process.env.ALLOW_SEED_IN_PROD) {
+    console.error('⛔ FATAL: Seeding is strictly prohibited in production environment to prevent data loss!');
+    process.exit(1);
+  }
+
   console.log('🧹 Повне очищення бази даних...');
   await prisma.orderItemOption.deleteMany();
   await prisma.orderItem.deleteMany();

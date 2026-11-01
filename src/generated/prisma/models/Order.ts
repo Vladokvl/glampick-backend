@@ -46,6 +46,7 @@ export type OrderMinAggregateOutputType = {
   paymentType: $Enums.PaymentType | null
   paymentProvider: string | null
   cartToken: string | null
+  publicToken: string | null
   cancellationSecretToken: string | null
   guestName: string | null
   guestEmail: string | null
@@ -69,6 +70,7 @@ export type OrderMaxAggregateOutputType = {
   paymentType: $Enums.PaymentType | null
   paymentProvider: string | null
   cartToken: string | null
+  publicToken: string | null
   cancellationSecretToken: string | null
   guestName: string | null
   guestEmail: string | null
@@ -92,6 +94,7 @@ export type OrderCountAggregateOutputType = {
   paymentType: number
   paymentProvider: number
   cartToken: number
+  publicToken: number
   cancellationSecretToken: number
   guestName: number
   guestEmail: number
@@ -127,6 +130,7 @@ export type OrderMinAggregateInputType = {
   paymentType?: true
   paymentProvider?: true
   cartToken?: true
+  publicToken?: true
   cancellationSecretToken?: true
   guestName?: true
   guestEmail?: true
@@ -150,6 +154,7 @@ export type OrderMaxAggregateInputType = {
   paymentType?: true
   paymentProvider?: true
   cartToken?: true
+  publicToken?: true
   cancellationSecretToken?: true
   guestName?: true
   guestEmail?: true
@@ -173,6 +178,7 @@ export type OrderCountAggregateInputType = {
   paymentType?: true
   paymentProvider?: true
   cartToken?: true
+  publicToken?: true
   cancellationSecretToken?: true
   guestName?: true
   guestEmail?: true
@@ -283,6 +289,7 @@ export type OrderGroupByOutputType = {
   paymentType: $Enums.PaymentType
   paymentProvider: string | null
   cartToken: string | null
+  publicToken: string | null
   cancellationSecretToken: string | null
   guestName: string | null
   guestEmail: string | null
@@ -329,6 +336,7 @@ export type OrderWhereInput = {
   paymentType?: Prisma.EnumPaymentTypeFilter<"Order"> | $Enums.PaymentType
   paymentProvider?: Prisma.StringNullableFilter<"Order"> | string | null
   cartToken?: Prisma.StringNullableFilter<"Order"> | string | null
+  publicToken?: Prisma.StringNullableFilter<"Order"> | string | null
   cancellationSecretToken?: Prisma.StringNullableFilter<"Order"> | string | null
   guestName?: Prisma.StringNullableFilter<"Order"> | string | null
   guestEmail?: Prisma.StringNullableFilter<"Order"> | string | null
@@ -355,6 +363,7 @@ export type OrderOrderByWithRelationInput = {
   paymentType?: Prisma.SortOrder
   paymentProvider?: Prisma.SortOrderInput | Prisma.SortOrder
   cartToken?: Prisma.SortOrderInput | Prisma.SortOrder
+  publicToken?: Prisma.SortOrderInput | Prisma.SortOrder
   cancellationSecretToken?: Prisma.SortOrderInput | Prisma.SortOrder
   guestName?: Prisma.SortOrderInput | Prisma.SortOrder
   guestEmail?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -373,6 +382,7 @@ export type OrderOrderByWithRelationInput = {
 
 export type OrderWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  publicToken?: string
   cancellationSecretToken?: string
   AND?: Prisma.OrderWhereInput | Prisma.OrderWhereInput[]
   OR?: Prisma.OrderWhereInput[]
@@ -398,7 +408,7 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   location?: Prisma.XOR<Prisma.LocationScalarRelationFilter, Prisma.LocationWhereInput>
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   items?: Prisma.OrderItemListRelationFilter
-}, "id" | "cancellationSecretToken">
+}, "id" | "publicToken" | "cancellationSecretToken">
 
 export type OrderOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -410,6 +420,7 @@ export type OrderOrderByWithAggregationInput = {
   paymentType?: Prisma.SortOrder
   paymentProvider?: Prisma.SortOrderInput | Prisma.SortOrder
   cartToken?: Prisma.SortOrderInput | Prisma.SortOrder
+  publicToken?: Prisma.SortOrderInput | Prisma.SortOrder
   cancellationSecretToken?: Prisma.SortOrderInput | Prisma.SortOrder
   guestName?: Prisma.SortOrderInput | Prisma.SortOrder
   guestEmail?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -441,6 +452,7 @@ export type OrderScalarWhereWithAggregatesInput = {
   paymentType?: Prisma.EnumPaymentTypeWithAggregatesFilter<"Order"> | $Enums.PaymentType
   paymentProvider?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   cartToken?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  publicToken?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   cancellationSecretToken?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   guestName?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   guestEmail?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
@@ -462,6 +474,7 @@ export type OrderCreateInput = {
   paymentType?: $Enums.PaymentType
   paymentProvider?: string | null
   cartToken?: string | null
+  publicToken?: string | null
   cancellationSecretToken?: string | null
   guestName?: string | null
   guestEmail?: string | null
@@ -488,6 +501,7 @@ export type OrderUncheckedCreateInput = {
   paymentType?: $Enums.PaymentType
   paymentProvider?: string | null
   cartToken?: string | null
+  publicToken?: string | null
   cancellationSecretToken?: string | null
   guestName?: string | null
   guestEmail?: string | null
@@ -510,6 +524,7 @@ export type OrderUpdateInput = {
   paymentType?: Prisma.EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
   paymentProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cartToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationSecretToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -536,6 +551,7 @@ export type OrderUncheckedUpdateInput = {
   paymentType?: Prisma.EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
   paymentProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cartToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationSecretToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -560,6 +576,7 @@ export type OrderCreateManyInput = {
   paymentType?: $Enums.PaymentType
   paymentProvider?: string | null
   cartToken?: string | null
+  publicToken?: string | null
   cancellationSecretToken?: string | null
   guestName?: string | null
   guestEmail?: string | null
@@ -581,6 +598,7 @@ export type OrderUpdateManyMutationInput = {
   paymentType?: Prisma.EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
   paymentProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cartToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationSecretToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -604,6 +622,7 @@ export type OrderUncheckedUpdateManyInput = {
   paymentType?: Prisma.EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
   paymentProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cartToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationSecretToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -637,6 +656,7 @@ export type OrderCountOrderByAggregateInput = {
   paymentType?: Prisma.SortOrder
   paymentProvider?: Prisma.SortOrder
   cartToken?: Prisma.SortOrder
+  publicToken?: Prisma.SortOrder
   cancellationSecretToken?: Prisma.SortOrder
   guestName?: Prisma.SortOrder
   guestEmail?: Prisma.SortOrder
@@ -665,6 +685,7 @@ export type OrderMaxOrderByAggregateInput = {
   paymentType?: Prisma.SortOrder
   paymentProvider?: Prisma.SortOrder
   cartToken?: Prisma.SortOrder
+  publicToken?: Prisma.SortOrder
   cancellationSecretToken?: Prisma.SortOrder
   guestName?: Prisma.SortOrder
   guestEmail?: Prisma.SortOrder
@@ -688,6 +709,7 @@ export type OrderMinOrderByAggregateInput = {
   paymentType?: Prisma.SortOrder
   paymentProvider?: Prisma.SortOrder
   cartToken?: Prisma.SortOrder
+  publicToken?: Prisma.SortOrder
   cancellationSecretToken?: Prisma.SortOrder
   guestName?: Prisma.SortOrder
   guestEmail?: Prisma.SortOrder
@@ -829,6 +851,7 @@ export type OrderCreateWithoutUserInput = {
   paymentType?: $Enums.PaymentType
   paymentProvider?: string | null
   cartToken?: string | null
+  publicToken?: string | null
   cancellationSecretToken?: string | null
   guestName?: string | null
   guestEmail?: string | null
@@ -853,6 +876,7 @@ export type OrderUncheckedCreateWithoutUserInput = {
   paymentType?: $Enums.PaymentType
   paymentProvider?: string | null
   cartToken?: string | null
+  publicToken?: string | null
   cancellationSecretToken?: string | null
   guestName?: string | null
   guestEmail?: string | null
@@ -906,6 +930,7 @@ export type OrderScalarWhereInput = {
   paymentType?: Prisma.EnumPaymentTypeFilter<"Order"> | $Enums.PaymentType
   paymentProvider?: Prisma.StringNullableFilter<"Order"> | string | null
   cartToken?: Prisma.StringNullableFilter<"Order"> | string | null
+  publicToken?: Prisma.StringNullableFilter<"Order"> | string | null
   cancellationSecretToken?: Prisma.StringNullableFilter<"Order"> | string | null
   guestName?: Prisma.StringNullableFilter<"Order"> | string | null
   guestEmail?: Prisma.StringNullableFilter<"Order"> | string | null
@@ -927,6 +952,7 @@ export type OrderCreateWithoutLocationInput = {
   paymentType?: $Enums.PaymentType
   paymentProvider?: string | null
   cartToken?: string | null
+  publicToken?: string | null
   cancellationSecretToken?: string | null
   guestName?: string | null
   guestEmail?: string | null
@@ -951,6 +977,7 @@ export type OrderUncheckedCreateWithoutLocationInput = {
   paymentType?: $Enums.PaymentType
   paymentProvider?: string | null
   cartToken?: string | null
+  publicToken?: string | null
   cancellationSecretToken?: string | null
   guestName?: string | null
   guestEmail?: string | null
@@ -999,6 +1026,7 @@ export type OrderCreateWithoutItemsInput = {
   paymentType?: $Enums.PaymentType
   paymentProvider?: string | null
   cartToken?: string | null
+  publicToken?: string | null
   cancellationSecretToken?: string | null
   guestName?: string | null
   guestEmail?: string | null
@@ -1024,6 +1052,7 @@ export type OrderUncheckedCreateWithoutItemsInput = {
   paymentType?: $Enums.PaymentType
   paymentProvider?: string | null
   cartToken?: string | null
+  publicToken?: string | null
   cancellationSecretToken?: string | null
   guestName?: string | null
   guestEmail?: string | null
@@ -1061,6 +1090,7 @@ export type OrderUpdateWithoutItemsInput = {
   paymentType?: Prisma.EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
   paymentProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cartToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationSecretToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1086,6 +1116,7 @@ export type OrderUncheckedUpdateWithoutItemsInput = {
   paymentType?: Prisma.EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
   paymentProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cartToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationSecretToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1108,6 +1139,7 @@ export type OrderCreateManyUserInput = {
   paymentType?: $Enums.PaymentType
   paymentProvider?: string | null
   cartToken?: string | null
+  publicToken?: string | null
   cancellationSecretToken?: string | null
   guestName?: string | null
   guestEmail?: string | null
@@ -1129,6 +1161,7 @@ export type OrderUpdateWithoutUserInput = {
   paymentType?: Prisma.EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
   paymentProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cartToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationSecretToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1153,6 +1186,7 @@ export type OrderUncheckedUpdateWithoutUserInput = {
   paymentType?: Prisma.EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
   paymentProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cartToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationSecretToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1176,6 +1210,7 @@ export type OrderUncheckedUpdateManyWithoutUserInput = {
   paymentType?: Prisma.EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
   paymentProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cartToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationSecretToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1198,6 +1233,7 @@ export type OrderCreateManyLocationInput = {
   paymentType?: $Enums.PaymentType
   paymentProvider?: string | null
   cartToken?: string | null
+  publicToken?: string | null
   cancellationSecretToken?: string | null
   guestName?: string | null
   guestEmail?: string | null
@@ -1219,6 +1255,7 @@ export type OrderUpdateWithoutLocationInput = {
   paymentType?: Prisma.EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
   paymentProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cartToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationSecretToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1243,6 +1280,7 @@ export type OrderUncheckedUpdateWithoutLocationInput = {
   paymentType?: Prisma.EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
   paymentProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cartToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationSecretToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1266,6 +1304,7 @@ export type OrderUncheckedUpdateManyWithoutLocationInput = {
   paymentType?: Prisma.EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
   paymentProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cartToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  publicToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cancellationSecretToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   guestEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1320,6 +1359,7 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   paymentType?: boolean
   paymentProvider?: boolean
   cartToken?: boolean
+  publicToken?: boolean
   cancellationSecretToken?: boolean
   guestName?: boolean
   guestEmail?: boolean
@@ -1347,6 +1387,7 @@ export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   paymentType?: boolean
   paymentProvider?: boolean
   cartToken?: boolean
+  publicToken?: boolean
   cancellationSecretToken?: boolean
   guestName?: boolean
   guestEmail?: boolean
@@ -1372,6 +1413,7 @@ export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   paymentType?: boolean
   paymentProvider?: boolean
   cartToken?: boolean
+  publicToken?: boolean
   cancellationSecretToken?: boolean
   guestName?: boolean
   guestEmail?: boolean
@@ -1397,6 +1439,7 @@ export type OrderSelectScalar = {
   paymentType?: boolean
   paymentProvider?: boolean
   cartToken?: boolean
+  publicToken?: boolean
   cancellationSecretToken?: boolean
   guestName?: boolean
   guestEmail?: boolean
@@ -1410,7 +1453,7 @@ export type OrderSelectScalar = {
   updatedAt?: boolean
 }
 
-export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "locationId" | "userId" | "status" | "paymentStatus" | "bookingType" | "paymentType" | "paymentProvider" | "cartToken" | "cancellationSecretToken" | "guestName" | "guestEmail" | "guestPhone" | "notes" | "totalPrice" | "depositAmount" | "currency" | "expiresAt" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
+export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "locationId" | "userId" | "status" | "paymentStatus" | "bookingType" | "paymentType" | "paymentProvider" | "cartToken" | "publicToken" | "cancellationSecretToken" | "guestName" | "guestEmail" | "guestPhone" | "notes" | "totalPrice" | "depositAmount" | "currency" | "expiresAt" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
 export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
   user?: boolean | Prisma.Order$userArgs<ExtArgs>
@@ -1443,6 +1486,7 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     paymentType: $Enums.PaymentType
     paymentProvider: string | null
     cartToken: string | null
+    publicToken: string | null
     cancellationSecretToken: string | null
     guestName: string | null
     guestEmail: string | null
@@ -1889,6 +1933,7 @@ export interface OrderFieldRefs {
   readonly paymentType: Prisma.FieldRef<"Order", 'PaymentType'>
   readonly paymentProvider: Prisma.FieldRef<"Order", 'String'>
   readonly cartToken: Prisma.FieldRef<"Order", 'String'>
+  readonly publicToken: Prisma.FieldRef<"Order", 'String'>
   readonly cancellationSecretToken: Prisma.FieldRef<"Order", 'String'>
   readonly guestName: Prisma.FieldRef<"Order", 'String'>
   readonly guestEmail: Prisma.FieldRef<"Order", 'String'>

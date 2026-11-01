@@ -21,8 +21,12 @@ export class S3StorageService implements IStorageService {
   constructor() {
     const endpoint = process.env.S3_ENDPOINT || 'https://s3.zhovtok.work';
     const region = process.env.S3_REGION || 'us-east-1';
-    const accessKeyId = process.env.S3_ACCESS_KEY_ID || 'minioadmin';
-    const secretAccessKey = process.env.S3_SECRET_ACCESS_KEY || 'admin123admin';
+    const accessKeyId = process.env.S3_ACCESS_KEY_ID || (process.env.NODE_ENV === 'production' ? '' : 'minioadmin');
+    const secretAccessKey = process.env.S3_SECRET_ACCESS_KEY || (process.env.NODE_ENV === 'production' ? '' : 'admin123admin');
+
+    if (process.env.NODE_ENV === 'production' && (!process.env.S3_ACCESS_KEY_ID || !process.env.S3_SECRET_ACCESS_KEY)) {
+      this.logger.error('CRITICAL: S3_ACCESS_KEY_ID and S3_SECRET_ACCESS_KEY must be configured in production!');
+    }
 
     this.bucketName = process.env.S3_BUCKET_NAME || 'glampick-media';
     this.publicUrl =

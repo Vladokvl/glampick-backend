@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/common';
+import { Injectable, NotFoundException, ForbiddenException, ConflictException } from '@nestjs/common';
 import { prisma } from '@/lib/prisma';
 import { CreateLocationDto } from './dto/create-location.dto';
 import { UpdateLocationDto } from './dto/update-location.dto';
@@ -78,6 +78,35 @@ export class LocationsService {
   // 5. Видалити локацію (тільки власник або SUPER_ADMIN)
   async remove(id: string, userId: string, userRole: Role) {
     await this.findOne(id, userId, userRole);
+
+    // Перевірка активних або підтверджених бронювань
+    const activeOrdersCount = await prisma.order.count({
+      where: {
+        locationId: id,
+        status: { in: ['CONFIRMED', 'PENDING_PAYMENT', 'PENDING_CONFIRMATION'] },
+      },
+    });
+
+    if (activeOrdersCount > 0) {
+      throw new ConflictException(
+        `Неможливо видалити локацію: знайдено ${activeOrdersCount} активних або підтверджених бронювань. Переведіть локацію в архів.`,
+      );
+    }
+
+    // Якщо є завершені або історичні замовлення, архівуємо замість фізичного видалення
+    const anyOrdersCount = await prisma.order.count({
+      where: { locationId: id },
+    });
+
+    if (anyOrdersCount > 0) {
+      return await prisma.location.update({
+        where: { id },
+        data: {
+          isArchived: true,
+          isPublished: false,
+        },
+      });
+    }
 
     return await prisma.location.delete({
       where: { id },

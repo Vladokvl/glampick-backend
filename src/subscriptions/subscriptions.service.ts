@@ -1,6 +1,6 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { prisma } from '@/lib/prisma';
-import { SubscriptionTier, PaymentStatus } from '@/generated/prisma/enums';
+import { Role, SubscriptionTier, PaymentStatus } from '@/generated/prisma/enums';
 import { SUBSCRIPTION_PLANS } from './constants/plans.constant';
 import { CheckoutSubscriptionDto } from './dto/checkout-subscription.dto';
 
@@ -32,9 +32,43 @@ export class SubscriptionsService {
       throw new NotFoundException('Користувача не знайдено');
     }
 
+    // Для SUPER_ADMIN надається необмежений постійний доступ до всіх функцій
+    if (user.role === Role.SUPER_ADMIN) {
+      return {
+        tier: SubscriptionTier.EXTENDED,
+        rawTier: SubscriptionTier.EXTENDED,
+        isExpired: false,
+        isInGracePeriod: false,
+        isFrozen: false,
+        expiresAt: null,
+        daysRemaining: 99999,
+        plan: SUBSCRIPTION_PLANS[SubscriptionTier.EXTENDED],
+      };
+    }
+
     const now = new Date();
     const isExpired = user.subscriptionExpiresAt ? user.subscriptionExpiresAt < now : false;
-    const effectiveTier = isExpired ? SubscriptionTier.FREE : user.subscriptionTier;
+
+    // Пільговий буферний період (30 днів після закінчення)
+    let isInGracePeriod = false;
+    let isFrozen = false;
+    let effectiveTier = user.subscriptionTier;
+
+    if (user.subscriptionTier !== SubscriptionTier.FREE && user.subscriptionExpiresAt) {
+      const gracePeriodEnd = new Date(user.subscriptionExpiresAt.getTime() + 30 * 24 * 60 * 60 * 1000);
+      if (now > user.subscriptionExpiresAt) {
+        if (now <= gracePeriodEnd) {
+          isInGracePeriod = true;
+          effectiveTier = user.subscriptionTier;
+        } else {
+          isFrozen = true;
+          effectiveTier = SubscriptionTier.FREE;
+        }
+      }
+    } else if (user.subscriptionTier === SubscriptionTier.FREE) {
+      effectiveTier = SubscriptionTier.FREE;
+    }
+
     const daysRemaining =
       user.subscriptionExpiresAt && !isExpired
         ? Math.max(0, Math.ceil((user.subscriptionExpiresAt.getTime() - now.getTime()) / (1000 * 60 * 60 * 24)))
@@ -44,6 +78,8 @@ export class SubscriptionsService {
       tier: effectiveTier,
       rawTier: user.subscriptionTier,
       isExpired,
+      isInGracePeriod,
+      isFrozen,
       expiresAt: user.subscriptionExpiresAt,
       daysRemaining,
       plan: SUBSCRIPTION_PLANS[effectiveTier],

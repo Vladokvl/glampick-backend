@@ -131,6 +131,10 @@ export class AuthService {
     };
   }
 
+  async getMe(userId: string): Promise<SafeUserEntity> {
+    return this.usersService.findOne(userId);
+  }
+
   async logout(dto: RefreshTokenDto) {
     const refreshTokenHash = this.hashToken(dto.refreshToken);
 

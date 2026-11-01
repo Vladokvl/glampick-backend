@@ -142,6 +142,8 @@ export const LocationScalarFieldEnum = {
   phone: 'phone',
   images: 'images',
   isPublished: 'isPublished',
+  isArchived: 'isArchived',
+  isFrozen: 'isFrozen',
   timezone: 'timezone',
   currency: 'currency',
   workStartHour: 'workStartHour',
@@ -206,6 +208,7 @@ export const AccommodationScalarFieldEnum = {
   minNoticeHours: 'minNoticeHours',
   blockServicesFullCheckInDay: 'blockServicesFullCheckInDay',
   isActive: 'isActive',
+  isArchived: 'isArchived',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -234,6 +237,7 @@ export const ServiceScalarFieldEnum = {
   fixedSlotTimes: 'fixedSlotTimes',
   isStandalone: 'isStandalone',
   isActive: 'isActive',
+  isArchived: 'isArchived',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -322,6 +326,7 @@ export const OrderScalarFieldEnum = {
   paymentType: 'paymentType',
   paymentProvider: 'paymentProvider',
   cartToken: 'cartToken',
+  publicToken: 'publicToken',
   cancellationSecretToken: 'cancellationSecretToken',
   guestName: 'guestName',
   guestEmail: 'guestEmail',

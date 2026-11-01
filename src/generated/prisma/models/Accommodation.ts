@@ -73,6 +73,7 @@ export type AccommodationMinAggregateOutputType = {
   minNoticeHours: number | null
   blockServicesFullCheckInDay: boolean | null
   isActive: boolean | null
+  isArchived: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -98,6 +99,7 @@ export type AccommodationMaxAggregateOutputType = {
   minNoticeHours: number | null
   blockServicesFullCheckInDay: boolean | null
   isActive: boolean | null
+  isArchived: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -124,6 +126,7 @@ export type AccommodationCountAggregateOutputType = {
   minNoticeHours: number
   blockServicesFullCheckInDay: number
   isActive: number
+  isArchived: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -177,6 +180,7 @@ export type AccommodationMinAggregateInputType = {
   minNoticeHours?: true
   blockServicesFullCheckInDay?: true
   isActive?: true
+  isArchived?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -202,6 +206,7 @@ export type AccommodationMaxAggregateInputType = {
   minNoticeHours?: true
   blockServicesFullCheckInDay?: true
   isActive?: true
+  isArchived?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -228,6 +233,7 @@ export type AccommodationCountAggregateInputType = {
   minNoticeHours?: true
   blockServicesFullCheckInDay?: true
   isActive?: true
+  isArchived?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -341,6 +347,7 @@ export type AccommodationGroupByOutputType = {
   minNoticeHours: number
   blockServicesFullCheckInDay: boolean
   isActive: boolean
+  isArchived: boolean
   createdAt: Date
   updatedAt: Date
   _count: AccommodationCountAggregateOutputType | null
@@ -390,6 +397,7 @@ export type AccommodationWhereInput = {
   minNoticeHours?: Prisma.IntFilter<"Accommodation"> | number
   blockServicesFullCheckInDay?: Prisma.BoolFilter<"Accommodation"> | boolean
   isActive?: Prisma.BoolFilter<"Accommodation"> | boolean
+  isArchived?: Prisma.BoolFilter<"Accommodation"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Accommodation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Accommodation"> | Date | string
   location?: Prisma.XOR<Prisma.LocationScalarRelationFilter, Prisma.LocationWhereInput>
@@ -423,6 +431,7 @@ export type AccommodationOrderByWithRelationInput = {
   minNoticeHours?: Prisma.SortOrder
   blockServicesFullCheckInDay?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  isArchived?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   location?: Prisma.LocationOrderByWithRelationInput
@@ -459,6 +468,7 @@ export type AccommodationWhereUniqueInput = Prisma.AtLeast<{
   minNoticeHours?: Prisma.IntFilter<"Accommodation"> | number
   blockServicesFullCheckInDay?: Prisma.BoolFilter<"Accommodation"> | boolean
   isActive?: Prisma.BoolFilter<"Accommodation"> | boolean
+  isArchived?: Prisma.BoolFilter<"Accommodation"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Accommodation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Accommodation"> | Date | string
   location?: Prisma.XOR<Prisma.LocationScalarRelationFilter, Prisma.LocationWhereInput>
@@ -492,6 +502,7 @@ export type AccommodationOrderByWithAggregationInput = {
   minNoticeHours?: Prisma.SortOrder
   blockServicesFullCheckInDay?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  isArchived?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.AccommodationCountOrderByAggregateInput
@@ -526,6 +537,7 @@ export type AccommodationScalarWhereWithAggregatesInput = {
   minNoticeHours?: Prisma.IntWithAggregatesFilter<"Accommodation"> | number
   blockServicesFullCheckInDay?: Prisma.BoolWithAggregatesFilter<"Accommodation"> | boolean
   isActive?: Prisma.BoolWithAggregatesFilter<"Accommodation"> | boolean
+  isArchived?: Prisma.BoolWithAggregatesFilter<"Accommodation"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Accommodation"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Accommodation"> | Date | string
 }
@@ -549,6 +561,7 @@ export type AccommodationCreateInput = {
   minNoticeHours?: number
   blockServicesFullCheckInDay?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   location: Prisma.LocationCreateNestedOneWithoutAccommodationsInput
@@ -582,6 +595,7 @@ export type AccommodationUncheckedCreateInput = {
   minNoticeHours?: number
   blockServicesFullCheckInDay?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   seasons?: Prisma.SeasonalRateUncheckedCreateNestedManyWithoutAccommodationInput
@@ -609,6 +623,7 @@ export type AccommodationUpdateInput = {
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   blockServicesFullCheckInDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.LocationUpdateOneRequiredWithoutAccommodationsNestedInput
@@ -642,6 +657,7 @@ export type AccommodationUncheckedUpdateInput = {
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   blockServicesFullCheckInDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   seasons?: Prisma.SeasonalRateUncheckedUpdateManyWithoutAccommodationNestedInput
@@ -672,6 +688,7 @@ export type AccommodationCreateManyInput = {
   minNoticeHours?: number
   blockServicesFullCheckInDay?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -695,6 +712,7 @@ export type AccommodationUpdateManyMutationInput = {
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   blockServicesFullCheckInDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -721,6 +739,7 @@ export type AccommodationUncheckedUpdateManyInput = {
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   blockServicesFullCheckInDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -757,6 +776,7 @@ export type AccommodationCountOrderByAggregateInput = {
   minNoticeHours?: Prisma.SortOrder
   blockServicesFullCheckInDay?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  isArchived?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -795,6 +815,7 @@ export type AccommodationMaxOrderByAggregateInput = {
   minNoticeHours?: Prisma.SortOrder
   blockServicesFullCheckInDay?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  isArchived?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -820,6 +841,7 @@ export type AccommodationMinOrderByAggregateInput = {
   minNoticeHours?: Prisma.SortOrder
   blockServicesFullCheckInDay?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  isArchived?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -1063,6 +1085,7 @@ export type AccommodationCreateWithoutLocationInput = {
   minNoticeHours?: number
   blockServicesFullCheckInDay?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   pricingTemplate?: Prisma.PricingTemplateCreateNestedOneWithoutAccommodationsInput
@@ -1094,6 +1117,7 @@ export type AccommodationUncheckedCreateWithoutLocationInput = {
   minNoticeHours?: number
   blockServicesFullCheckInDay?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   seasons?: Prisma.SeasonalRateUncheckedCreateNestedManyWithoutAccommodationInput
@@ -1153,6 +1177,7 @@ export type AccommodationScalarWhereInput = {
   minNoticeHours?: Prisma.IntFilter<"Accommodation"> | number
   blockServicesFullCheckInDay?: Prisma.BoolFilter<"Accommodation"> | boolean
   isActive?: Prisma.BoolFilter<"Accommodation"> | boolean
+  isArchived?: Prisma.BoolFilter<"Accommodation"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Accommodation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Accommodation"> | Date | string
 }
@@ -1176,6 +1201,7 @@ export type AccommodationCreateWithoutSharedAssetInput = {
   minNoticeHours?: number
   blockServicesFullCheckInDay?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   location: Prisma.LocationCreateNestedOneWithoutAccommodationsInput
@@ -1207,6 +1233,7 @@ export type AccommodationUncheckedCreateWithoutSharedAssetInput = {
   minNoticeHours?: number
   blockServicesFullCheckInDay?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   seasons?: Prisma.SeasonalRateUncheckedCreateNestedManyWithoutAccommodationInput
@@ -1260,6 +1287,7 @@ export type AccommodationCreateWithoutPricingTemplateInput = {
   minNoticeHours?: number
   blockServicesFullCheckInDay?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   location: Prisma.LocationCreateNestedOneWithoutAccommodationsInput
@@ -1291,6 +1319,7 @@ export type AccommodationUncheckedCreateWithoutPricingTemplateInput = {
   minNoticeHours?: number
   blockServicesFullCheckInDay?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   seasons?: Prisma.SeasonalRateUncheckedCreateNestedManyWithoutAccommodationInput
@@ -1344,6 +1373,7 @@ export type AccommodationCreateWithoutServicesInput = {
   minNoticeHours?: number
   blockServicesFullCheckInDay?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   location: Prisma.LocationCreateNestedOneWithoutAccommodationsInput
@@ -1376,6 +1406,7 @@ export type AccommodationUncheckedCreateWithoutServicesInput = {
   minNoticeHours?: number
   blockServicesFullCheckInDay?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   seasons?: Prisma.SeasonalRateUncheckedCreateNestedManyWithoutAccommodationInput
@@ -1418,6 +1449,7 @@ export type AccommodationUpdateWithoutServicesInput = {
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   blockServicesFullCheckInDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.LocationUpdateOneRequiredWithoutAccommodationsNestedInput
@@ -1450,6 +1482,7 @@ export type AccommodationUncheckedUpdateWithoutServicesInput = {
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   blockServicesFullCheckInDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   seasons?: Prisma.SeasonalRateUncheckedUpdateManyWithoutAccommodationNestedInput
@@ -1476,6 +1509,7 @@ export type AccommodationCreateWithoutSeasonsInput = {
   minNoticeHours?: number
   blockServicesFullCheckInDay?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   location: Prisma.LocationCreateNestedOneWithoutAccommodationsInput
@@ -1508,6 +1542,7 @@ export type AccommodationUncheckedCreateWithoutSeasonsInput = {
   minNoticeHours?: number
   blockServicesFullCheckInDay?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   services?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutAccommodationInput
@@ -1550,6 +1585,7 @@ export type AccommodationUpdateWithoutSeasonsInput = {
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   blockServicesFullCheckInDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.LocationUpdateOneRequiredWithoutAccommodationsNestedInput
@@ -1582,6 +1618,7 @@ export type AccommodationUncheckedUpdateWithoutSeasonsInput = {
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   blockServicesFullCheckInDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   services?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutAccommodationNestedInput
@@ -1608,6 +1645,7 @@ export type AccommodationCreateWithoutBlackoutsInput = {
   minNoticeHours?: number
   blockServicesFullCheckInDay?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   location: Prisma.LocationCreateNestedOneWithoutAccommodationsInput
@@ -1640,6 +1678,7 @@ export type AccommodationUncheckedCreateWithoutBlackoutsInput = {
   minNoticeHours?: number
   blockServicesFullCheckInDay?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   seasons?: Prisma.SeasonalRateUncheckedCreateNestedManyWithoutAccommodationInput
@@ -1682,6 +1721,7 @@ export type AccommodationUpdateWithoutBlackoutsInput = {
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   blockServicesFullCheckInDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.LocationUpdateOneRequiredWithoutAccommodationsNestedInput
@@ -1714,6 +1754,7 @@ export type AccommodationUncheckedUpdateWithoutBlackoutsInput = {
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   blockServicesFullCheckInDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   seasons?: Prisma.SeasonalRateUncheckedUpdateManyWithoutAccommodationNestedInput
@@ -1740,6 +1781,7 @@ export type AccommodationCreateWithoutOrderItemsInput = {
   minNoticeHours?: number
   blockServicesFullCheckInDay?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   location: Prisma.LocationCreateNestedOneWithoutAccommodationsInput
@@ -1772,6 +1814,7 @@ export type AccommodationUncheckedCreateWithoutOrderItemsInput = {
   minNoticeHours?: number
   blockServicesFullCheckInDay?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   seasons?: Prisma.SeasonalRateUncheckedCreateNestedManyWithoutAccommodationInput
@@ -1814,6 +1857,7 @@ export type AccommodationUpdateWithoutOrderItemsInput = {
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   blockServicesFullCheckInDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.LocationUpdateOneRequiredWithoutAccommodationsNestedInput
@@ -1846,6 +1890,7 @@ export type AccommodationUncheckedUpdateWithoutOrderItemsInput = {
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   blockServicesFullCheckInDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   seasons?: Prisma.SeasonalRateUncheckedUpdateManyWithoutAccommodationNestedInput
@@ -1874,6 +1919,7 @@ export type AccommodationCreateManyLocationInput = {
   minNoticeHours?: number
   blockServicesFullCheckInDay?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1897,6 +1943,7 @@ export type AccommodationUpdateWithoutLocationInput = {
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   blockServicesFullCheckInDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pricingTemplate?: Prisma.PricingTemplateUpdateOneWithoutAccommodationsNestedInput
@@ -1928,6 +1975,7 @@ export type AccommodationUncheckedUpdateWithoutLocationInput = {
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   blockServicesFullCheckInDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   seasons?: Prisma.SeasonalRateUncheckedUpdateManyWithoutAccommodationNestedInput
@@ -1957,6 +2005,7 @@ export type AccommodationUncheckedUpdateManyWithoutLocationInput = {
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   blockServicesFullCheckInDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1982,6 +2031,7 @@ export type AccommodationCreateManySharedAssetInput = {
   minNoticeHours?: number
   blockServicesFullCheckInDay?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -2005,6 +2055,7 @@ export type AccommodationUpdateWithoutSharedAssetInput = {
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   blockServicesFullCheckInDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.LocationUpdateOneRequiredWithoutAccommodationsNestedInput
@@ -2036,6 +2087,7 @@ export type AccommodationUncheckedUpdateWithoutSharedAssetInput = {
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   blockServicesFullCheckInDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   seasons?: Prisma.SeasonalRateUncheckedUpdateManyWithoutAccommodationNestedInput
@@ -2065,6 +2117,7 @@ export type AccommodationUncheckedUpdateManyWithoutSharedAssetInput = {
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   blockServicesFullCheckInDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -2090,6 +2143,7 @@ export type AccommodationCreateManyPricingTemplateInput = {
   minNoticeHours?: number
   blockServicesFullCheckInDay?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -2113,6 +2167,7 @@ export type AccommodationUpdateWithoutPricingTemplateInput = {
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   blockServicesFullCheckInDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.LocationUpdateOneRequiredWithoutAccommodationsNestedInput
@@ -2144,6 +2199,7 @@ export type AccommodationUncheckedUpdateWithoutPricingTemplateInput = {
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   blockServicesFullCheckInDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   seasons?: Prisma.SeasonalRateUncheckedUpdateManyWithoutAccommodationNestedInput
@@ -2173,6 +2229,7 @@ export type AccommodationUncheckedUpdateManyWithoutPricingTemplateInput = {
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
   blockServicesFullCheckInDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -2257,6 +2314,7 @@ export type AccommodationSelect<ExtArgs extends runtime.Types.Extensions.Interna
   minNoticeHours?: boolean
   blockServicesFullCheckInDay?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
@@ -2291,6 +2349,7 @@ export type AccommodationSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   minNoticeHours?: boolean
   blockServicesFullCheckInDay?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
@@ -2320,6 +2379,7 @@ export type AccommodationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   minNoticeHours?: boolean
   blockServicesFullCheckInDay?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
@@ -2349,11 +2409,12 @@ export type AccommodationSelectScalar = {
   minNoticeHours?: boolean
   blockServicesFullCheckInDay?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type AccommodationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "locationId" | "name" | "description" | "images" | "area" | "bedrooms" | "pricingTemplateId" | "pricePerNight" | "weekendPrice" | "capacityIncluded" | "capacityMax" | "extraGuestFee" | "sharedAssetId" | "checkInTime" | "checkOutTime" | "cleaningBufferMin" | "minNights" | "minNoticeHours" | "blockServicesFullCheckInDay" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["accommodation"]>
+export type AccommodationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "locationId" | "name" | "description" | "images" | "area" | "bedrooms" | "pricingTemplateId" | "pricePerNight" | "weekendPrice" | "capacityIncluded" | "capacityMax" | "extraGuestFee" | "sharedAssetId" | "checkInTime" | "checkOutTime" | "cleaningBufferMin" | "minNights" | "minNoticeHours" | "blockServicesFullCheckInDay" | "isActive" | "isArchived" | "createdAt" | "updatedAt", ExtArgs["result"]["accommodation"]>
 export type AccommodationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
   pricingTemplate?: boolean | Prisma.Accommodation$pricingTemplateArgs<ExtArgs>
@@ -2408,6 +2469,7 @@ export type $AccommodationPayload<ExtArgs extends runtime.Types.Extensions.Inter
     minNoticeHours: number
     blockServicesFullCheckInDay: boolean
     isActive: boolean
+    isArchived: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["accommodation"]>
@@ -2861,6 +2923,7 @@ export interface AccommodationFieldRefs {
   readonly minNoticeHours: Prisma.FieldRef<"Accommodation", 'Int'>
   readonly blockServicesFullCheckInDay: Prisma.FieldRef<"Accommodation", 'Boolean'>
   readonly isActive: Prisma.FieldRef<"Accommodation", 'Boolean'>
+  readonly isArchived: Prisma.FieldRef<"Accommodation", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Accommodation", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Accommodation", 'DateTime'>
 }

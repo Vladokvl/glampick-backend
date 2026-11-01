@@ -91,7 +91,39 @@ export class UsersService {
   }
 
   async remove(id: string) {
-    const userExist = await this.findOne(id);
+    await this.findOne(id);
+
+    // Перевірка наявності активних або збережених замовлень у користувача або його локаціях
+    const activeOrders = await prisma.order.count({
+      where: {
+        OR: [
+          { userId: id },
+          { location: { ownerId: id } },
+        ],
+        status: { in: ['CONFIRMED', 'PENDING_PAYMENT', 'PENDING_CONFIRMATION'] },
+      },
+    });
+
+    if (activeOrders > 0) {
+      throw new ConflictException(
+        `Неможливо видалити користувача: знайдено ${activeOrders} активних бронювань.`,
+      );
+    }
+
+    const anyOrders = await prisma.order.count({
+      where: {
+        OR: [
+          { userId: id },
+          { location: { ownerId: id } },
+        ],
+      },
+    });
+
+    if (anyOrders > 0) {
+      throw new ConflictException(
+        'Неможливо видалити користувача через наявність зафіксованої історії замовлень. Будь ласка, відкличте його активні сесії.',
+      );
+    }
 
     const deletedUser = await prisma.user.delete({
       where: { id },

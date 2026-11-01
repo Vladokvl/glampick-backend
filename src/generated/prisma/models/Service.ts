@@ -67,6 +67,7 @@ export type ServiceMinAggregateOutputType = {
   slotStepMinutes: number | null
   isStandalone: boolean | null
   isActive: boolean | null
+  isArchived: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -90,6 +91,7 @@ export type ServiceMaxAggregateOutputType = {
   slotStepMinutes: number | null
   isStandalone: boolean | null
   isActive: boolean | null
+  isArchived: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -115,6 +117,7 @@ export type ServiceCountAggregateOutputType = {
   fixedSlotTimes: number
   isStandalone: number
   isActive: number
+  isArchived: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -162,6 +165,7 @@ export type ServiceMinAggregateInputType = {
   slotStepMinutes?: true
   isStandalone?: true
   isActive?: true
+  isArchived?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -185,6 +189,7 @@ export type ServiceMaxAggregateInputType = {
   slotStepMinutes?: true
   isStandalone?: true
   isActive?: true
+  isArchived?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -210,6 +215,7 @@ export type ServiceCountAggregateInputType = {
   fixedSlotTimes?: true
   isStandalone?: true
   isActive?: true
+  isArchived?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -322,6 +328,7 @@ export type ServiceGroupByOutputType = {
   fixedSlotTimes: string[]
   isStandalone: boolean
   isActive: boolean
+  isArchived: boolean
   createdAt: Date
   updatedAt: Date
   _count: ServiceCountAggregateOutputType | null
@@ -370,6 +377,7 @@ export type ServiceWhereInput = {
   fixedSlotTimes?: Prisma.StringNullableListFilter<"Service">
   isStandalone?: Prisma.BoolFilter<"Service"> | boolean
   isActive?: Prisma.BoolFilter<"Service"> | boolean
+  isArchived?: Prisma.BoolFilter<"Service"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Service"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Service"> | Date | string
   location?: Prisma.XOR<Prisma.LocationScalarRelationFilter, Prisma.LocationWhereInput>
@@ -403,6 +411,7 @@ export type ServiceOrderByWithRelationInput = {
   fixedSlotTimes?: Prisma.SortOrder
   isStandalone?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  isArchived?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   location?: Prisma.LocationOrderByWithRelationInput
@@ -439,6 +448,7 @@ export type ServiceWhereUniqueInput = Prisma.AtLeast<{
   fixedSlotTimes?: Prisma.StringNullableListFilter<"Service">
   isStandalone?: Prisma.BoolFilter<"Service"> | boolean
   isActive?: Prisma.BoolFilter<"Service"> | boolean
+  isArchived?: Prisma.BoolFilter<"Service"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Service"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Service"> | Date | string
   location?: Prisma.XOR<Prisma.LocationScalarRelationFilter, Prisma.LocationWhereInput>
@@ -472,6 +482,7 @@ export type ServiceOrderByWithAggregationInput = {
   fixedSlotTimes?: Prisma.SortOrder
   isStandalone?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  isArchived?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ServiceCountOrderByAggregateInput
@@ -505,6 +516,7 @@ export type ServiceScalarWhereWithAggregatesInput = {
   fixedSlotTimes?: Prisma.StringNullableListFilter<"Service">
   isStandalone?: Prisma.BoolWithAggregatesFilter<"Service"> | boolean
   isActive?: Prisma.BoolWithAggregatesFilter<"Service"> | boolean
+  isArchived?: Prisma.BoolWithAggregatesFilter<"Service"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Service"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Service"> | Date | string
 }
@@ -527,6 +539,7 @@ export type ServiceCreateInput = {
   fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   location: Prisma.LocationCreateNestedOneWithoutServicesInput
@@ -560,6 +573,7 @@ export type ServiceUncheckedCreateInput = {
   fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   options?: Prisma.ServiceOptionUncheckedCreateNestedManyWithoutServiceInput
@@ -587,6 +601,7 @@ export type ServiceUpdateInput = {
   fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.LocationUpdateOneRequiredWithoutServicesNestedInput
@@ -620,6 +635,7 @@ export type ServiceUncheckedUpdateInput = {
   fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   options?: Prisma.ServiceOptionUncheckedUpdateManyWithoutServiceNestedInput
@@ -650,6 +666,7 @@ export type ServiceCreateManyInput = {
   fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -672,6 +689,7 @@ export type ServiceUpdateManyMutationInput = {
   fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -697,6 +715,7 @@ export type ServiceUncheckedUpdateManyInput = {
   fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -732,6 +751,7 @@ export type ServiceCountOrderByAggregateInput = {
   fixedSlotTimes?: Prisma.SortOrder
   isStandalone?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  isArchived?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -766,6 +786,7 @@ export type ServiceMaxOrderByAggregateInput = {
   slotStepMinutes?: Prisma.SortOrder
   isStandalone?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  isArchived?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -789,6 +810,7 @@ export type ServiceMinOrderByAggregateInput = {
   slotStepMinutes?: Prisma.SortOrder
   isStandalone?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  isArchived?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -1060,6 +1082,7 @@ export type ServiceCreateWithoutLocationInput = {
   fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   pricingTemplate?: Prisma.PricingTemplateCreateNestedOneWithoutServicesInput
@@ -1091,6 +1114,7 @@ export type ServiceUncheckedCreateWithoutLocationInput = {
   fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   options?: Prisma.ServiceOptionUncheckedCreateNestedManyWithoutServiceInput
@@ -1150,6 +1174,7 @@ export type ServiceScalarWhereInput = {
   fixedSlotTimes?: Prisma.StringNullableListFilter<"Service">
   isStandalone?: Prisma.BoolFilter<"Service"> | boolean
   isActive?: Prisma.BoolFilter<"Service"> | boolean
+  isArchived?: Prisma.BoolFilter<"Service"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Service"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Service"> | Date | string
 }
@@ -1172,6 +1197,7 @@ export type ServiceCreateWithoutSharedAssetInput = {
   fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   location: Prisma.LocationCreateNestedOneWithoutServicesInput
@@ -1203,6 +1229,7 @@ export type ServiceUncheckedCreateWithoutSharedAssetInput = {
   fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   options?: Prisma.ServiceOptionUncheckedCreateNestedManyWithoutServiceInput
@@ -1256,6 +1283,7 @@ export type ServiceCreateWithoutPricingTemplateInput = {
   fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   location: Prisma.LocationCreateNestedOneWithoutServicesInput
@@ -1287,6 +1315,7 @@ export type ServiceUncheckedCreateWithoutPricingTemplateInput = {
   fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   options?: Prisma.ServiceOptionUncheckedCreateNestedManyWithoutServiceInput
@@ -1340,6 +1369,7 @@ export type ServiceCreateWithoutOptionsInput = {
   fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   location: Prisma.LocationCreateNestedOneWithoutServicesInput
@@ -1372,6 +1402,7 @@ export type ServiceUncheckedCreateWithoutOptionsInput = {
   fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   accommodations?: Prisma.AccommodationServiceUncheckedCreateNestedManyWithoutServiceInput
@@ -1414,6 +1445,7 @@ export type ServiceUpdateWithoutOptionsInput = {
   fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.LocationUpdateOneRequiredWithoutServicesNestedInput
@@ -1446,6 +1478,7 @@ export type ServiceUncheckedUpdateWithoutOptionsInput = {
   fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accommodations?: Prisma.AccommodationServiceUncheckedUpdateManyWithoutServiceNestedInput
@@ -1472,6 +1505,7 @@ export type ServiceCreateWithoutAccommodationsInput = {
   fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   location: Prisma.LocationCreateNestedOneWithoutServicesInput
@@ -1504,6 +1538,7 @@ export type ServiceUncheckedCreateWithoutAccommodationsInput = {
   fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   options?: Prisma.ServiceOptionUncheckedCreateNestedManyWithoutServiceInput
@@ -1546,6 +1581,7 @@ export type ServiceUpdateWithoutAccommodationsInput = {
   fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.LocationUpdateOneRequiredWithoutServicesNestedInput
@@ -1578,6 +1614,7 @@ export type ServiceUncheckedUpdateWithoutAccommodationsInput = {
   fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   options?: Prisma.ServiceOptionUncheckedUpdateManyWithoutServiceNestedInput
@@ -1604,6 +1641,7 @@ export type ServiceCreateWithoutSeasonsInput = {
   fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   location: Prisma.LocationCreateNestedOneWithoutServicesInput
@@ -1636,6 +1674,7 @@ export type ServiceUncheckedCreateWithoutSeasonsInput = {
   fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   options?: Prisma.ServiceOptionUncheckedCreateNestedManyWithoutServiceInput
@@ -1678,6 +1717,7 @@ export type ServiceUpdateWithoutSeasonsInput = {
   fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.LocationUpdateOneRequiredWithoutServicesNestedInput
@@ -1710,6 +1750,7 @@ export type ServiceUncheckedUpdateWithoutSeasonsInput = {
   fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   options?: Prisma.ServiceOptionUncheckedUpdateManyWithoutServiceNestedInput
@@ -1736,6 +1777,7 @@ export type ServiceCreateWithoutBlackoutsInput = {
   fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   location: Prisma.LocationCreateNestedOneWithoutServicesInput
@@ -1768,6 +1810,7 @@ export type ServiceUncheckedCreateWithoutBlackoutsInput = {
   fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   options?: Prisma.ServiceOptionUncheckedCreateNestedManyWithoutServiceInput
@@ -1810,6 +1853,7 @@ export type ServiceUpdateWithoutBlackoutsInput = {
   fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.LocationUpdateOneRequiredWithoutServicesNestedInput
@@ -1842,6 +1886,7 @@ export type ServiceUncheckedUpdateWithoutBlackoutsInput = {
   fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   options?: Prisma.ServiceOptionUncheckedUpdateManyWithoutServiceNestedInput
@@ -1868,6 +1913,7 @@ export type ServiceCreateWithoutOrderItemsInput = {
   fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   location: Prisma.LocationCreateNestedOneWithoutServicesInput
@@ -1900,6 +1946,7 @@ export type ServiceUncheckedCreateWithoutOrderItemsInput = {
   fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   options?: Prisma.ServiceOptionUncheckedCreateNestedManyWithoutServiceInput
@@ -1942,6 +1989,7 @@ export type ServiceUpdateWithoutOrderItemsInput = {
   fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.LocationUpdateOneRequiredWithoutServicesNestedInput
@@ -1974,6 +2022,7 @@ export type ServiceUncheckedUpdateWithoutOrderItemsInput = {
   fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   options?: Prisma.ServiceOptionUncheckedUpdateManyWithoutServiceNestedInput
@@ -2002,6 +2051,7 @@ export type ServiceCreateManyLocationInput = {
   fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -2024,6 +2074,7 @@ export type ServiceUpdateWithoutLocationInput = {
   fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pricingTemplate?: Prisma.PricingTemplateUpdateOneWithoutServicesNestedInput
@@ -2055,6 +2106,7 @@ export type ServiceUncheckedUpdateWithoutLocationInput = {
   fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   options?: Prisma.ServiceOptionUncheckedUpdateManyWithoutServiceNestedInput
@@ -2084,6 +2136,7 @@ export type ServiceUncheckedUpdateManyWithoutLocationInput = {
   fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -2108,6 +2161,7 @@ export type ServiceCreateManySharedAssetInput = {
   fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -2130,6 +2184,7 @@ export type ServiceUpdateWithoutSharedAssetInput = {
   fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.LocationUpdateOneRequiredWithoutServicesNestedInput
@@ -2161,6 +2216,7 @@ export type ServiceUncheckedUpdateWithoutSharedAssetInput = {
   fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   options?: Prisma.ServiceOptionUncheckedUpdateManyWithoutServiceNestedInput
@@ -2190,6 +2246,7 @@ export type ServiceUncheckedUpdateManyWithoutSharedAssetInput = {
   fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -2214,6 +2271,7 @@ export type ServiceCreateManyPricingTemplateInput = {
   fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -2236,6 +2294,7 @@ export type ServiceUpdateWithoutPricingTemplateInput = {
   fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.LocationUpdateOneRequiredWithoutServicesNestedInput
@@ -2267,6 +2326,7 @@ export type ServiceUncheckedUpdateWithoutPricingTemplateInput = {
   fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   options?: Prisma.ServiceOptionUncheckedUpdateManyWithoutServiceNestedInput
@@ -2296,6 +2356,7 @@ export type ServiceUncheckedUpdateManyWithoutPricingTemplateInput = {
   fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -2388,6 +2449,7 @@ export type ServiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   fixedSlotTimes?: boolean
   isStandalone?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
@@ -2422,6 +2484,7 @@ export type ServiceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   fixedSlotTimes?: boolean
   isStandalone?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
@@ -2450,6 +2513,7 @@ export type ServiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   fixedSlotTimes?: boolean
   isStandalone?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
@@ -2478,11 +2542,12 @@ export type ServiceSelectScalar = {
   fixedSlotTimes?: boolean
   isStandalone?: boolean
   isActive?: boolean
+  isArchived?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "locationId" | "category" | "name" | "description" | "images" | "pricingTemplateId" | "basePrice" | "durationMinutes" | "pricePerExtraHour" | "capacityMax" | "sharedAssetId" | "bufferBeforeMin" | "bufferAfterMin" | "minNoticeHours" | "slotMode" | "slotStepMinutes" | "fixedSlotTimes" | "isStandalone" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["service"]>
+export type ServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "locationId" | "category" | "name" | "description" | "images" | "pricingTemplateId" | "basePrice" | "durationMinutes" | "pricePerExtraHour" | "capacityMax" | "sharedAssetId" | "bufferBeforeMin" | "bufferAfterMin" | "minNoticeHours" | "slotMode" | "slotStepMinutes" | "fixedSlotTimes" | "isStandalone" | "isActive" | "isArchived" | "createdAt" | "updatedAt", ExtArgs["result"]["service"]>
 export type ServiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
   pricingTemplate?: boolean | Prisma.Service$pricingTemplateArgs<ExtArgs>
@@ -2538,6 +2603,7 @@ export type $ServicePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     fixedSlotTimes: string[]
     isStandalone: boolean
     isActive: boolean
+    isArchived: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["service"]>
@@ -2991,6 +3057,7 @@ export interface ServiceFieldRefs {
   readonly fixedSlotTimes: Prisma.FieldRef<"Service", 'String[]'>
   readonly isStandalone: Prisma.FieldRef<"Service", 'Boolean'>
   readonly isActive: Prisma.FieldRef<"Service", 'Boolean'>
+  readonly isArchived: Prisma.FieldRef<"Service", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Service", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Service", 'DateTime'>
 }

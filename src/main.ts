@@ -11,14 +11,37 @@ import * as fs from 'fs';
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
   
+  // Traefik reverse proxy real IP forwarding
+  app.set('trust proxy', 1);
+  app.enableShutdownHooks();
+
   // Security headers & CORS
   app.use(
     helmet({
       crossOriginResourcePolicy: { policy: 'cross-origin' },
     }),
   );
+
+  const allowedOrigins = [
+    'https://glampick.zhovtok.work',
+    'https://api.glampick.zhovtok.work',
+    'http://localhost:3000',
+    'http://localhost:3001',
+    'http://localhost:5000',
+  ];
+  if (process.env.FRONTEND_URL) {
+    allowedOrigins.push(process.env.FRONTEND_URL);
+  }
+
   app.enableCors({
-    origin: true,
+    origin: (origin, callback) => {
+      if (!origin) return callback(null, true);
+      const isAllowed = allowedOrigins.includes(origin) || origin.endsWith('.zhovtok.work');
+      if (isAllowed) {
+        return callback(null, true);
+      }
+      return callback(new Error(`CORS error: Origin ${origin} is not allowed`));
+    },
     credentials: true,
   });
 

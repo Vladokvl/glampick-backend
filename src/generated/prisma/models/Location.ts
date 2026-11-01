@@ -51,6 +51,8 @@ export type LocationMinAggregateOutputType = {
   city: string | null
   phone: string | null
   isPublished: boolean | null
+  isArchived: boolean | null
+  isFrozen: boolean | null
   timezone: string | null
   currency: string | null
   workStartHour: number | null
@@ -75,6 +77,8 @@ export type LocationMaxAggregateOutputType = {
   city: string | null
   phone: string | null
   isPublished: boolean | null
+  isArchived: boolean | null
+  isFrozen: boolean | null
   timezone: string | null
   currency: string | null
   workStartHour: number | null
@@ -100,6 +104,8 @@ export type LocationCountAggregateOutputType = {
   phone: number
   images: number
   isPublished: number
+  isArchived: number
+  isFrozen: number
   timezone: number
   currency: number
   workStartHour: number
@@ -142,6 +148,8 @@ export type LocationMinAggregateInputType = {
   city?: true
   phone?: true
   isPublished?: true
+  isArchived?: true
+  isFrozen?: true
   timezone?: true
   currency?: true
   workStartHour?: true
@@ -166,6 +174,8 @@ export type LocationMaxAggregateInputType = {
   city?: true
   phone?: true
   isPublished?: true
+  isArchived?: true
+  isFrozen?: true
   timezone?: true
   currency?: true
   workStartHour?: true
@@ -191,6 +201,8 @@ export type LocationCountAggregateInputType = {
   phone?: true
   images?: true
   isPublished?: true
+  isArchived?: true
+  isFrozen?: true
   timezone?: true
   currency?: true
   workStartHour?: true
@@ -303,6 +315,8 @@ export type LocationGroupByOutputType = {
   phone: string | null
   images: string[]
   isPublished: boolean
+  isArchived: boolean
+  isFrozen: boolean
   timezone: string
   currency: string
   workStartHour: number
@@ -351,6 +365,8 @@ export type LocationWhereInput = {
   phone?: Prisma.StringNullableFilter<"Location"> | string | null
   images?: Prisma.StringNullableListFilter<"Location">
   isPublished?: Prisma.BoolFilter<"Location"> | boolean
+  isArchived?: Prisma.BoolFilter<"Location"> | boolean
+  isFrozen?: Prisma.BoolFilter<"Location"> | boolean
   timezone?: Prisma.StringFilter<"Location"> | string
   currency?: Prisma.StringFilter<"Location"> | string
   workStartHour?: Prisma.IntFilter<"Location"> | number
@@ -384,6 +400,8 @@ export type LocationOrderByWithRelationInput = {
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   images?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
+  isArchived?: Prisma.SortOrder
+  isFrozen?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   workStartHour?: Prisma.SortOrder
@@ -420,6 +438,8 @@ export type LocationWhereUniqueInput = Prisma.AtLeast<{
   phone?: Prisma.StringNullableFilter<"Location"> | string | null
   images?: Prisma.StringNullableListFilter<"Location">
   isPublished?: Prisma.BoolFilter<"Location"> | boolean
+  isArchived?: Prisma.BoolFilter<"Location"> | boolean
+  isFrozen?: Prisma.BoolFilter<"Location"> | boolean
   timezone?: Prisma.StringFilter<"Location"> | string
   currency?: Prisma.StringFilter<"Location"> | string
   workStartHour?: Prisma.IntFilter<"Location"> | number
@@ -453,6 +473,8 @@ export type LocationOrderByWithAggregationInput = {
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   images?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
+  isArchived?: Prisma.SortOrder
+  isFrozen?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   workStartHour?: Prisma.SortOrder
@@ -486,6 +508,8 @@ export type LocationScalarWhereWithAggregatesInput = {
   phone?: Prisma.StringNullableWithAggregatesFilter<"Location"> | string | null
   images?: Prisma.StringNullableListFilter<"Location">
   isPublished?: Prisma.BoolWithAggregatesFilter<"Location"> | boolean
+  isArchived?: Prisma.BoolWithAggregatesFilter<"Location"> | boolean
+  isFrozen?: Prisma.BoolWithAggregatesFilter<"Location"> | boolean
   timezone?: Prisma.StringWithAggregatesFilter<"Location"> | string
   currency?: Prisma.StringWithAggregatesFilter<"Location"> | string
   workStartHour?: Prisma.IntWithAggregatesFilter<"Location"> | number
@@ -510,6 +534,8 @@ export type LocationCreateInput = {
   phone?: string | null
   images?: Prisma.LocationCreateimagesInput | string[]
   isPublished?: boolean
+  isArchived?: boolean
+  isFrozen?: boolean
   timezone?: string
   currency?: string
   workStartHour?: number
@@ -543,6 +569,8 @@ export type LocationUncheckedCreateInput = {
   phone?: string | null
   images?: Prisma.LocationCreateimagesInput | string[]
   isPublished?: boolean
+  isArchived?: boolean
+  isFrozen?: boolean
   timezone?: string
   currency?: string
   workStartHour?: number
@@ -574,6 +602,8 @@ export type LocationUpdateInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.LocationUpdateimagesInput | string[]
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
@@ -607,6 +637,8 @@ export type LocationUncheckedUpdateInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.LocationUpdateimagesInput | string[]
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
@@ -639,6 +671,8 @@ export type LocationCreateManyInput = {
   phone?: string | null
   images?: Prisma.LocationCreateimagesInput | string[]
   isPublished?: boolean
+  isArchived?: boolean
+  isFrozen?: boolean
   timezone?: string
   currency?: string
   workStartHour?: number
@@ -663,6 +697,8 @@ export type LocationUpdateManyMutationInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.LocationUpdateimagesInput | string[]
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
@@ -688,6 +724,8 @@ export type LocationUncheckedUpdateManyInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.LocationUpdateimagesInput | string[]
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
@@ -731,6 +769,8 @@ export type LocationCountOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   images?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
+  isArchived?: Prisma.SortOrder
+  isFrozen?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   workStartHour?: Prisma.SortOrder
@@ -763,6 +803,8 @@ export type LocationMaxOrderByAggregateInput = {
   city?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
+  isArchived?: Prisma.SortOrder
+  isFrozen?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   workStartHour?: Prisma.SortOrder
@@ -787,6 +829,8 @@ export type LocationMinOrderByAggregateInput = {
   city?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
+  isArchived?: Prisma.SortOrder
+  isFrozen?: Prisma.SortOrder
   timezone?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   workStartHour?: Prisma.SortOrder
@@ -981,6 +1025,8 @@ export type LocationCreateWithoutOwnerInput = {
   phone?: string | null
   images?: Prisma.LocationCreateimagesInput | string[]
   isPublished?: boolean
+  isArchived?: boolean
+  isFrozen?: boolean
   timezone?: string
   currency?: string
   workStartHour?: number
@@ -1012,6 +1058,8 @@ export type LocationUncheckedCreateWithoutOwnerInput = {
   phone?: string | null
   images?: Prisma.LocationCreateimagesInput | string[]
   isPublished?: boolean
+  isArchived?: boolean
+  isFrozen?: boolean
   timezone?: string
   currency?: string
   workStartHour?: number
@@ -1073,6 +1121,8 @@ export type LocationScalarWhereInput = {
   phone?: Prisma.StringNullableFilter<"Location"> | string | null
   images?: Prisma.StringNullableListFilter<"Location">
   isPublished?: Prisma.BoolFilter<"Location"> | boolean
+  isArchived?: Prisma.BoolFilter<"Location"> | boolean
+  isFrozen?: Prisma.BoolFilter<"Location"> | boolean
   timezone?: Prisma.StringFilter<"Location"> | string
   currency?: Prisma.StringFilter<"Location"> | string
   workStartHour?: Prisma.IntFilter<"Location"> | number
@@ -1097,6 +1147,8 @@ export type LocationCreateWithoutSharedAssetsInput = {
   phone?: string | null
   images?: Prisma.LocationCreateimagesInput | string[]
   isPublished?: boolean
+  isArchived?: boolean
+  isFrozen?: boolean
   timezone?: string
   currency?: string
   workStartHour?: number
@@ -1129,6 +1181,8 @@ export type LocationUncheckedCreateWithoutSharedAssetsInput = {
   phone?: string | null
   images?: Prisma.LocationCreateimagesInput | string[]
   isPublished?: boolean
+  isArchived?: boolean
+  isFrozen?: boolean
   timezone?: string
   currency?: string
   workStartHour?: number
@@ -1175,6 +1229,8 @@ export type LocationUpdateWithoutSharedAssetsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.LocationUpdateimagesInput | string[]
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1207,6 +1263,8 @@ export type LocationUncheckedUpdateWithoutSharedAssetsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.LocationUpdateimagesInput | string[]
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1237,6 +1295,8 @@ export type LocationCreateWithoutPricingTemplatesInput = {
   phone?: string | null
   images?: Prisma.LocationCreateimagesInput | string[]
   isPublished?: boolean
+  isArchived?: boolean
+  isFrozen?: boolean
   timezone?: string
   currency?: string
   workStartHour?: number
@@ -1269,6 +1329,8 @@ export type LocationUncheckedCreateWithoutPricingTemplatesInput = {
   phone?: string | null
   images?: Prisma.LocationCreateimagesInput | string[]
   isPublished?: boolean
+  isArchived?: boolean
+  isFrozen?: boolean
   timezone?: string
   currency?: string
   workStartHour?: number
@@ -1315,6 +1377,8 @@ export type LocationUpdateWithoutPricingTemplatesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.LocationUpdateimagesInput | string[]
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1347,6 +1411,8 @@ export type LocationUncheckedUpdateWithoutPricingTemplatesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.LocationUpdateimagesInput | string[]
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1377,6 +1443,8 @@ export type LocationCreateWithoutAccommodationsInput = {
   phone?: string | null
   images?: Prisma.LocationCreateimagesInput | string[]
   isPublished?: boolean
+  isArchived?: boolean
+  isFrozen?: boolean
   timezone?: string
   currency?: string
   workStartHour?: number
@@ -1409,6 +1477,8 @@ export type LocationUncheckedCreateWithoutAccommodationsInput = {
   phone?: string | null
   images?: Prisma.LocationCreateimagesInput | string[]
   isPublished?: boolean
+  isArchived?: boolean
+  isFrozen?: boolean
   timezone?: string
   currency?: string
   workStartHour?: number
@@ -1455,6 +1525,8 @@ export type LocationUpdateWithoutAccommodationsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.LocationUpdateimagesInput | string[]
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1487,6 +1559,8 @@ export type LocationUncheckedUpdateWithoutAccommodationsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.LocationUpdateimagesInput | string[]
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1517,6 +1591,8 @@ export type LocationCreateWithoutServicesInput = {
   phone?: string | null
   images?: Prisma.LocationCreateimagesInput | string[]
   isPublished?: boolean
+  isArchived?: boolean
+  isFrozen?: boolean
   timezone?: string
   currency?: string
   workStartHour?: number
@@ -1549,6 +1625,8 @@ export type LocationUncheckedCreateWithoutServicesInput = {
   phone?: string | null
   images?: Prisma.LocationCreateimagesInput | string[]
   isPublished?: boolean
+  isArchived?: boolean
+  isFrozen?: boolean
   timezone?: string
   currency?: string
   workStartHour?: number
@@ -1595,6 +1673,8 @@ export type LocationUpdateWithoutServicesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.LocationUpdateimagesInput | string[]
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1627,6 +1707,8 @@ export type LocationUncheckedUpdateWithoutServicesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.LocationUpdateimagesInput | string[]
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1657,6 +1739,8 @@ export type LocationCreateWithoutDiscountsInput = {
   phone?: string | null
   images?: Prisma.LocationCreateimagesInput | string[]
   isPublished?: boolean
+  isArchived?: boolean
+  isFrozen?: boolean
   timezone?: string
   currency?: string
   workStartHour?: number
@@ -1689,6 +1773,8 @@ export type LocationUncheckedCreateWithoutDiscountsInput = {
   phone?: string | null
   images?: Prisma.LocationCreateimagesInput | string[]
   isPublished?: boolean
+  isArchived?: boolean
+  isFrozen?: boolean
   timezone?: string
   currency?: string
   workStartHour?: number
@@ -1735,6 +1821,8 @@ export type LocationUpdateWithoutDiscountsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.LocationUpdateimagesInput | string[]
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1767,6 +1855,8 @@ export type LocationUncheckedUpdateWithoutDiscountsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.LocationUpdateimagesInput | string[]
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1797,6 +1887,8 @@ export type LocationCreateWithoutBlackoutsInput = {
   phone?: string | null
   images?: Prisma.LocationCreateimagesInput | string[]
   isPublished?: boolean
+  isArchived?: boolean
+  isFrozen?: boolean
   timezone?: string
   currency?: string
   workStartHour?: number
@@ -1829,6 +1921,8 @@ export type LocationUncheckedCreateWithoutBlackoutsInput = {
   phone?: string | null
   images?: Prisma.LocationCreateimagesInput | string[]
   isPublished?: boolean
+  isArchived?: boolean
+  isFrozen?: boolean
   timezone?: string
   currency?: string
   workStartHour?: number
@@ -1875,6 +1969,8 @@ export type LocationUpdateWithoutBlackoutsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.LocationUpdateimagesInput | string[]
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1907,6 +2003,8 @@ export type LocationUncheckedUpdateWithoutBlackoutsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.LocationUpdateimagesInput | string[]
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1937,6 +2035,8 @@ export type LocationCreateWithoutOrdersInput = {
   phone?: string | null
   images?: Prisma.LocationCreateimagesInput | string[]
   isPublished?: boolean
+  isArchived?: boolean
+  isFrozen?: boolean
   timezone?: string
   currency?: string
   workStartHour?: number
@@ -1969,6 +2069,8 @@ export type LocationUncheckedCreateWithoutOrdersInput = {
   phone?: string | null
   images?: Prisma.LocationCreateimagesInput | string[]
   isPublished?: boolean
+  isArchived?: boolean
+  isFrozen?: boolean
   timezone?: string
   currency?: string
   workStartHour?: number
@@ -2015,6 +2117,8 @@ export type LocationUpdateWithoutOrdersInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.LocationUpdateimagesInput | string[]
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2047,6 +2151,8 @@ export type LocationUncheckedUpdateWithoutOrdersInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.LocationUpdateimagesInput | string[]
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2077,6 +2183,8 @@ export type LocationCreateManyOwnerInput = {
   phone?: string | null
   images?: Prisma.LocationCreateimagesInput | string[]
   isPublished?: boolean
+  isArchived?: boolean
+  isFrozen?: boolean
   timezone?: string
   currency?: string
   workStartHour?: number
@@ -2101,6 +2209,8 @@ export type LocationUpdateWithoutOwnerInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.LocationUpdateimagesInput | string[]
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2132,6 +2242,8 @@ export type LocationUncheckedUpdateWithoutOwnerInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.LocationUpdateimagesInput | string[]
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2163,6 +2275,8 @@ export type LocationUncheckedUpdateManyWithoutOwnerInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.LocationUpdateimagesInput | string[]
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isFrozen?: Prisma.BoolFieldUpdateOperationsInput | boolean
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2273,6 +2387,8 @@ export type LocationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   phone?: boolean
   images?: boolean
   isPublished?: boolean
+  isArchived?: boolean
+  isFrozen?: boolean
   timezone?: boolean
   currency?: boolean
   workStartHour?: boolean
@@ -2307,6 +2423,8 @@ export type LocationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   phone?: boolean
   images?: boolean
   isPublished?: boolean
+  isArchived?: boolean
+  isFrozen?: boolean
   timezone?: boolean
   currency?: boolean
   workStartHour?: boolean
@@ -2333,6 +2451,8 @@ export type LocationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   phone?: boolean
   images?: boolean
   isPublished?: boolean
+  isArchived?: boolean
+  isFrozen?: boolean
   timezone?: boolean
   currency?: boolean
   workStartHour?: boolean
@@ -2359,6 +2479,8 @@ export type LocationSelectScalar = {
   phone?: boolean
   images?: boolean
   isPublished?: boolean
+  isArchived?: boolean
+  isFrozen?: boolean
   timezone?: boolean
   currency?: boolean
   workStartHour?: boolean
@@ -2374,7 +2496,7 @@ export type LocationSelectScalar = {
   updatedAt?: boolean
 }
 
-export type LocationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ownerId" | "name" | "description" | "address" | "city" | "phone" | "images" | "isPublished" | "timezone" | "currency" | "workStartHour" | "workEndHour" | "maxDaysInAdvance" | "allowManualBooking" | "allowDeposit" | "depositPercent" | "paymentMerchantToken" | "freeCancellationHours" | "cancellationPolicyText" | "createdAt" | "updatedAt", ExtArgs["result"]["location"]>
+export type LocationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ownerId" | "name" | "description" | "address" | "city" | "phone" | "images" | "isPublished" | "isArchived" | "isFrozen" | "timezone" | "currency" | "workStartHour" | "workEndHour" | "maxDaysInAdvance" | "allowManualBooking" | "allowDeposit" | "depositPercent" | "paymentMerchantToken" | "freeCancellationHours" | "cancellationPolicyText" | "createdAt" | "updatedAt", ExtArgs["result"]["location"]>
 export type LocationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   accommodations?: boolean | Prisma.Location$accommodationsArgs<ExtArgs>
@@ -2415,6 +2537,8 @@ export type $LocationPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     phone: string | null
     images: string[]
     isPublished: boolean
+    isArchived: boolean
+    isFrozen: boolean
     timezone: string
     currency: string
     workStartHour: number
@@ -2868,6 +2992,8 @@ export interface LocationFieldRefs {
   readonly phone: Prisma.FieldRef<"Location", 'String'>
   readonly images: Prisma.FieldRef<"Location", 'String[]'>
   readonly isPublished: Prisma.FieldRef<"Location", 'Boolean'>
+  readonly isArchived: Prisma.FieldRef<"Location", 'Boolean'>
+  readonly isFrozen: Prisma.FieldRef<"Location", 'Boolean'>
   readonly timezone: Prisma.FieldRef<"Location", 'String'>
   readonly currency: Prisma.FieldRef<"Location", 'String'>
   readonly workStartHour: Prisma.FieldRef<"Location", 'Int'>

@@ -185,7 +185,18 @@ export class AccommodationsService {
     if (hasActiveBookings) {
       return await prisma.accommodation.update({
         where: { id },
-        data: { isActive: false },
+        data: { isActive: false, isArchived: true },
+      });
+    }
+
+    const anyBookings = await prisma.orderItem.findFirst({
+      where: { accommodationId: id },
+    });
+
+    if (anyBookings) {
+      return await prisma.accommodation.update({
+        where: { id },
+        data: { isActive: false, isArchived: true },
       });
     }
 

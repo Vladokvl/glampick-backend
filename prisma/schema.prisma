@@ -143,6 +143,8 @@ model Location {
   phone                String?
   images               String[] @default([])
   isPublished          Boolean  @default(true)
+  isArchived           Boolean  @default(false)
+  isFrozen             Boolean  @default(false)
   
   timezone             String   @default("Europe/Kyiv")
   currency             String   @default("UAH")
@@ -249,6 +251,7 @@ model Accommodation {
   blockServicesFullCheckInDay Boolean  @default(true) // Чи блокувати walk-in послуги на весь день заїзду
   
   isActive           Boolean  @default(true)
+  isArchived         Boolean  @default(false)
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
 
@@ -297,6 +300,7 @@ model Service {
 
   isStandalone       Boolean            @default(true)
   isActive           Boolean         @default(true)
+  isArchived         Boolean         @default(false)
   createdAt          DateTime        @default(now())
   updatedAt          DateTime        @updatedAt
 
@@ -420,7 +424,7 @@ model BlackoutDate {
 model Order {
   id               String        @id @default(uuid())
   locationId       String
-  location         Location      @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  location         Location      @relation(fields: [locationId], references: [id], onDelete: Restrict)
   userId           String?
   user             User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
 
@@ -430,6 +434,7 @@ model Order {
   paymentType      PaymentType   @default(FULL)
   paymentProvider  String?
   cartToken        String?
+  publicToken      String?       @unique
   cancellationSecretToken String? @unique
 
   guestName        String?
