@@ -1,7 +1,7 @@
 import { BadRequestException } from '@nestjs/common';
 import { CreateOrderDto } from '../dto/create-order.dto';
 import { BookingType, PaymentType } from '../../generated/prisma/enums';
-import { parseISO, isBefore, startOfDay, differenceInDays } from 'date-fns';
+import { parseISO, isBefore, startOfDay, differenceInDays, addHours } from 'date-fns';
 
 export interface LocationBookingPolicy {
   id: string;
@@ -9,6 +9,7 @@ export interface LocationBookingPolicy {
   allowManualBooking: boolean;
   allowDeposit: boolean;
   depositPercent: number | null;
+  maxDaysInAdvance?: number;
 }
 
 export interface AccommodationPolicy {
@@ -16,6 +17,8 @@ export interface AccommodationPolicy {
   locationId: string;
   capacityMax: number;
   minNights: number;
+  isActive?: boolean;
+  minNoticeHours?: number;
 }
 
 export function validateHostPolicies(
@@ -46,12 +49,26 @@ export function validateHostPolicies(
       'Оплата завдатком вимкнена для цієї локації. Доступна лише повна онлайн-оплата.',
     );
   }
+
+  // 3. Check max advance booking window
+  if (dto.checkInDate && location.maxDaysInAdvance && location.maxDaysInAdvance > 0) {
+    const daysAhead = differenceInDays(parseISO(dto.checkInDate), startOfDay(new Date()));
+    if (daysAhead > location.maxDaysInAdvance) {
+      throw new BadRequestException(
+        `Бронювання доступне максимум на ${location.maxDaysInAdvance} днів наперед`,
+      );
+    }
+  }
 }
 
 export function validateAccommodationStay(
   dto: CreateOrderDto,
   accommodation: AccommodationPolicy,
 ) {
+  if (accommodation.isActive === false) {
+    throw new BadRequestException('Цей будиночок наразі недоступний для бронювання');
+  }
+
   if (!dto.checkInDate || !dto.checkOutDate) {
     throw new BadRequestException(
       'Для бронювання житла обовʼязково вкажіть дату заїзду та виїзду',
@@ -64,6 +81,15 @@ export function validateAccommodationStay(
 
   if (isBefore(checkIn, today)) {
     throw new BadRequestException('Дата заїзду не може бути в минулому');
+  }
+
+  if (accommodation.minNoticeHours && accommodation.minNoticeHours > 0) {
+    const minNoticeTime = addHours(new Date(), accommodation.minNoticeHours);
+    if (isBefore(checkIn, minNoticeTime)) {
+      throw new BadRequestException(
+        `Бронювання цього обʼєкта можливе щонайменше за ${accommodation.minNoticeHours} год до заїзду`,
+      );
+    }
   }
 
   const nights = differenceInDays(checkOut, checkIn);

@@ -7,7 +7,7 @@ import {
 } from '@nestjs/common';
 import { ApiTags, ApiOperation } from '@nestjs/swagger';
 import { OrdersService } from './orders.service';
-import { CreateOrderDto } from './dto/create-order.dto';
+import { CreateOrderDto, OrderItemServiceDto } from './dto/create-order.dto';
 import { CancelOrderDto } from './dto/cancel-order.dto';
 
 @ApiTags('Orders')
@@ -31,6 +31,15 @@ export class OrdersController {
   @Get('track/:token')
   async trackOrder(@Param('token') token: string) {
     return this.ordersService.trackOrderByToken(token);
+  }
+
+  @ApiOperation({ summary: 'Дозамовлення додаткової послуги (чану/джакузі) гостем за секретним токеном квитка' })
+  @Post('track/:token/items')
+  async addServiceByToken(
+    @Param('token') token: string,
+    @Body() dto: OrderItemServiceDto,
+  ) {
+    return this.ordersService.addServiceItemByToken(token, dto);
   }
 
   @ApiOperation({ summary: 'Самостійне скасування замовлення гостем за токеном скасування' })

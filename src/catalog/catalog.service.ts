@@ -85,9 +85,14 @@ export class CatalogService {
     return accommodations.map((acc) => {
       const effectivePrice =
         acc.pricePerNight ?? acc.pricingTemplate?.pricePerNight ?? 0;
+      const effectiveWeekendPrice =
+        acc.weekendPrice ?? acc.pricingTemplate?.weekendPrice ?? effectivePrice;
+      const effectiveExtraGuestFee =
+        acc.extraGuestFee ?? acc.pricingTemplate?.extraGuestFee ?? 0;
 
       return {
         id: acc.id,
+        locationId: acc.locationId,
         name: acc.name,
         description: acc.description,
         images: acc.images,
@@ -99,6 +104,8 @@ export class CatalogService {
         checkInTime: acc.checkInTime,
         checkOutTime: acc.checkOutTime,
         pricePerNight: Number(effectivePrice),
+        weekendPrice: Number(effectiveWeekendPrice),
+        extraGuestFee: Number(effectiveExtraGuestFee),
       };
     });
   }
@@ -125,12 +132,16 @@ export class CatalogService {
 
     return services.map((s) => ({
       id: s.id,
+      locationId: s.locationId,
       name: s.name,
       description: s.description,
       category: s.category,
+      images: s.images || [],
       price: Number(s.basePrice),
+      basePrice: Number(s.basePrice),
       durationMinutes: s.durationMinutes,
       pricePerExtraHour: s.pricePerExtraHour ? Number(s.pricePerExtraHour) : null,
+      isStandalone: s.isStandalone,
       options: s.options.map((opt) => ({
         id: opt.id,
         name: opt.name,
@@ -182,9 +193,12 @@ export class CatalogService {
           name: service.name,
           description: service.description,
           category: service.category,
+          images: service.images || [],
           price: effectivePrice,
           isFreeWithStay: link.isFreeWithStay,
           isUnlimitedTime: link.isUnlimitedTime,
+          usageRules: link.usageRules,
+          defaultReadyTime: link.defaultReadyTime,
           baseDurationMinutes: service.durationMinutes,
           options: service.options.map((opt) => ({
             id: opt.id,
@@ -193,5 +207,61 @@ export class CatalogService {
           })),
         };
       });
+  }
+
+  /**
+   * 6. Отримання котеджу за ID
+   */
+  async getAccommodationById(accommodationId: string) {
+    const accommodation = await prisma.accommodation.findUnique({
+      where: { id: accommodationId },
+      include: {
+        pricingTemplate: true,
+        location: {
+          select: {
+            id: true,
+            name: true,
+            city: true,
+            currency: true,
+            timezone: true,
+            isPublished: true,
+          },
+        },
+      },
+    });
+
+    if (!accommodation || !accommodation.isActive || !accommodation.location?.isPublished) {
+      throw new NotFoundException('Будиночок не знайдено або він недоступний');
+    }
+
+    return accommodation;
+  }
+
+  /**
+   * 7. Отримання послуги за ID
+   */
+  async getServiceById(serviceId: string) {
+    const service = await prisma.service.findUnique({
+      where: { id: serviceId },
+      include: {
+        options: true,
+        location: {
+          select: {
+            id: true,
+            name: true,
+            city: true,
+            currency: true,
+            timezone: true,
+            isPublished: true,
+          },
+        },
+      },
+    });
+
+    if (!service || !service.isActive || !service.location?.isPublished) {
+      throw new NotFoundException('Послугу не знайдено або вона недоступна');
+    }
+
+    return service;
   }
 }

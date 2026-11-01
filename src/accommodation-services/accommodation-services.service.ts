@@ -39,6 +39,21 @@ export class AccommodationServicesService {
       throw new BadRequestException('Житло та послуга повинні належати до однієї локації');
     }
 
+    // Автоматична синхронізація спільного фізичного об'єкта (SharedAsset) між послугою та будиночком
+    if (dto.syncSharedAsset !== false) {
+      if (service.sharedAssetId && !accommodation.sharedAssetId) {
+        await prisma.accommodation.update({
+          where: { id: accommodationId },
+          data: { sharedAssetId: service.sharedAssetId },
+        });
+      } else if (accommodation.sharedAssetId && !service.sharedAssetId) {
+        await prisma.service.update({
+          where: { id: serviceId },
+          data: { sharedAssetId: accommodation.sharedAssetId },
+        });
+      }
+    }
+
     return await prisma.accommodationService.upsert({
       where: {
         accommodationId_serviceId: {
@@ -53,12 +68,16 @@ export class AccommodationServicesService {
         isFreeWithStay: dto.isFreeWithStay ?? false,
         isExclusiveToGuests: dto.isExclusiveToGuests ?? false,
         isUnlimitedTime: dto.isUnlimitedTime ?? false,
+        usageRules: dto.usageRules,
+        defaultReadyTime: dto.defaultReadyTime ?? '18:00',
       },
       update: {
         specialPrice: dto.specialPrice,
         isFreeWithStay: dto.isFreeWithStay,
         isExclusiveToGuests: dto.isExclusiveToGuests,
         isUnlimitedTime: dto.isUnlimitedTime,
+        usageRules: dto.usageRules,
+        defaultReadyTime: dto.defaultReadyTime,
       },
       include: {
         service: true,
@@ -109,9 +128,11 @@ export class AccommodationServicesService {
       throw new ForbiddenException('У вас немає доступу до цього звʼязку');
     }
 
+    const { syncSharedAsset: _ignore, ...updateData } = dto;
+
     return await prisma.accommodationService.update({
       where: { id },
-      data: dto,
+      data: updateData,
       include: {
         service: true,
       },

@@ -69,6 +69,7 @@ export interface ServicePriceCalculationResult {
   extraHoursPrice: number;  // Доплата за додатковий час
   options: ServicePriceOptionBreakdown[]; // Вибрані опції (віники тощо)
   optionsTotal: number;     // Сума за опції
+  seasonName?: string;      // Назва діючого сезону або святкового тарифу
   isFreeWithStay: boolean;  // Чи безкоштовно включено в проживання
   specialPriceApplied: boolean; // Чи застосовано спеціальну ціну для мешканців
   totalPrice: number;       // Фінальна вартість послуги

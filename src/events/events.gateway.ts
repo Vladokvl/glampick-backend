@@ -72,7 +72,9 @@ export class EventsGateway
    */
   notifySlotHold(payload: SlotEventPayload) {
     const room = `location_${payload.locationId}`;
-    this.server.to(room).emit('slot:hold', payload);
+    // Strip orderId from public broadcast to prevent payment hijacking
+    const { orderId, ...safePayload } = payload;
+    this.server.to(room).emit('slot:hold', safePayload);
   }
 
   /**
@@ -80,7 +82,8 @@ export class EventsGateway
    */
   notifySlotRelease(payload: SlotEventPayload) {
     const room = `location_${payload.locationId}`;
-    this.server.to(room).emit('slot:release', payload);
+    const { orderId, ...safePayload } = payload;
+    this.server.to(room).emit('slot:release', safePayload);
   }
 
   /**
@@ -88,6 +91,7 @@ export class EventsGateway
    */
   notifySlotBooked(payload: SlotEventPayload) {
     const room = `location_${payload.locationId}`;
-    this.server.to(room).emit('slot:booked', payload);
+    const { orderId, ...safePayload } = payload;
+    this.server.to(room).emit('slot:booked', safePayload);
   }
 }

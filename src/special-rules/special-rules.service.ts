@@ -17,14 +17,60 @@ export class SpecialRulesService {
 
     const start = new Date(dto.startDate);
     const end = new Date(dto.endDate);
-    if (start >= end) {
-      throw new BadRequestException('Початкова дата повинна бути раніше за кінцеву');
+    if (start > end) {
+      throw new BadRequestException('Початкова дата повинна бути раніше або дорівнювати кінцевій');
+    }
+
+    if (dto.accommodationId) {
+      const acc = await prisma.accommodation.findUnique({ where: { id: dto.accommodationId } });
+      if (!acc || acc.locationId !== locationId) {
+        throw new NotFoundException('Будиночок не знайдено у вказаній локації');
+      }
+    }
+
+    if (dto.serviceId) {
+      const srv = await prisma.service.findUnique({ where: { id: dto.serviceId } });
+      if (!srv || srv.locationId !== locationId) {
+        throw new NotFoundException('Послугу не знайдено у вказаній локації');
+      }
+    }
+
+    if (dto.templateId) {
+      const tmpl = await prisma.pricingTemplate.findUnique({ where: { id: dto.templateId } });
+      if (!tmpl || tmpl.locationId !== locationId) {
+        throw new NotFoundException('Шаблон цін не знайдено у вказаній локації');
+      }
+    }
+
+    let resolvedTemplateId = dto.templateId;
+    if (!resolvedTemplateId && !dto.accommodationId && !dto.serviceId) {
+      const defaultTemplate = await prisma.pricingTemplate.findFirst({
+        where: { locationId },
+        orderBy: { createdAt: 'asc' },
+      });
+      resolvedTemplateId = defaultTemplate?.id;
+    }
+
+    const overlapping = await prisma.seasonalRate.findFirst({
+      where: {
+        templateId: resolvedTemplateId ?? null,
+        accommodationId: dto.accommodationId ?? null,
+        serviceId: dto.serviceId ?? null,
+        startDate: { lte: end },
+        endDate: { gte: start },
+      },
+    });
+
+    if (overlapping) {
+      throw new BadRequestException(
+        `Цей період перетинається з уже існуючим тарифом "${overlapping.name}"`,
+      );
     }
 
     return await prisma.seasonalRate.create({
       data: {
         name: dto.name,
-        templateId: dto.templateId,
+        templateId: resolvedTemplateId,
         accommodationId: dto.accommodationId,
         serviceId: dto.serviceId,
         startDate: start,
@@ -32,6 +78,11 @@ export class SpecialRulesService {
         pricePerNight: dto.pricePerNight,
         weekendPrice: dto.weekendPrice,
         minStayNights: dto.minStayNights ?? 1,
+      },
+      include: {
+        template: { select: { id: true, name: true } },
+        accommodation: { select: { id: true, name: true } },
+        service: { select: { id: true, name: true } },
       },
     });
   }
@@ -136,8 +187,22 @@ export class SpecialRulesService {
 
     const start = new Date(dto.startDate);
     const end = new Date(dto.endDate);
-    if (start >= end) {
-      throw new BadRequestException('Початкова дата повинна бути раніше за кінцеву');
+    if (start > end) {
+      throw new BadRequestException('Початкова дата повинна бути раніше або дорівнювати кінцевій');
+    }
+
+    if (dto.accommodationId) {
+      const acc = await prisma.accommodation.findUnique({ where: { id: dto.accommodationId } });
+      if (!acc || acc.locationId !== locationId) {
+        throw new NotFoundException('Будиночок не знайдено у вказаній локації');
+      }
+    }
+
+    if (dto.serviceId) {
+      const srv = await prisma.service.findUnique({ where: { id: dto.serviceId } });
+      if (!srv || srv.locationId !== locationId) {
+        throw new NotFoundException('Послугу не знайдено у вказаній локації');
+      }
     }
 
     return await prisma.blackoutDate.create({

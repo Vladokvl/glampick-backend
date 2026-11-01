@@ -46,6 +46,10 @@ const baseEmailWrapper = (content: string) => `
 `;
 
 export function getOrderReceivedHtml(order: EmailOrderDetails): string {
+  const manageLink = order.cancellationSecretToken
+    ? `http://localhost:3000/orders/track/${order.cancellationSecretToken}`
+    : 'http://localhost:3000';
+
   return baseEmailWrapper(`
     <h2>Заявку на бронювання прийнято! 🌲</h2>
     <p>Вітаємо, <strong>${order.guestName ?? 'Шановний госте'}</strong>!</p>
@@ -56,12 +60,15 @@ export function getOrderReceivedHtml(order: EmailOrderDetails): string {
       <p><strong>Сума до сплати:</strong> ${order.totalPrice} ${order.currency}</p>
     </div>
     <p>Хост комплексу зв'яжеться з вами за вказаним номером (${order.guestPhone ?? ''}) для узгодження деталей та підтвердження бронювання.</p>
+    <div style="text-align: center;">
+      <a href="${manageLink}" class="btn">Відкрити електронний квиток</a>
+    </div>
   `);
 }
 
 export function getOrderConfirmedHtml(order: EmailOrderDetails): string {
   const manageLink = order.cancellationSecretToken
-    ? `http://localhost:4000/api/orders/track/${order.cancellationSecretToken}`
+    ? `http://localhost:3000/orders/track/${order.cancellationSecretToken}`
     : '#';
 
   return baseEmailWrapper(`

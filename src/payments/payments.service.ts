@@ -131,6 +131,17 @@ export class PaymentsService {
     };
 
     if (result.isSuccess) {
+      if (order.status === OrderStatus.CONFIRMED) {
+        return { success: true, status: OrderStatus.CONFIRMED };
+      }
+
+      if (order.status === OrderStatus.CANCELLED || order.status === OrderStatus.COMPLETED) {
+        this.logger.warn(
+          `Cannot confirm order ${order.id} with existing status ${order.status}`,
+        );
+        return { success: false, status: order.status, message: 'Замовлення не очікує оплати' };
+      }
+
       const nextPaymentStatus =
         order.paymentType === PaymentType.DEPOSIT
           ? PaymentStatus.DEPOSIT_PAID
@@ -163,6 +174,11 @@ export class PaymentsService {
       this.logger.log(`Order ${order.id} confirmed via ${provider} payment`);
       return { success: true, status: OrderStatus.CONFIRMED };
     } else {
+      if (order.status === OrderStatus.CONFIRMED || order.status === OrderStatus.COMPLETED) {
+        this.logger.warn(`Ignoring failed webhook for already active order ${order.id}`);
+        return { success: false, status: order.status };
+      }
+
       await prisma.order.update({
         where: { id: order.id },
         data: {

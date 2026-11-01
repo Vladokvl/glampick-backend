@@ -1,4 +1,4 @@
-import { IsNumber, IsOptional, IsBoolean, Min } from 'class-validator';
+import { IsNumber, IsOptional, IsBoolean, IsString, Min } from 'class-validator';
 import { Type } from 'class-transformer';
 
 export class LinkServiceDto {
@@ -19,4 +19,16 @@ export class LinkServiceDto {
   @IsOptional()
   @IsBoolean()
   isUnlimitedTime?: boolean;
+
+  @IsOptional()
+  @IsString()
+  usageRules?: string;
+
+  @IsOptional()
+  @IsString()
+  defaultReadyTime?: string;
+
+  @IsOptional()
+  @IsBoolean()
+  syncSharedAsset?: boolean;
 }

@@ -30,13 +30,23 @@ export type SubscriptionTier = (typeof SubscriptionTier)[keyof typeof Subscripti
 export const ServiceCategory = {
   HOT_TUB: 'HOT_TUB',
   SAUNA: 'SAUNA',
+  JACUZZI: 'JACUZZI',
   MASSAGE: 'MASSAGE',
   HOOKAH: 'HOOKAH',
   BBQ: 'BBQ',
+  TERRACE: 'TERRACE',
   OTHER: 'OTHER'
 } as const
 
 export type ServiceCategory = (typeof ServiceCategory)[keyof typeof ServiceCategory]
+
+
+export const SlotGenerationMode = {
+  FIXED_SLOTS: 'FIXED_SLOTS',
+  DYNAMIC_STEP: 'DYNAMIC_STEP'
+} as const
+
+export type SlotGenerationMode = (typeof SlotGenerationMode)[keyof typeof SlotGenerationMode]
 
 
 export const OrderStatus = {

@@ -5,7 +5,7 @@ import { UpdateServiceDto } from './dto/update-service.dto';
 import { CreateServiceOptionDto } from './dto/create-service-option.dto';
 import { UpdateServiceOptionDto } from './dto/update-service-option.dto';
 import { LocationsService } from '@/locations/locations.service';
-import { Role } from '@/generated/prisma/enums';
+import { Role, SlotGenerationMode, OrderStatus } from '@/generated/prisma/enums';
 
 @Injectable()
 export class ServicesService {
@@ -24,13 +24,23 @@ export class ServicesService {
       }
     }
 
-    if (dto.sharedAssetId) {
+    let resolvedSharedAssetId = dto.sharedAssetId;
+
+    if (resolvedSharedAssetId) {
       const asset = await prisma.sharedAsset.findUnique({
-        where: { id: dto.sharedAssetId },
+        where: { id: resolvedSharedAssetId },
       });
       if (!asset || asset.locationId !== locationId) {
         throw new BadRequestException('Вказаний спільний ресурс не існує в межах цієї локації');
       }
+    } else if (dto.autoCreateSharedAsset) {
+      const createdAsset = await prisma.sharedAsset.create({
+        data: {
+          locationId,
+          name: `Зона / Об’єкт: ${dto.name}`,
+        },
+      });
+      resolvedSharedAssetId = createdAsset.id;
     }
 
     return await prisma.service.create({
@@ -45,10 +55,13 @@ export class ServicesService {
         durationMinutes: dto.durationMinutes ?? 120,
         pricePerExtraHour: dto.pricePerExtraHour,
         capacityMax: dto.capacityMax ?? 6,
-        sharedAssetId: dto.sharedAssetId,
+        sharedAssetId: resolvedSharedAssetId,
         bufferBeforeMin: dto.bufferBeforeMin ?? 30,
         bufferAfterMin: dto.bufferAfterMin ?? 30,
         minNoticeHours: dto.minNoticeHours ?? 2,
+        slotMode: dto.slotMode ?? SlotGenerationMode.DYNAMIC_STEP,
+        slotStepMinutes: dto.slotStepMinutes ?? 60,
+        fixedSlotTimes: dto.fixedSlotTimes ?? [],
         isStandalone: dto.isStandalone ?? true,
         isActive: dto.isActive ?? true,
       },
@@ -120,11 +133,21 @@ export class ServicesService {
       if (!asset || asset.locationId !== existing.locationId) {
         throw new BadRequestException('Вказаний спільний ресурс не існує в межах цієї локації');
       }
+    } else if (dto.autoCreateSharedAsset) {
+      const createdAsset = await prisma.sharedAsset.create({
+        data: {
+          locationId: existing.locationId,
+          name: `Зона / Об’єкт: ${dto.name || existing.name}`,
+        },
+      });
+      dto.sharedAssetId = createdAsset.id;
     }
+
+    const { autoCreateSharedAsset: _ignore, ...updateData } = dto;
 
     return await prisma.service.update({
       where: { id },
-      data: dto,
+      data: updateData,
       include: {
         pricingTemplate: true,
         sharedAsset: true,
@@ -136,6 +159,29 @@ export class ServicesService {
   // 5. Видалити послугу
   async remove(id: string, userId: string, role: Role) {
     await this.findOne(id, userId, role);
+
+    const hasActiveBookings = await prisma.orderItem.findFirst({
+      where: {
+        serviceId: id,
+        endTime: { gte: new Date() },
+        order: {
+          status: {
+            in: [
+              OrderStatus.CONFIRMED,
+              OrderStatus.PENDING_CONFIRMATION,
+              OrderStatus.PENDING_PAYMENT,
+            ],
+          },
+        },
+      },
+    });
+
+    if (hasActiveBookings) {
+      return await prisma.service.update({
+        where: { id },
+        data: { isActive: false },
+      });
+    }
 
     return await prisma.service.delete({
       where: { id },

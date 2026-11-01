@@ -3,12 +3,19 @@ import { prisma } from '@/lib/prisma';
 import { OrderFilterDto } from './dto/order-filter.dto';
 import { AddServiceItemDto } from './dto/add-service-item.dto';
 import { LocationsService } from '@/locations/locations.service';
+import { NotificationsService } from '@/notifications/notifications.service';
+import { EventsGateway } from '@/events/events.gateway';
+import { assertSharedAssetFree } from '@/orders/helpers/conflict-detector.helper';
 import { Role, OrderStatus, PaymentStatus } from '@/generated/prisma/enums';
-import { addMinutes, subMinutes } from 'date-fns';
+import { addMinutes, subMinutes, format } from 'date-fns';
 
 @Injectable()
 export class AdminOrdersService {
-  constructor(private readonly locationsService: LocationsService) {}
+  constructor(
+    private readonly locationsService: LocationsService,
+    private readonly notificationsService: NotificationsService,
+    private readonly eventsGateway: EventsGateway,
+  ) {}
 
   // 1. Отримати список замовлень для локації
   async findAllByLocation(locationId: string, filter: OrderFilterDto, userId: string, role: Role) {
@@ -69,19 +76,57 @@ export class AdminOrdersService {
 
   // 3. Підтвердити замовлення (ручне підтвердження хостом)
   async confirm(id: string, userId: string, role: Role) {
-    await this.findOne(id, userId, role);
+    const order = await this.findOne(id, userId, role);
 
-    return await prisma.order.update({
+    if (order.status === OrderStatus.CONFIRMED) {
+      return order;
+    }
+    if (order.status === OrderStatus.CANCELLED) {
+      throw new BadRequestException('Неможливо підтвердити вже скасоване замовлення');
+    }
+    if (order.status === OrderStatus.COMPLETED) {
+      throw new BadRequestException('Замовлення вже успішно завершено');
+    }
+
+    const updated = await prisma.order.update({
       where: { id },
       data: {
         status: OrderStatus.CONFIRMED,
+        expiresAt: null, // Очищаємо 24-годинний таймер очікування підтвердження
       },
     });
+
+    // Notify WS clients
+    this.eventsGateway.notifySlotBooked({
+      locationId: order.locationId,
+      orderId: order.id,
+    });
+
+    // Send confirmation email to guest
+    const accItem = order.items?.find((i) => i.accommodationId !== null);
+    void this.notificationsService.sendOrderConfirmed({
+      id: order.id,
+      guestName: order.guestName,
+      guestEmail: order.guestEmail,
+      guestPhone: order.guestPhone,
+      locationName: order.location?.name ?? 'GlamPick',
+      totalPrice: order.totalPrice ? order.totalPrice.toString() : '0',
+      currency: order.currency ?? 'UAH',
+      cancellationSecretToken: order.cancellationSecretToken,
+      checkInDate: accItem ? format(accItem.startTime, 'yyyy-MM-dd') : undefined,
+      checkOutDate: accItem ? format(accItem.endTime, 'yyyy-MM-dd') : undefined,
+    });
+
+    return updated;
   }
 
   // 4. Позначити як оплачене (наприклад, готівка або термінал на місці)
   async markPaid(id: string, userId: string, role: Role) {
-    await this.findOne(id, userId, role);
+    const order = await this.findOne(id, userId, role);
+
+    if (order.status === OrderStatus.CANCELLED) {
+      throw new BadRequestException('Неможливо позначити оплаченим скасоване замовлення');
+    }
 
     return await prisma.order.update({
       where: { id },
@@ -93,14 +138,76 @@ export class AdminOrdersService {
 
   // 5. Скасувати замовлення
   async cancel(id: string, userId: string, role: Role) {
-    await this.findOne(id, userId, role);
+    const order = await this.findOne(id, userId, role);
 
-    return await prisma.order.update({
+    if (order.status === OrderStatus.CANCELLED) {
+      return order;
+    }
+    if (order.status === OrderStatus.COMPLETED) {
+      throw new BadRequestException('Неможливо скасувати вже завершене замовлення');
+    }
+
+    const updated = await prisma.order.update({
       where: { id },
       data: {
         status: OrderStatus.CANCELLED,
       },
     });
+
+    // Notify WS clients
+    this.eventsGateway.notifySlotRelease({
+      locationId: order.locationId,
+      orderId: order.id,
+    });
+
+    // Send cancellation email to guest
+    void this.notificationsService.sendOrderCancelled({
+      id: order.id,
+      guestName: order.guestName,
+      guestEmail: order.guestEmail,
+      guestPhone: order.guestPhone,
+      locationName: order.location?.name ?? 'GlamPick',
+      totalPrice: order.totalPrice ? order.totalPrice.toString() : '0',
+      currency: order.currency ?? 'UAH',
+    });
+
+    return updated;
+  }
+
+  // 5.1. Завершити замовлення (COMPLETED)
+  async complete(id: string, userId: string, role: Role) {
+    const order = await this.findOne(id, userId, role);
+
+    if (order.status !== OrderStatus.CONFIRMED) {
+      throw new BadRequestException('Завершити можна лише підтверджене замовлення');
+    }
+
+    return await prisma.order.update({
+      where: { id },
+      data: {
+        status: OrderStatus.COMPLETED,
+      },
+    });
+  }
+
+  // 5.2. Повернути кошти та скасувати (REFUNDED)
+  async refund(id: string, userId: string, role: Role) {
+    const order = await this.findOne(id, userId, role);
+
+    const updated = await prisma.order.update({
+      where: { id },
+      data: {
+        status: OrderStatus.CANCELLED,
+        paymentStatus: PaymentStatus.REFUNDED,
+      },
+    });
+
+    this.eventsGateway.notifySlotRelease({
+      locationId: order.locationId,
+      orderId: order.id,
+    });
+
+    return updated;
   }
 
   // 6. Додати послугу до замовлення на місці (наприклад, чан/джакузі під час проживання)
@@ -125,17 +232,29 @@ export class AdminOrdersService {
       throw new BadRequestException('Початковий час має бути раніше за кінцевий');
     }
 
-    const blockStartTime = subMinutes(startTime, service.bufferBeforeMin);
+    const blockStartTime = startTime;
     const blockEndTime = addMinutes(endTime, service.bufferAfterMin);
     const itemPrice = dto.customPrice !== undefined ? dto.customPrice : Number(service.basePrice);
 
+    const accItem = order.items?.find((i) => i.accommodationId !== null);
+
     return await prisma.$transaction(async (tx) => {
+      // Перевірка зайнятості SharedAsset з урахуванням прав мешканця котеджу
+      await assertSharedAssetFree(tx, service.sharedAssetId, blockStartTime, blockEndTime, {
+        serviceId: service.id,
+        ignoreOrderItemId: accItem?.id ?? null,
+        isResidentAddon: Boolean(accItem),
+        slotMode: service.slotMode,
+        bufferBeforeMin: service.bufferBeforeMin,
+      });
+
       // Створюємо елемент замовлення
       const item = await tx.orderItem.create({
         data: {
           orderId,
           serviceId: service.id,
           sharedAssetId: service.sharedAssetId,
+          parentItemId: accItem?.id ?? null,
           price: itemPrice,
           guestCount: dto.guestCount ?? 1,
           startTime,
@@ -159,6 +278,12 @@ export class AdminOrdersService {
         include: {
           items: true,
         },
+      });
+
+      this.eventsGateway.notifySlotBooked({
+        locationId: order.locationId,
+        orderId: order.id,
+        serviceId: service.id,
       });
 
       return {

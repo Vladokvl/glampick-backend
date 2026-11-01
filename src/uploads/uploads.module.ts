@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { UploadsController } from './uploads.controller';
-import { LocalStorageService } from './services/local-storage.service';
+import { S3StorageService } from './services/s3-storage.service';
 import { STORAGE_SERVICE } from './interfaces/storage.interface';
 
 @Module({
@@ -8,7 +8,7 @@ import { STORAGE_SERVICE } from './interfaces/storage.interface';
   providers: [
     {
       provide: STORAGE_SERVICE,
-      useClass: LocalStorageService,
+      useClass: S3StorageService,
     },
   ],
   exports: [STORAGE_SERVICE],

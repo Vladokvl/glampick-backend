@@ -188,7 +188,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateUserDto"
+                "$ref": "#/components/schemas/RegisterUserDto"
               }
             }
           }
@@ -1278,7 +1278,14 @@
         },
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -1667,6 +1674,52 @@
         ]
       }
     },
+    "/api/admin/orders/{id}/complete": {
+      "patch": {
+        "operationId": "AdminOrdersController_complete",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AdminOrders"
+        ]
+      }
+    },
+    "/api/admin/orders/{id}/refund": {
+      "patch": {
+        "operationId": "AdminOrdersController_refund",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AdminOrders"
+        ]
+      }
+    },
     "/api/admin/orders/{id}/items": {
       "post": {
         "operationId": "AdminOrdersController_addServiceItem",
@@ -1921,6 +1974,15 @@
               "format": "uuid",
               "type": "string"
             }
+          },
+          {
+            "name": "durationMinutes",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 30,
+              "type": "number"
+            }
           }
         ],
         "responses": {
@@ -2171,6 +2233,47 @@
           }
         },
         "summary": "Перегляд електронного квитка та статусу замовлення за секретним токеном",
+        "tags": [
+          "Orders"
+        ]
+      }
+    },
+    "/api/orders/track/{token}/items": {
+      "post": {
+        "operationId": "OrdersController_addServiceByToken",
+        "parameters": [
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderItemServiceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Дозамовлення додаткової послуги (чану/джакузі) гостем за секретним токеном квитка",
         "tags": [
           "Orders"
         ]
@@ -2446,6 +2549,68 @@
         ]
       }
     },
+    "/api/catalog/accommodations/{id}": {
+      "get": {
+        "operationId": "CatalogController_getAccommodationById",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Отримати дані конкретного будиночка за ID",
+        "tags": [
+          "Catalog"
+        ]
+      }
+    },
+    "/api/catalog/services/{id}": {
+      "get": {
+        "operationId": "CatalogController_getServiceById",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Отримати дані конкретної послуги за ID",
+        "tags": [
+          "Catalog"
+        ]
+      }
+    },
     "/api/subscriptions/plans": {
       "get": {
         "operationId": "SubscriptionsController_getPlans",
@@ -2656,20 +2821,20 @@
             "type": "string"
           },
           "role": {
+            "type": "string",
             "enum": [
               "HOST",
               "SUPER_ADMIN",
               "GUEST"
-            ],
-            "type": "string"
+            ]
           },
           "subscriptionTier": {
+            "type": "string",
             "enum": [
               "FREE",
               "STANDARD",
               "EXTENDED"
-            ],
-            "type": "string"
+            ]
           },
           "subscriptionExpiresAt": {
             "type": "string"
@@ -2694,6 +2859,37 @@
           "password": {
             "type": "string",
             "minLength": 6
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "RegisterUserDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "example": "host@glampick.ua",
+            "description": "Електронна пошта користувача"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 6,
+            "example": "SecurePassword123!",
+            "description": "Пароль (мінімум 6 символів)"
+          },
+          "name": {
+            "type": "string",
+            "example": "Олександр",
+            "description": "Ім'я хоста"
+          },
+          "phone": {
+            "type": "string",
+            "example": "+380501234567",
+            "description": "Контактний номер телефону"
           }
         },
         "required": [
@@ -2767,10 +2963,17 @@
           },
           "depositPercent": {
             "type": "number",
-            "minimum": 1,
+            "minimum": 0,
             "maximum": 100
           },
           "paymentMerchantToken": {
+            "type": "string"
+          },
+          "freeCancellationHours": {
+            "type": "number",
+            "minimum": 0
+          },
+          "cancellationPolicyText": {
             "type": "string"
           }
         },
@@ -2898,6 +3101,12 @@
             "type": "number",
             "minimum": 0
           },
+          "blockServicesFullCheckInDay": {
+            "type": "boolean"
+          },
+          "autoCreateSharedAsset": {
+            "type": "boolean"
+          },
           "isActive": {
             "type": "boolean"
           }
@@ -2918,9 +3127,11 @@
             "enum": [
               "HOT_TUB",
               "SAUNA",
+              "JACUZZI",
               "MASSAGE",
               "HOOKAH",
               "BBQ",
+              "TERRACE",
               "OTHER"
             ]
           },
@@ -2969,6 +3180,26 @@
           "minNoticeHours": {
             "type": "number",
             "minimum": 0
+          },
+          "slotMode": {
+            "type": "string",
+            "enum": [
+              "FIXED_SLOTS",
+              "DYNAMIC_STEP"
+            ]
+          },
+          "slotStepMinutes": {
+            "type": "number",
+            "minimum": 15
+          },
+          "fixedSlotTimes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "autoCreateSharedAsset": {
+            "type": "boolean"
           },
           "isStandalone": {
             "type": "boolean"
@@ -3026,6 +3257,15 @@
             "type": "boolean"
           },
           "isUnlimitedTime": {
+            "type": "boolean"
+          },
+          "usageRules": {
+            "type": "string"
+          },
+          "defaultReadyTime": {
+            "type": "string"
+          },
+          "syncSharedAsset": {
             "type": "boolean"
           }
         }
@@ -3254,6 +3494,10 @@
           "slotEndTime": {
             "type": "string",
             "pattern": "^\\d{2}:\\d{2}$"
+          },
+          "durationMinutes": {
+            "type": "number",
+            "minimum": 30
           },
           "isUnlimitedDay": {
             "type": "boolean",

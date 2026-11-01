@@ -188,8 +188,8 @@ describe('OrdersService', () => {
           guestEmail: 'john@example.com',
           guestPhone: '+380951112233',
           accommodationId: 'acc-1',
-          checkInDate: '2026-10-01',
-          checkOutDate: '2026-10-03',
+          checkInDate: '2026-11-01',
+          checkOutDate: '2026-11-03',
         }),
       ).rejects.toThrow(ConflictException);
     });
@@ -238,8 +238,8 @@ describe('OrdersService', () => {
         guestEmail: 'john@example.com',
         guestPhone: '+380951112233',
         accommodationId: 'acc-1',
-        checkInDate: '2026-10-01',
-        checkOutDate: '2026-10-03',
+        checkInDate: '2026-11-01',
+        checkOutDate: '2026-11-03',
       });
 
       expect(result).toBeDefined();

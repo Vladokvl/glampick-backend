@@ -5,7 +5,8 @@ import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
 import * as crypto from 'crypto';
 import { AuthUserDto } from './dto/auth-user.dto';
-import { CreateUserDto } from '@/users/dto/create-user.dto';
+import { RegisterUserDto } from './dto/register-user.dto';
+import { Role, SubscriptionTier } from '@/generated/prisma/enums';
 import { RefreshTokenDto } from './dto/refresh-token.dto';
 import { prisma } from '@/lib/prisma';
 
@@ -73,8 +74,13 @@ export class AuthService {
     };
   }
 
-  async register(registerDto: CreateUserDto, metadata?: ClientMetadata) {
-    const createdUser = await this.usersService.create(registerDto);
+  async register(registerDto: RegisterUserDto, metadata?: ClientMetadata) {
+    const createdUser = await this.usersService.create({
+      ...registerDto,
+      role: Role.HOST,
+      subscriptionTier: SubscriptionTier.FREE,
+      subscriptionExpiresAt: undefined,
+    });
 
     const payload = { sub: createdUser.id, email: createdUser.email, role: createdUser.role };
     const accessToken = await this.jwtService.signAsync(payload);

@@ -7,6 +7,7 @@ import {
   Param,
   Post,
   UseGuards,
+  ForbiddenException,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import { SubscriptionsService } from './subscriptions.service';
@@ -51,6 +52,12 @@ export class SubscriptionsController {
   @HttpCode(HttpStatus.OK)
   @Post('mock/success/:invoiceId')
   simulateMockSuccess(@Param('invoiceId') invoiceId: string) {
+    if (
+      process.env.NODE_ENV === 'production' &&
+      process.env.ALLOW_MOCK_PAYMENTS !== 'true'
+    ) {
+      throw new ForbiddenException('Mock subscriptions are disabled in production environment');
+    }
     return this.subscriptionsService.confirmPayment(invoiceId);
   }
 

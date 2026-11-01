@@ -57,6 +57,24 @@ export class AdminOrdersController {
     return this.adminOrdersService.cancel(id, userId, role);
   }
 
+  @Patch('admin/orders/:id/complete')
+  complete(
+    @Param('id') id: string,
+    @CurrentUser('sub') userId: string,
+    @CurrentUser('role') role: Role,
+  ) {
+    return this.adminOrdersService.complete(id, userId, role);
+  }
+
+  @Patch('admin/orders/:id/refund')
+  refund(
+    @Param('id') id: string,
+    @CurrentUser('sub') userId: string,
+    @CurrentUser('role') role: Role,
+  ) {
+    return this.adminOrdersService.refund(id, userId, role);
+  }
+
   @Post('admin/orders/:id/items')
   addServiceItem(
     @Param('id') id: string,

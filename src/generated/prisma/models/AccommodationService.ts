@@ -42,6 +42,8 @@ export type AccommodationServiceMinAggregateOutputType = {
   isFreeWithStay: boolean | null
   isExclusiveToGuests: boolean | null
   isUnlimitedTime: boolean | null
+  usageRules: string | null
+  defaultReadyTime: string | null
   createdAt: Date | null
 }
 
@@ -53,6 +55,8 @@ export type AccommodationServiceMaxAggregateOutputType = {
   isFreeWithStay: boolean | null
   isExclusiveToGuests: boolean | null
   isUnlimitedTime: boolean | null
+  usageRules: string | null
+  defaultReadyTime: string | null
   createdAt: Date | null
 }
 
@@ -64,6 +68,8 @@ export type AccommodationServiceCountAggregateOutputType = {
   isFreeWithStay: number
   isExclusiveToGuests: number
   isUnlimitedTime: number
+  usageRules: number
+  defaultReadyTime: number
   createdAt: number
   _all: number
 }
@@ -85,6 +91,8 @@ export type AccommodationServiceMinAggregateInputType = {
   isFreeWithStay?: true
   isExclusiveToGuests?: true
   isUnlimitedTime?: true
+  usageRules?: true
+  defaultReadyTime?: true
   createdAt?: true
 }
 
@@ -96,6 +104,8 @@ export type AccommodationServiceMaxAggregateInputType = {
   isFreeWithStay?: true
   isExclusiveToGuests?: true
   isUnlimitedTime?: true
+  usageRules?: true
+  defaultReadyTime?: true
   createdAt?: true
 }
 
@@ -107,6 +117,8 @@ export type AccommodationServiceCountAggregateInputType = {
   isFreeWithStay?: true
   isExclusiveToGuests?: true
   isUnlimitedTime?: true
+  usageRules?: true
+  defaultReadyTime?: true
   createdAt?: true
   _all?: true
 }
@@ -205,6 +217,8 @@ export type AccommodationServiceGroupByOutputType = {
   isFreeWithStay: boolean
   isExclusiveToGuests: boolean
   isUnlimitedTime: boolean
+  usageRules: string | null
+  defaultReadyTime: string
   createdAt: Date
   _count: AccommodationServiceCountAggregateOutputType | null
   _avg: AccommodationServiceAvgAggregateOutputType | null
@@ -239,6 +253,8 @@ export type AccommodationServiceWhereInput = {
   isFreeWithStay?: Prisma.BoolFilter<"AccommodationService"> | boolean
   isExclusiveToGuests?: Prisma.BoolFilter<"AccommodationService"> | boolean
   isUnlimitedTime?: Prisma.BoolFilter<"AccommodationService"> | boolean
+  usageRules?: Prisma.StringNullableFilter<"AccommodationService"> | string | null
+  defaultReadyTime?: Prisma.StringFilter<"AccommodationService"> | string
   createdAt?: Prisma.DateTimeFilter<"AccommodationService"> | Date | string
   accommodation?: Prisma.XOR<Prisma.AccommodationScalarRelationFilter, Prisma.AccommodationWhereInput>
   service?: Prisma.XOR<Prisma.ServiceScalarRelationFilter, Prisma.ServiceWhereInput>
@@ -252,6 +268,8 @@ export type AccommodationServiceOrderByWithRelationInput = {
   isFreeWithStay?: Prisma.SortOrder
   isExclusiveToGuests?: Prisma.SortOrder
   isUnlimitedTime?: Prisma.SortOrder
+  usageRules?: Prisma.SortOrderInput | Prisma.SortOrder
+  defaultReadyTime?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   accommodation?: Prisma.AccommodationOrderByWithRelationInput
   service?: Prisma.ServiceOrderByWithRelationInput
@@ -269,6 +287,8 @@ export type AccommodationServiceWhereUniqueInput = Prisma.AtLeast<{
   isFreeWithStay?: Prisma.BoolFilter<"AccommodationService"> | boolean
   isExclusiveToGuests?: Prisma.BoolFilter<"AccommodationService"> | boolean
   isUnlimitedTime?: Prisma.BoolFilter<"AccommodationService"> | boolean
+  usageRules?: Prisma.StringNullableFilter<"AccommodationService"> | string | null
+  defaultReadyTime?: Prisma.StringFilter<"AccommodationService"> | string
   createdAt?: Prisma.DateTimeFilter<"AccommodationService"> | Date | string
   accommodation?: Prisma.XOR<Prisma.AccommodationScalarRelationFilter, Prisma.AccommodationWhereInput>
   service?: Prisma.XOR<Prisma.ServiceScalarRelationFilter, Prisma.ServiceWhereInput>
@@ -282,6 +302,8 @@ export type AccommodationServiceOrderByWithAggregationInput = {
   isFreeWithStay?: Prisma.SortOrder
   isExclusiveToGuests?: Prisma.SortOrder
   isUnlimitedTime?: Prisma.SortOrder
+  usageRules?: Prisma.SortOrderInput | Prisma.SortOrder
+  defaultReadyTime?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.AccommodationServiceCountOrderByAggregateInput
   _avg?: Prisma.AccommodationServiceAvgOrderByAggregateInput
@@ -301,6 +323,8 @@ export type AccommodationServiceScalarWhereWithAggregatesInput = {
   isFreeWithStay?: Prisma.BoolWithAggregatesFilter<"AccommodationService"> | boolean
   isExclusiveToGuests?: Prisma.BoolWithAggregatesFilter<"AccommodationService"> | boolean
   isUnlimitedTime?: Prisma.BoolWithAggregatesFilter<"AccommodationService"> | boolean
+  usageRules?: Prisma.StringNullableWithAggregatesFilter<"AccommodationService"> | string | null
+  defaultReadyTime?: Prisma.StringWithAggregatesFilter<"AccommodationService"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"AccommodationService"> | Date | string
 }
 
@@ -310,6 +334,8 @@ export type AccommodationServiceCreateInput = {
   isFreeWithStay?: boolean
   isExclusiveToGuests?: boolean
   isUnlimitedTime?: boolean
+  usageRules?: string | null
+  defaultReadyTime?: string
   createdAt?: Date | string
   accommodation: Prisma.AccommodationCreateNestedOneWithoutServicesInput
   service: Prisma.ServiceCreateNestedOneWithoutAccommodationsInput
@@ -323,6 +349,8 @@ export type AccommodationServiceUncheckedCreateInput = {
   isFreeWithStay?: boolean
   isExclusiveToGuests?: boolean
   isUnlimitedTime?: boolean
+  usageRules?: string | null
+  defaultReadyTime?: string
   createdAt?: Date | string
 }
 
@@ -332,6 +360,8 @@ export type AccommodationServiceUpdateInput = {
   isFreeWithStay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isExclusiveToGuests?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isUnlimitedTime?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  usageRules?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultReadyTime?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accommodation?: Prisma.AccommodationUpdateOneRequiredWithoutServicesNestedInput
   service?: Prisma.ServiceUpdateOneRequiredWithoutAccommodationsNestedInput
@@ -345,6 +375,8 @@ export type AccommodationServiceUncheckedUpdateInput = {
   isFreeWithStay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isExclusiveToGuests?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isUnlimitedTime?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  usageRules?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultReadyTime?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -356,6 +388,8 @@ export type AccommodationServiceCreateManyInput = {
   isFreeWithStay?: boolean
   isExclusiveToGuests?: boolean
   isUnlimitedTime?: boolean
+  usageRules?: string | null
+  defaultReadyTime?: string
   createdAt?: Date | string
 }
 
@@ -365,6 +399,8 @@ export type AccommodationServiceUpdateManyMutationInput = {
   isFreeWithStay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isExclusiveToGuests?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isUnlimitedTime?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  usageRules?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultReadyTime?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -376,6 +412,8 @@ export type AccommodationServiceUncheckedUpdateManyInput = {
   isFreeWithStay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isExclusiveToGuests?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isUnlimitedTime?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  usageRules?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultReadyTime?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -402,6 +440,8 @@ export type AccommodationServiceCountOrderByAggregateInput = {
   isFreeWithStay?: Prisma.SortOrder
   isExclusiveToGuests?: Prisma.SortOrder
   isUnlimitedTime?: Prisma.SortOrder
+  usageRules?: Prisma.SortOrder
+  defaultReadyTime?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -417,6 +457,8 @@ export type AccommodationServiceMaxOrderByAggregateInput = {
   isFreeWithStay?: Prisma.SortOrder
   isExclusiveToGuests?: Prisma.SortOrder
   isUnlimitedTime?: Prisma.SortOrder
+  usageRules?: Prisma.SortOrder
+  defaultReadyTime?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -428,6 +470,8 @@ export type AccommodationServiceMinOrderByAggregateInput = {
   isFreeWithStay?: Prisma.SortOrder
   isExclusiveToGuests?: Prisma.SortOrder
   isUnlimitedTime?: Prisma.SortOrder
+  usageRules?: Prisma.SortOrder
+  defaultReadyTime?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -525,6 +569,8 @@ export type AccommodationServiceCreateWithoutAccommodationInput = {
   isFreeWithStay?: boolean
   isExclusiveToGuests?: boolean
   isUnlimitedTime?: boolean
+  usageRules?: string | null
+  defaultReadyTime?: string
   createdAt?: Date | string
   service: Prisma.ServiceCreateNestedOneWithoutAccommodationsInput
 }
@@ -536,6 +582,8 @@ export type AccommodationServiceUncheckedCreateWithoutAccommodationInput = {
   isFreeWithStay?: boolean
   isExclusiveToGuests?: boolean
   isUnlimitedTime?: boolean
+  usageRules?: string | null
+  defaultReadyTime?: string
   createdAt?: Date | string
 }
 
@@ -576,6 +624,8 @@ export type AccommodationServiceScalarWhereInput = {
   isFreeWithStay?: Prisma.BoolFilter<"AccommodationService"> | boolean
   isExclusiveToGuests?: Prisma.BoolFilter<"AccommodationService"> | boolean
   isUnlimitedTime?: Prisma.BoolFilter<"AccommodationService"> | boolean
+  usageRules?: Prisma.StringNullableFilter<"AccommodationService"> | string | null
+  defaultReadyTime?: Prisma.StringFilter<"AccommodationService"> | string
   createdAt?: Prisma.DateTimeFilter<"AccommodationService"> | Date | string
 }
 
@@ -585,6 +635,8 @@ export type AccommodationServiceCreateWithoutServiceInput = {
   isFreeWithStay?: boolean
   isExclusiveToGuests?: boolean
   isUnlimitedTime?: boolean
+  usageRules?: string | null
+  defaultReadyTime?: string
   createdAt?: Date | string
   accommodation: Prisma.AccommodationCreateNestedOneWithoutServicesInput
 }
@@ -596,6 +648,8 @@ export type AccommodationServiceUncheckedCreateWithoutServiceInput = {
   isFreeWithStay?: boolean
   isExclusiveToGuests?: boolean
   isUnlimitedTime?: boolean
+  usageRules?: string | null
+  defaultReadyTime?: string
   createdAt?: Date | string
 }
 
@@ -632,6 +686,8 @@ export type AccommodationServiceCreateManyAccommodationInput = {
   isFreeWithStay?: boolean
   isExclusiveToGuests?: boolean
   isUnlimitedTime?: boolean
+  usageRules?: string | null
+  defaultReadyTime?: string
   createdAt?: Date | string
 }
 
@@ -641,6 +697,8 @@ export type AccommodationServiceUpdateWithoutAccommodationInput = {
   isFreeWithStay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isExclusiveToGuests?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isUnlimitedTime?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  usageRules?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultReadyTime?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   service?: Prisma.ServiceUpdateOneRequiredWithoutAccommodationsNestedInput
 }
@@ -652,6 +710,8 @@ export type AccommodationServiceUncheckedUpdateWithoutAccommodationInput = {
   isFreeWithStay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isExclusiveToGuests?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isUnlimitedTime?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  usageRules?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultReadyTime?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -662,6 +722,8 @@ export type AccommodationServiceUncheckedUpdateManyWithoutAccommodationInput = {
   isFreeWithStay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isExclusiveToGuests?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isUnlimitedTime?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  usageRules?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultReadyTime?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -672,6 +734,8 @@ export type AccommodationServiceCreateManyServiceInput = {
   isFreeWithStay?: boolean
   isExclusiveToGuests?: boolean
   isUnlimitedTime?: boolean
+  usageRules?: string | null
+  defaultReadyTime?: string
   createdAt?: Date | string
 }
 
@@ -681,6 +745,8 @@ export type AccommodationServiceUpdateWithoutServiceInput = {
   isFreeWithStay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isExclusiveToGuests?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isUnlimitedTime?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  usageRules?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultReadyTime?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accommodation?: Prisma.AccommodationUpdateOneRequiredWithoutServicesNestedInput
 }
@@ -692,6 +758,8 @@ export type AccommodationServiceUncheckedUpdateWithoutServiceInput = {
   isFreeWithStay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isExclusiveToGuests?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isUnlimitedTime?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  usageRules?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultReadyTime?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -702,6 +770,8 @@ export type AccommodationServiceUncheckedUpdateManyWithoutServiceInput = {
   isFreeWithStay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isExclusiveToGuests?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isUnlimitedTime?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  usageRules?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultReadyTime?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -715,6 +785,8 @@ export type AccommodationServiceSelect<ExtArgs extends runtime.Types.Extensions.
   isFreeWithStay?: boolean
   isExclusiveToGuests?: boolean
   isUnlimitedTime?: boolean
+  usageRules?: boolean
+  defaultReadyTime?: boolean
   createdAt?: boolean
   accommodation?: boolean | Prisma.AccommodationDefaultArgs<ExtArgs>
   service?: boolean | Prisma.ServiceDefaultArgs<ExtArgs>
@@ -728,6 +800,8 @@ export type AccommodationServiceSelectCreateManyAndReturn<ExtArgs extends runtim
   isFreeWithStay?: boolean
   isExclusiveToGuests?: boolean
   isUnlimitedTime?: boolean
+  usageRules?: boolean
+  defaultReadyTime?: boolean
   createdAt?: boolean
   accommodation?: boolean | Prisma.AccommodationDefaultArgs<ExtArgs>
   service?: boolean | Prisma.ServiceDefaultArgs<ExtArgs>
@@ -741,6 +815,8 @@ export type AccommodationServiceSelectUpdateManyAndReturn<ExtArgs extends runtim
   isFreeWithStay?: boolean
   isExclusiveToGuests?: boolean
   isUnlimitedTime?: boolean
+  usageRules?: boolean
+  defaultReadyTime?: boolean
   createdAt?: boolean
   accommodation?: boolean | Prisma.AccommodationDefaultArgs<ExtArgs>
   service?: boolean | Prisma.ServiceDefaultArgs<ExtArgs>
@@ -754,10 +830,12 @@ export type AccommodationServiceSelectScalar = {
   isFreeWithStay?: boolean
   isExclusiveToGuests?: boolean
   isUnlimitedTime?: boolean
+  usageRules?: boolean
+  defaultReadyTime?: boolean
   createdAt?: boolean
 }
 
-export type AccommodationServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "accommodationId" | "serviceId" | "specialPrice" | "isFreeWithStay" | "isExclusiveToGuests" | "isUnlimitedTime" | "createdAt", ExtArgs["result"]["accommodationService"]>
+export type AccommodationServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "accommodationId" | "serviceId" | "specialPrice" | "isFreeWithStay" | "isExclusiveToGuests" | "isUnlimitedTime" | "usageRules" | "defaultReadyTime" | "createdAt", ExtArgs["result"]["accommodationService"]>
 export type AccommodationServiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   accommodation?: boolean | Prisma.AccommodationDefaultArgs<ExtArgs>
   service?: boolean | Prisma.ServiceDefaultArgs<ExtArgs>
@@ -785,6 +863,8 @@ export type $AccommodationServicePayload<ExtArgs extends runtime.Types.Extension
     isFreeWithStay: boolean
     isExclusiveToGuests: boolean
     isUnlimitedTime: boolean
+    usageRules: string | null
+    defaultReadyTime: string
     createdAt: Date
   }, ExtArgs["result"]["accommodationService"]>
   composites: {}
@@ -1218,6 +1298,8 @@ export interface AccommodationServiceFieldRefs {
   readonly isFreeWithStay: Prisma.FieldRef<"AccommodationService", 'Boolean'>
   readonly isExclusiveToGuests: Prisma.FieldRef<"AccommodationService", 'Boolean'>
   readonly isUnlimitedTime: Prisma.FieldRef<"AccommodationService", 'Boolean'>
+  readonly usageRules: Prisma.FieldRef<"AccommodationService", 'String'>
+  readonly defaultReadyTime: Prisma.FieldRef<"AccommodationService", 'String'>
   readonly createdAt: Prisma.FieldRef<"AccommodationService", 'DateTime'>
 }
     

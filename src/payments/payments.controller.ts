@@ -4,6 +4,7 @@ import {
   Body,
   Param,
   Headers,
+  ForbiddenException,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation } from '@nestjs/swagger';
 import { PaymentsService } from './payments.service';
@@ -30,12 +31,25 @@ export class PaymentsController {
     @Body() payload: any,
     @Headers() headers: any,
   ) {
+    if (
+      provider === 'mock' &&
+      process.env.NODE_ENV === 'production' &&
+      process.env.ALLOW_MOCK_PAYMENTS !== 'true'
+    ) {
+      throw new ForbiddenException('Mock webhook is disabled in production environment');
+    }
     return this.paymentsService.handleWebhook(provider, payload, headers);
   }
 
   @ApiOperation({ summary: 'Емуляція успішної оплати (для тестування та демо-режиму)' })
   @Post('mock/success/:orderId')
   async simulateSuccess(@Param('orderId') orderId: string) {
+    if (
+      process.env.NODE_ENV === 'production' &&
+      process.env.ALLOW_MOCK_PAYMENTS !== 'true'
+    ) {
+      throw new ForbiddenException('Mock payments are disabled in production environment');
+    }
     return this.paymentsService.simulateMockSuccess(orderId);
   }
 
@@ -45,6 +59,12 @@ export class PaymentsController {
     @Param('orderId') orderId: string,
     @Body('reason') reason?: string,
   ) {
+    if (
+      process.env.NODE_ENV === 'production' &&
+      process.env.ALLOW_MOCK_PAYMENTS !== 'true'
+    ) {
+      throw new ForbiddenException('Mock payments are disabled in production environment');
+    }
     return this.paymentsService.simulateMockFail(orderId, reason);
   }
 }

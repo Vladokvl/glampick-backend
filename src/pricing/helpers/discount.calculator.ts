@@ -50,9 +50,10 @@ export function calculateDiscounts(
     }
   }
 
-  const totalDiscountAmount = Number(
-    appliedDiscounts.reduce((sum, d) => sum + d.amount, 0).toFixed(2),
-  );
+  const calculatedDiscount = appliedDiscounts.reduce((sum, d) => sum + d.amount, 0);
+  // Захист від сумарної знижки ≥100%: максимальна сумарна знижка не може перевищувати 70% від суми
+  const maxAllowedDiscount = Number((subtotal * 0.7).toFixed(2));
+  const totalDiscountAmount = Math.min(Number(calculatedDiscount.toFixed(2)), maxAllowedDiscount);
 
   return { appliedDiscounts, totalDiscountAmount };
 }

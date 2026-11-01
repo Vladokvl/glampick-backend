@@ -314,6 +314,13 @@ export type EnumServiceCategoryFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumServiceCategoryFilter<$PrismaModel> | $Enums.ServiceCategory
 }
 
+export type EnumSlotGenerationModeFilter<$PrismaModel = never> = {
+  equals?: $Enums.SlotGenerationMode | Prisma.EnumSlotGenerationModeFieldRefInput<$PrismaModel>
+  in?: $Enums.SlotGenerationMode[] | Prisma.ListEnumSlotGenerationModeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SlotGenerationMode[] | Prisma.ListEnumSlotGenerationModeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSlotGenerationModeFilter<$PrismaModel> | $Enums.SlotGenerationMode
+}
+
 export type EnumServiceCategoryWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.ServiceCategory | Prisma.EnumServiceCategoryFieldRefInput<$PrismaModel>
   in?: $Enums.ServiceCategory[] | Prisma.ListEnumServiceCategoryFieldRefInput<$PrismaModel>
@@ -322,6 +329,16 @@ export type EnumServiceCategoryWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumServiceCategoryFilter<$PrismaModel>
   _max?: Prisma.NestedEnumServiceCategoryFilter<$PrismaModel>
+}
+
+export type EnumSlotGenerationModeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SlotGenerationMode | Prisma.EnumSlotGenerationModeFieldRefInput<$PrismaModel>
+  in?: $Enums.SlotGenerationMode[] | Prisma.ListEnumSlotGenerationModeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SlotGenerationMode[] | Prisma.ListEnumSlotGenerationModeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSlotGenerationModeWithAggregatesFilter<$PrismaModel> | $Enums.SlotGenerationMode
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSlotGenerationModeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSlotGenerationModeFilter<$PrismaModel>
 }
 
 export type EnumDiscountTypeFilter<$PrismaModel = never> = {
@@ -732,6 +749,13 @@ export type NestedEnumServiceCategoryFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumServiceCategoryFilter<$PrismaModel> | $Enums.ServiceCategory
 }
 
+export type NestedEnumSlotGenerationModeFilter<$PrismaModel = never> = {
+  equals?: $Enums.SlotGenerationMode | Prisma.EnumSlotGenerationModeFieldRefInput<$PrismaModel>
+  in?: $Enums.SlotGenerationMode[] | Prisma.ListEnumSlotGenerationModeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SlotGenerationMode[] | Prisma.ListEnumSlotGenerationModeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSlotGenerationModeFilter<$PrismaModel> | $Enums.SlotGenerationMode
+}
+
 export type NestedEnumServiceCategoryWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.ServiceCategory | Prisma.EnumServiceCategoryFieldRefInput<$PrismaModel>
   in?: $Enums.ServiceCategory[] | Prisma.ListEnumServiceCategoryFieldRefInput<$PrismaModel>
@@ -740,6 +764,16 @@ export type NestedEnumServiceCategoryWithAggregatesFilter<$PrismaModel = never> 
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumServiceCategoryFilter<$PrismaModel>
   _max?: Prisma.NestedEnumServiceCategoryFilter<$PrismaModel>
+}
+
+export type NestedEnumSlotGenerationModeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.SlotGenerationMode | Prisma.EnumSlotGenerationModeFieldRefInput<$PrismaModel>
+  in?: $Enums.SlotGenerationMode[] | Prisma.ListEnumSlotGenerationModeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.SlotGenerationMode[] | Prisma.ListEnumSlotGenerationModeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumSlotGenerationModeWithAggregatesFilter<$PrismaModel> | $Enums.SlotGenerationMode
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumSlotGenerationModeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumSlotGenerationModeFilter<$PrismaModel>
 }
 
 export type NestedEnumDiscountTypeFilter<$PrismaModel = never> = {

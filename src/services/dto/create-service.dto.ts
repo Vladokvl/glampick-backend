@@ -9,7 +9,7 @@ import {
   Min,
 } from 'class-validator';
 import { Type } from 'class-transformer';
-import { ServiceCategory } from '@/generated/prisma/enums';
+import { ServiceCategory, SlotGenerationMode } from '@/generated/prisma/enums';
 
 export class CreateServiceDto {
   @IsOptional()
@@ -77,6 +77,25 @@ export class CreateServiceDto {
   @IsNumber({}, { message: 'Час завчасного замовлення повинен бути числом' })
   @Min(0)
   minNoticeHours?: number;
+
+  @IsOptional()
+  @IsEnum(SlotGenerationMode, { message: 'Невірний режим генерації слотів' })
+  slotMode?: SlotGenerationMode;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber({}, { message: 'Крок слотів повинен бути числом' })
+  @Min(15)
+  slotStepMinutes?: number;
+
+  @IsOptional()
+  @IsArray({ message: 'Фіксовані слоти повинні бути масивом рядків HH:mm' })
+  @IsString({ each: true })
+  fixedSlotTimes?: string[];
+
+  @IsOptional()
+  @IsBoolean()
+  autoCreateSharedAsset?: boolean;
 
   @IsOptional()
   @IsBoolean()

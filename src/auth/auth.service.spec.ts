@@ -87,6 +87,29 @@ describe('AuthService', () => {
     });
   });
 
+  describe('register', () => {
+    it('should force role to HOST and tier to FREE', async () => {
+      (usersService.create as jest.Mock).mockResolvedValue(mockUser);
+      (prisma.session.create as jest.Mock).mockResolvedValue({ id: 'sess-1' });
+
+      const result = await service.register({
+        email: 'newhost@glampick.ua',
+        password: 'Password123!',
+        name: 'New Host',
+      });
+
+      expect(usersService.create).toHaveBeenCalledWith({
+        email: 'newhost@glampick.ua',
+        password: 'Password123!',
+        name: 'New Host',
+        role: Role.HOST,
+        subscriptionTier: SubscriptionTier.FREE,
+        subscriptionExpiresAt: undefined,
+      });
+      expect(result.accessToken).toBe('mock-access-token-3h');
+    });
+  });
+
   describe('refreshToken', () => {
     it('should rotate refresh token and issue a new access token', async () => {
       (prisma.session.findUnique as jest.Mock).mockResolvedValue({

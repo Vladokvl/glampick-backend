@@ -60,3 +60,6 @@ dist/
 /generated/prisma
 /scratch
 /uploads
+
+# agent metadata
+.agents/

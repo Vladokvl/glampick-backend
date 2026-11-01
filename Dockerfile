@@ -1,36 +1,33 @@
 # ── Stage 1: Build stage ──
 FROM node:22-alpine AS builder
 
+RUN apk add --no-cache libc6-compat openssl
+
 WORKDIR /usr/src/app
 
-# Install build dependencies
 COPY package*.json ./
 COPY prisma ./prisma/
 
 RUN npm ci
 
-# Generate Prisma Client
-RUN npx prisma generate
-
-# Copy source and build
 COPY . .
-RUN npm run build
 
-# Remove development dependencies
+RUN npx prisma generate
+RUN npm run build
 RUN npm prune --omit=dev
 
 # ── Stage 2: Production runner stage ──
 FROM node:22-alpine AS runner
+
+RUN apk add --no-cache libc6-compat openssl
 
 WORKDIR /usr/src/app
 
 ENV NODE_ENV=production
 ENV PORT=4000
 
-# Create uploads directory and set permissions
 RUN mkdir -p /usr/src/app/uploads && chown -R node:node /usr/src/app
 
-# Copy built application and production dependencies from builder
 COPY --chown=node:node --from=builder /usr/src/app/node_modules ./node_modules
 COPY --chown=node:node --from=builder /usr/src/app/dist ./dist
 COPY --chown=node:node --from=builder /usr/src/app/prisma ./prisma

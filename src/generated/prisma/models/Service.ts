@@ -34,6 +34,7 @@ export type ServiceAvgAggregateOutputType = {
   bufferBeforeMin: number | null
   bufferAfterMin: number | null
   minNoticeHours: number | null
+  slotStepMinutes: number | null
 }
 
 export type ServiceSumAggregateOutputType = {
@@ -44,6 +45,7 @@ export type ServiceSumAggregateOutputType = {
   bufferBeforeMin: number | null
   bufferAfterMin: number | null
   minNoticeHours: number | null
+  slotStepMinutes: number | null
 }
 
 export type ServiceMinAggregateOutputType = {
@@ -61,6 +63,8 @@ export type ServiceMinAggregateOutputType = {
   bufferBeforeMin: number | null
   bufferAfterMin: number | null
   minNoticeHours: number | null
+  slotMode: $Enums.SlotGenerationMode | null
+  slotStepMinutes: number | null
   isStandalone: boolean | null
   isActive: boolean | null
   createdAt: Date | null
@@ -82,6 +86,8 @@ export type ServiceMaxAggregateOutputType = {
   bufferBeforeMin: number | null
   bufferAfterMin: number | null
   minNoticeHours: number | null
+  slotMode: $Enums.SlotGenerationMode | null
+  slotStepMinutes: number | null
   isStandalone: boolean | null
   isActive: boolean | null
   createdAt: Date | null
@@ -104,6 +110,9 @@ export type ServiceCountAggregateOutputType = {
   bufferBeforeMin: number
   bufferAfterMin: number
   minNoticeHours: number
+  slotMode: number
+  slotStepMinutes: number
+  fixedSlotTimes: number
   isStandalone: number
   isActive: number
   createdAt: number
@@ -120,6 +129,7 @@ export type ServiceAvgAggregateInputType = {
   bufferBeforeMin?: true
   bufferAfterMin?: true
   minNoticeHours?: true
+  slotStepMinutes?: true
 }
 
 export type ServiceSumAggregateInputType = {
@@ -130,6 +140,7 @@ export type ServiceSumAggregateInputType = {
   bufferBeforeMin?: true
   bufferAfterMin?: true
   minNoticeHours?: true
+  slotStepMinutes?: true
 }
 
 export type ServiceMinAggregateInputType = {
@@ -147,6 +158,8 @@ export type ServiceMinAggregateInputType = {
   bufferBeforeMin?: true
   bufferAfterMin?: true
   minNoticeHours?: true
+  slotMode?: true
+  slotStepMinutes?: true
   isStandalone?: true
   isActive?: true
   createdAt?: true
@@ -168,6 +181,8 @@ export type ServiceMaxAggregateInputType = {
   bufferBeforeMin?: true
   bufferAfterMin?: true
   minNoticeHours?: true
+  slotMode?: true
+  slotStepMinutes?: true
   isStandalone?: true
   isActive?: true
   createdAt?: true
@@ -190,6 +205,9 @@ export type ServiceCountAggregateInputType = {
   bufferBeforeMin?: true
   bufferAfterMin?: true
   minNoticeHours?: true
+  slotMode?: true
+  slotStepMinutes?: true
+  fixedSlotTimes?: true
   isStandalone?: true
   isActive?: true
   createdAt?: true
@@ -299,6 +317,9 @@ export type ServiceGroupByOutputType = {
   bufferBeforeMin: number
   bufferAfterMin: number
   minNoticeHours: number
+  slotMode: $Enums.SlotGenerationMode
+  slotStepMinutes: number
+  fixedSlotTimes: string[]
   isStandalone: boolean
   isActive: boolean
   createdAt: Date
@@ -344,6 +365,9 @@ export type ServiceWhereInput = {
   bufferBeforeMin?: Prisma.IntFilter<"Service"> | number
   bufferAfterMin?: Prisma.IntFilter<"Service"> | number
   minNoticeHours?: Prisma.IntFilter<"Service"> | number
+  slotMode?: Prisma.EnumSlotGenerationModeFilter<"Service"> | $Enums.SlotGenerationMode
+  slotStepMinutes?: Prisma.IntFilter<"Service"> | number
+  fixedSlotTimes?: Prisma.StringNullableListFilter<"Service">
   isStandalone?: Prisma.BoolFilter<"Service"> | boolean
   isActive?: Prisma.BoolFilter<"Service"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Service"> | Date | string
@@ -374,6 +398,9 @@ export type ServiceOrderByWithRelationInput = {
   bufferBeforeMin?: Prisma.SortOrder
   bufferAfterMin?: Prisma.SortOrder
   minNoticeHours?: Prisma.SortOrder
+  slotMode?: Prisma.SortOrder
+  slotStepMinutes?: Prisma.SortOrder
+  fixedSlotTimes?: Prisma.SortOrder
   isStandalone?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -407,6 +434,9 @@ export type ServiceWhereUniqueInput = Prisma.AtLeast<{
   bufferBeforeMin?: Prisma.IntFilter<"Service"> | number
   bufferAfterMin?: Prisma.IntFilter<"Service"> | number
   minNoticeHours?: Prisma.IntFilter<"Service"> | number
+  slotMode?: Prisma.EnumSlotGenerationModeFilter<"Service"> | $Enums.SlotGenerationMode
+  slotStepMinutes?: Prisma.IntFilter<"Service"> | number
+  fixedSlotTimes?: Prisma.StringNullableListFilter<"Service">
   isStandalone?: Prisma.BoolFilter<"Service"> | boolean
   isActive?: Prisma.BoolFilter<"Service"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Service"> | Date | string
@@ -437,6 +467,9 @@ export type ServiceOrderByWithAggregationInput = {
   bufferBeforeMin?: Prisma.SortOrder
   bufferAfterMin?: Prisma.SortOrder
   minNoticeHours?: Prisma.SortOrder
+  slotMode?: Prisma.SortOrder
+  slotStepMinutes?: Prisma.SortOrder
+  fixedSlotTimes?: Prisma.SortOrder
   isStandalone?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -467,6 +500,9 @@ export type ServiceScalarWhereWithAggregatesInput = {
   bufferBeforeMin?: Prisma.IntWithAggregatesFilter<"Service"> | number
   bufferAfterMin?: Prisma.IntWithAggregatesFilter<"Service"> | number
   minNoticeHours?: Prisma.IntWithAggregatesFilter<"Service"> | number
+  slotMode?: Prisma.EnumSlotGenerationModeWithAggregatesFilter<"Service"> | $Enums.SlotGenerationMode
+  slotStepMinutes?: Prisma.IntWithAggregatesFilter<"Service"> | number
+  fixedSlotTimes?: Prisma.StringNullableListFilter<"Service">
   isStandalone?: Prisma.BoolWithAggregatesFilter<"Service"> | boolean
   isActive?: Prisma.BoolWithAggregatesFilter<"Service"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Service"> | Date | string
@@ -486,6 +522,9 @@ export type ServiceCreateInput = {
   bufferBeforeMin?: number
   bufferAfterMin?: number
   minNoticeHours?: number
+  slotMode?: $Enums.SlotGenerationMode
+  slotStepMinutes?: number
+  fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
   createdAt?: Date | string
@@ -516,6 +555,9 @@ export type ServiceUncheckedCreateInput = {
   bufferBeforeMin?: number
   bufferAfterMin?: number
   minNoticeHours?: number
+  slotMode?: $Enums.SlotGenerationMode
+  slotStepMinutes?: number
+  fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
   createdAt?: Date | string
@@ -540,6 +582,9 @@ export type ServiceUpdateInput = {
   bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
   bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  slotMode?: Prisma.EnumSlotGenerationModeFieldUpdateOperationsInput | $Enums.SlotGenerationMode
+  slotStepMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -570,6 +615,9 @@ export type ServiceUncheckedUpdateInput = {
   bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
   bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  slotMode?: Prisma.EnumSlotGenerationModeFieldUpdateOperationsInput | $Enums.SlotGenerationMode
+  slotStepMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -597,6 +645,9 @@ export type ServiceCreateManyInput = {
   bufferBeforeMin?: number
   bufferAfterMin?: number
   minNoticeHours?: number
+  slotMode?: $Enums.SlotGenerationMode
+  slotStepMinutes?: number
+  fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
   createdAt?: Date | string
@@ -616,6 +667,9 @@ export type ServiceUpdateManyMutationInput = {
   bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
   bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  slotMode?: Prisma.EnumSlotGenerationModeFieldUpdateOperationsInput | $Enums.SlotGenerationMode
+  slotStepMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -638,6 +692,9 @@ export type ServiceUncheckedUpdateManyInput = {
   bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
   bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  slotMode?: Prisma.EnumSlotGenerationModeFieldUpdateOperationsInput | $Enums.SlotGenerationMode
+  slotStepMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -670,6 +727,9 @@ export type ServiceCountOrderByAggregateInput = {
   bufferBeforeMin?: Prisma.SortOrder
   bufferAfterMin?: Prisma.SortOrder
   minNoticeHours?: Prisma.SortOrder
+  slotMode?: Prisma.SortOrder
+  slotStepMinutes?: Prisma.SortOrder
+  fixedSlotTimes?: Prisma.SortOrder
   isStandalone?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -684,6 +744,7 @@ export type ServiceAvgOrderByAggregateInput = {
   bufferBeforeMin?: Prisma.SortOrder
   bufferAfterMin?: Prisma.SortOrder
   minNoticeHours?: Prisma.SortOrder
+  slotStepMinutes?: Prisma.SortOrder
 }
 
 export type ServiceMaxOrderByAggregateInput = {
@@ -701,6 +762,8 @@ export type ServiceMaxOrderByAggregateInput = {
   bufferBeforeMin?: Prisma.SortOrder
   bufferAfterMin?: Prisma.SortOrder
   minNoticeHours?: Prisma.SortOrder
+  slotMode?: Prisma.SortOrder
+  slotStepMinutes?: Prisma.SortOrder
   isStandalone?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -722,6 +785,8 @@ export type ServiceMinOrderByAggregateInput = {
   bufferBeforeMin?: Prisma.SortOrder
   bufferAfterMin?: Prisma.SortOrder
   minNoticeHours?: Prisma.SortOrder
+  slotMode?: Prisma.SortOrder
+  slotStepMinutes?: Prisma.SortOrder
   isStandalone?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -736,6 +801,7 @@ export type ServiceSumOrderByAggregateInput = {
   bufferBeforeMin?: Prisma.SortOrder
   bufferAfterMin?: Prisma.SortOrder
   minNoticeHours?: Prisma.SortOrder
+  slotStepMinutes?: Prisma.SortOrder
 }
 
 export type ServiceScalarRelationFilter = {
@@ -878,11 +944,24 @@ export type ServiceCreateimagesInput = {
   set: string[]
 }
 
+export type ServiceCreatefixedSlotTimesInput = {
+  set: string[]
+}
+
 export type EnumServiceCategoryFieldUpdateOperationsInput = {
   set?: $Enums.ServiceCategory
 }
 
 export type ServiceUpdateimagesInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type EnumSlotGenerationModeFieldUpdateOperationsInput = {
+  set?: $Enums.SlotGenerationMode
+}
+
+export type ServiceUpdatefixedSlotTimesInput = {
   set?: string[]
   push?: string | string[]
 }
@@ -976,6 +1055,9 @@ export type ServiceCreateWithoutLocationInput = {
   bufferBeforeMin?: number
   bufferAfterMin?: number
   minNoticeHours?: number
+  slotMode?: $Enums.SlotGenerationMode
+  slotStepMinutes?: number
+  fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
   createdAt?: Date | string
@@ -1004,6 +1086,9 @@ export type ServiceUncheckedCreateWithoutLocationInput = {
   bufferBeforeMin?: number
   bufferAfterMin?: number
   minNoticeHours?: number
+  slotMode?: $Enums.SlotGenerationMode
+  slotStepMinutes?: number
+  fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
   createdAt?: Date | string
@@ -1060,6 +1145,9 @@ export type ServiceScalarWhereInput = {
   bufferBeforeMin?: Prisma.IntFilter<"Service"> | number
   bufferAfterMin?: Prisma.IntFilter<"Service"> | number
   minNoticeHours?: Prisma.IntFilter<"Service"> | number
+  slotMode?: Prisma.EnumSlotGenerationModeFilter<"Service"> | $Enums.SlotGenerationMode
+  slotStepMinutes?: Prisma.IntFilter<"Service"> | number
+  fixedSlotTimes?: Prisma.StringNullableListFilter<"Service">
   isStandalone?: Prisma.BoolFilter<"Service"> | boolean
   isActive?: Prisma.BoolFilter<"Service"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Service"> | Date | string
@@ -1079,6 +1167,9 @@ export type ServiceCreateWithoutSharedAssetInput = {
   bufferBeforeMin?: number
   bufferAfterMin?: number
   minNoticeHours?: number
+  slotMode?: $Enums.SlotGenerationMode
+  slotStepMinutes?: number
+  fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
   createdAt?: Date | string
@@ -1107,6 +1198,9 @@ export type ServiceUncheckedCreateWithoutSharedAssetInput = {
   bufferBeforeMin?: number
   bufferAfterMin?: number
   minNoticeHours?: number
+  slotMode?: $Enums.SlotGenerationMode
+  slotStepMinutes?: number
+  fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
   createdAt?: Date | string
@@ -1157,6 +1251,9 @@ export type ServiceCreateWithoutPricingTemplateInput = {
   bufferBeforeMin?: number
   bufferAfterMin?: number
   minNoticeHours?: number
+  slotMode?: $Enums.SlotGenerationMode
+  slotStepMinutes?: number
+  fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
   createdAt?: Date | string
@@ -1185,6 +1282,9 @@ export type ServiceUncheckedCreateWithoutPricingTemplateInput = {
   bufferBeforeMin?: number
   bufferAfterMin?: number
   minNoticeHours?: number
+  slotMode?: $Enums.SlotGenerationMode
+  slotStepMinutes?: number
+  fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
   createdAt?: Date | string
@@ -1235,6 +1335,9 @@ export type ServiceCreateWithoutOptionsInput = {
   bufferBeforeMin?: number
   bufferAfterMin?: number
   minNoticeHours?: number
+  slotMode?: $Enums.SlotGenerationMode
+  slotStepMinutes?: number
+  fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
   createdAt?: Date | string
@@ -1264,6 +1367,9 @@ export type ServiceUncheckedCreateWithoutOptionsInput = {
   bufferBeforeMin?: number
   bufferAfterMin?: number
   minNoticeHours?: number
+  slotMode?: $Enums.SlotGenerationMode
+  slotStepMinutes?: number
+  fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
   createdAt?: Date | string
@@ -1303,6 +1409,9 @@ export type ServiceUpdateWithoutOptionsInput = {
   bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
   bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  slotMode?: Prisma.EnumSlotGenerationModeFieldUpdateOperationsInput | $Enums.SlotGenerationMode
+  slotStepMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1332,6 +1441,9 @@ export type ServiceUncheckedUpdateWithoutOptionsInput = {
   bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
   bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  slotMode?: Prisma.EnumSlotGenerationModeFieldUpdateOperationsInput | $Enums.SlotGenerationMode
+  slotStepMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1355,6 +1467,9 @@ export type ServiceCreateWithoutAccommodationsInput = {
   bufferBeforeMin?: number
   bufferAfterMin?: number
   minNoticeHours?: number
+  slotMode?: $Enums.SlotGenerationMode
+  slotStepMinutes?: number
+  fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
   createdAt?: Date | string
@@ -1384,6 +1499,9 @@ export type ServiceUncheckedCreateWithoutAccommodationsInput = {
   bufferBeforeMin?: number
   bufferAfterMin?: number
   minNoticeHours?: number
+  slotMode?: $Enums.SlotGenerationMode
+  slotStepMinutes?: number
+  fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
   createdAt?: Date | string
@@ -1423,6 +1541,9 @@ export type ServiceUpdateWithoutAccommodationsInput = {
   bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
   bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  slotMode?: Prisma.EnumSlotGenerationModeFieldUpdateOperationsInput | $Enums.SlotGenerationMode
+  slotStepMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1452,6 +1573,9 @@ export type ServiceUncheckedUpdateWithoutAccommodationsInput = {
   bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
   bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  slotMode?: Prisma.EnumSlotGenerationModeFieldUpdateOperationsInput | $Enums.SlotGenerationMode
+  slotStepMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1475,6 +1599,9 @@ export type ServiceCreateWithoutSeasonsInput = {
   bufferBeforeMin?: number
   bufferAfterMin?: number
   minNoticeHours?: number
+  slotMode?: $Enums.SlotGenerationMode
+  slotStepMinutes?: number
+  fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
   createdAt?: Date | string
@@ -1504,6 +1631,9 @@ export type ServiceUncheckedCreateWithoutSeasonsInput = {
   bufferBeforeMin?: number
   bufferAfterMin?: number
   minNoticeHours?: number
+  slotMode?: $Enums.SlotGenerationMode
+  slotStepMinutes?: number
+  fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
   createdAt?: Date | string
@@ -1543,6 +1673,9 @@ export type ServiceUpdateWithoutSeasonsInput = {
   bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
   bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  slotMode?: Prisma.EnumSlotGenerationModeFieldUpdateOperationsInput | $Enums.SlotGenerationMode
+  slotStepMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1572,6 +1705,9 @@ export type ServiceUncheckedUpdateWithoutSeasonsInput = {
   bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
   bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  slotMode?: Prisma.EnumSlotGenerationModeFieldUpdateOperationsInput | $Enums.SlotGenerationMode
+  slotStepMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1595,6 +1731,9 @@ export type ServiceCreateWithoutBlackoutsInput = {
   bufferBeforeMin?: number
   bufferAfterMin?: number
   minNoticeHours?: number
+  slotMode?: $Enums.SlotGenerationMode
+  slotStepMinutes?: number
+  fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
   createdAt?: Date | string
@@ -1624,6 +1763,9 @@ export type ServiceUncheckedCreateWithoutBlackoutsInput = {
   bufferBeforeMin?: number
   bufferAfterMin?: number
   minNoticeHours?: number
+  slotMode?: $Enums.SlotGenerationMode
+  slotStepMinutes?: number
+  fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
   createdAt?: Date | string
@@ -1663,6 +1805,9 @@ export type ServiceUpdateWithoutBlackoutsInput = {
   bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
   bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  slotMode?: Prisma.EnumSlotGenerationModeFieldUpdateOperationsInput | $Enums.SlotGenerationMode
+  slotStepMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1692,6 +1837,9 @@ export type ServiceUncheckedUpdateWithoutBlackoutsInput = {
   bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
   bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  slotMode?: Prisma.EnumSlotGenerationModeFieldUpdateOperationsInput | $Enums.SlotGenerationMode
+  slotStepMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1715,6 +1863,9 @@ export type ServiceCreateWithoutOrderItemsInput = {
   bufferBeforeMin?: number
   bufferAfterMin?: number
   minNoticeHours?: number
+  slotMode?: $Enums.SlotGenerationMode
+  slotStepMinutes?: number
+  fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
   createdAt?: Date | string
@@ -1744,6 +1895,9 @@ export type ServiceUncheckedCreateWithoutOrderItemsInput = {
   bufferBeforeMin?: number
   bufferAfterMin?: number
   minNoticeHours?: number
+  slotMode?: $Enums.SlotGenerationMode
+  slotStepMinutes?: number
+  fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
   createdAt?: Date | string
@@ -1783,6 +1937,9 @@ export type ServiceUpdateWithoutOrderItemsInput = {
   bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
   bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  slotMode?: Prisma.EnumSlotGenerationModeFieldUpdateOperationsInput | $Enums.SlotGenerationMode
+  slotStepMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1812,6 +1969,9 @@ export type ServiceUncheckedUpdateWithoutOrderItemsInput = {
   bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
   bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  slotMode?: Prisma.EnumSlotGenerationModeFieldUpdateOperationsInput | $Enums.SlotGenerationMode
+  slotStepMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1837,6 +1997,9 @@ export type ServiceCreateManyLocationInput = {
   bufferBeforeMin?: number
   bufferAfterMin?: number
   minNoticeHours?: number
+  slotMode?: $Enums.SlotGenerationMode
+  slotStepMinutes?: number
+  fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
   createdAt?: Date | string
@@ -1856,6 +2019,9 @@ export type ServiceUpdateWithoutLocationInput = {
   bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
   bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  slotMode?: Prisma.EnumSlotGenerationModeFieldUpdateOperationsInput | $Enums.SlotGenerationMode
+  slotStepMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1884,6 +2050,9 @@ export type ServiceUncheckedUpdateWithoutLocationInput = {
   bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
   bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  slotMode?: Prisma.EnumSlotGenerationModeFieldUpdateOperationsInput | $Enums.SlotGenerationMode
+  slotStepMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1910,6 +2079,9 @@ export type ServiceUncheckedUpdateManyWithoutLocationInput = {
   bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
   bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  slotMode?: Prisma.EnumSlotGenerationModeFieldUpdateOperationsInput | $Enums.SlotGenerationMode
+  slotStepMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1931,6 +2103,9 @@ export type ServiceCreateManySharedAssetInput = {
   bufferBeforeMin?: number
   bufferAfterMin?: number
   minNoticeHours?: number
+  slotMode?: $Enums.SlotGenerationMode
+  slotStepMinutes?: number
+  fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
   createdAt?: Date | string
@@ -1950,6 +2125,9 @@ export type ServiceUpdateWithoutSharedAssetInput = {
   bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
   bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  slotMode?: Prisma.EnumSlotGenerationModeFieldUpdateOperationsInput | $Enums.SlotGenerationMode
+  slotStepMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1978,6 +2156,9 @@ export type ServiceUncheckedUpdateWithoutSharedAssetInput = {
   bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
   bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  slotMode?: Prisma.EnumSlotGenerationModeFieldUpdateOperationsInput | $Enums.SlotGenerationMode
+  slotStepMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2004,6 +2185,9 @@ export type ServiceUncheckedUpdateManyWithoutSharedAssetInput = {
   bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
   bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  slotMode?: Prisma.EnumSlotGenerationModeFieldUpdateOperationsInput | $Enums.SlotGenerationMode
+  slotStepMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2025,6 +2209,9 @@ export type ServiceCreateManyPricingTemplateInput = {
   bufferBeforeMin?: number
   bufferAfterMin?: number
   minNoticeHours?: number
+  slotMode?: $Enums.SlotGenerationMode
+  slotStepMinutes?: number
+  fixedSlotTimes?: Prisma.ServiceCreatefixedSlotTimesInput | string[]
   isStandalone?: boolean
   isActive?: boolean
   createdAt?: Date | string
@@ -2044,6 +2231,9 @@ export type ServiceUpdateWithoutPricingTemplateInput = {
   bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
   bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  slotMode?: Prisma.EnumSlotGenerationModeFieldUpdateOperationsInput | $Enums.SlotGenerationMode
+  slotStepMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2072,6 +2262,9 @@ export type ServiceUncheckedUpdateWithoutPricingTemplateInput = {
   bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
   bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  slotMode?: Prisma.EnumSlotGenerationModeFieldUpdateOperationsInput | $Enums.SlotGenerationMode
+  slotStepMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2098,6 +2291,9 @@ export type ServiceUncheckedUpdateManyWithoutPricingTemplateInput = {
   bufferBeforeMin?: Prisma.IntFieldUpdateOperationsInput | number
   bufferAfterMin?: Prisma.IntFieldUpdateOperationsInput | number
   minNoticeHours?: Prisma.IntFieldUpdateOperationsInput | number
+  slotMode?: Prisma.EnumSlotGenerationModeFieldUpdateOperationsInput | $Enums.SlotGenerationMode
+  slotStepMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  fixedSlotTimes?: Prisma.ServiceUpdatefixedSlotTimesInput | string[]
   isStandalone?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2187,6 +2383,9 @@ export type ServiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   bufferBeforeMin?: boolean
   bufferAfterMin?: boolean
   minNoticeHours?: boolean
+  slotMode?: boolean
+  slotStepMinutes?: boolean
+  fixedSlotTimes?: boolean
   isStandalone?: boolean
   isActive?: boolean
   createdAt?: boolean
@@ -2218,6 +2417,9 @@ export type ServiceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   bufferBeforeMin?: boolean
   bufferAfterMin?: boolean
   minNoticeHours?: boolean
+  slotMode?: boolean
+  slotStepMinutes?: boolean
+  fixedSlotTimes?: boolean
   isStandalone?: boolean
   isActive?: boolean
   createdAt?: boolean
@@ -2243,6 +2445,9 @@ export type ServiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   bufferBeforeMin?: boolean
   bufferAfterMin?: boolean
   minNoticeHours?: boolean
+  slotMode?: boolean
+  slotStepMinutes?: boolean
+  fixedSlotTimes?: boolean
   isStandalone?: boolean
   isActive?: boolean
   createdAt?: boolean
@@ -2268,13 +2473,16 @@ export type ServiceSelectScalar = {
   bufferBeforeMin?: boolean
   bufferAfterMin?: boolean
   minNoticeHours?: boolean
+  slotMode?: boolean
+  slotStepMinutes?: boolean
+  fixedSlotTimes?: boolean
   isStandalone?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "locationId" | "category" | "name" | "description" | "images" | "pricingTemplateId" | "basePrice" | "durationMinutes" | "pricePerExtraHour" | "capacityMax" | "sharedAssetId" | "bufferBeforeMin" | "bufferAfterMin" | "minNoticeHours" | "isStandalone" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["service"]>
+export type ServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "locationId" | "category" | "name" | "description" | "images" | "pricingTemplateId" | "basePrice" | "durationMinutes" | "pricePerExtraHour" | "capacityMax" | "sharedAssetId" | "bufferBeforeMin" | "bufferAfterMin" | "minNoticeHours" | "slotMode" | "slotStepMinutes" | "fixedSlotTimes" | "isStandalone" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["service"]>
 export type ServiceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   location?: boolean | Prisma.LocationDefaultArgs<ExtArgs>
   pricingTemplate?: boolean | Prisma.Service$pricingTemplateArgs<ExtArgs>
@@ -2325,6 +2533,9 @@ export type $ServicePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     bufferBeforeMin: number
     bufferAfterMin: number
     minNoticeHours: number
+    slotMode: $Enums.SlotGenerationMode
+    slotStepMinutes: number
+    fixedSlotTimes: string[]
     isStandalone: boolean
     isActive: boolean
     createdAt: Date
@@ -2775,6 +2986,9 @@ export interface ServiceFieldRefs {
   readonly bufferBeforeMin: Prisma.FieldRef<"Service", 'Int'>
   readonly bufferAfterMin: Prisma.FieldRef<"Service", 'Int'>
   readonly minNoticeHours: Prisma.FieldRef<"Service", 'Int'>
+  readonly slotMode: Prisma.FieldRef<"Service", 'SlotGenerationMode'>
+  readonly slotStepMinutes: Prisma.FieldRef<"Service", 'Int'>
+  readonly fixedSlotTimes: Prisma.FieldRef<"Service", 'String[]'>
   readonly isStandalone: Prisma.FieldRef<"Service", 'Boolean'>
   readonly isActive: Prisma.FieldRef<"Service", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Service", 'DateTime'>

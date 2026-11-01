@@ -15,7 +15,7 @@ import { AuthService } from './auth.service';
 import { AuthUserDto } from './dto/auth-user.dto';
 import { RefreshTokenDto } from './dto/refresh-token.dto';
 import { AuthGuard } from './guards/auth.guard';
-import { CreateUserDto } from '@/users/dto/create-user.dto';
+import { RegisterUserDto } from './dto/register-user.dto';
 import { Public } from './decorators/public.decorator';
 
 function getClientMetadata(req: Request) {
@@ -30,7 +30,7 @@ export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   @ApiOperation({ summary: 'Вхід користувача / хоста з видачею Access (3 год) та Refresh (30 днів) токенів' })
-  @Throttle({ default: { limit: 5, ttl: 60000 } }) // Захист від брутфорсу: макс 5 спроб на хвилину
+  @Throttle({ default: { limit: 30, ttl: 60000 } }) // Захист від брутфорсу
   @Public()
   @HttpCode(HttpStatus.OK)
   @Post('login')
@@ -42,7 +42,7 @@ export class AuthController {
   @Throttle({ default: { limit: 5, ttl: 60000 } })
   @Public()
   @Post('register')
-  async authRegister(@Body() registerUser: CreateUserDto, @Req() req: Request) {
+  async authRegister(@Body() registerUser: RegisterUserDto, @Req() req: Request) {
     return this.authService.register(registerUser, getClientMetadata(req));
   }
 

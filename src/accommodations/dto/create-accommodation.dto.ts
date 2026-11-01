@@ -104,5 +104,13 @@ export class CreateAccommodationDto {
 
   @IsOptional()
   @IsBoolean()
+  blockServicesFullCheckInDay?: boolean;
+
+  @IsOptional()
+  @IsBoolean()
+  autoCreateSharedAsset?: boolean;
+
+  @IsOptional()
+  @IsBoolean()
   isActive?: boolean;
 }

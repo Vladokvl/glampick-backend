@@ -177,6 +177,10 @@ export class PricingEngineService {
       include: {
         location: true,
         options: { where: { isActive: true } },
+        seasons: true,
+        pricingTemplate: {
+          include: { seasons: true },
+        },
       },
     });
 
@@ -225,6 +229,38 @@ export class PricingEngineService {
       this.validateStayBounds(dto, isUnlimitedTime, baseDurationMinutes);
     }
 
+    const bookingDate = dto.bookingDate ?? (dto.startTime ? format(parseISO(dto.startTime), 'yyyy-MM-dd') : undefined);
+    let seasonName: string | undefined;
+
+    // Врахування сезонних та святкових тарифів (якщо ціна не є спецціною чи безкоштовною)
+    if (bookingDate && !isFreeWithStay && !specialPriceApplied) {
+      const sessionDay = parseISO(bookingDate);
+      const dayOfWeek = getDay(sessionDay);
+      const isWeekend = dayOfWeek === 5 || dayOfWeek === 6;
+
+      const template = service.pricingTemplate;
+      const defaultWeekdayPrice = template
+        ? Number(template.pricePerNight)
+        : Number(service.basePrice);
+      const defaultWeekendPrice = template
+        ? Number(template.weekendPrice ?? template.pricePerNight)
+        : Number(service.basePrice);
+
+      const resolved = resolveNightPrice(
+        sessionDay,
+        isWeekend,
+        defaultWeekdayPrice,
+        defaultWeekendPrice,
+        (service.seasons as any) ?? [],
+        (template?.seasons as any) ?? [],
+      );
+
+      if (resolved.seasonName) {
+        basePrice = resolved.appliedPrice;
+        seasonName = resolved.seasonName;
+      }
+    }
+
     // Розрахунок тривалості та додаткових годин
     const durationMinutes = isUnlimitedTime ? 0 : (dto.durationMinutes ?? baseDurationMinutes);
     let extraHours = 0;
@@ -242,8 +278,6 @@ export class PricingEngineService {
       ? optionsTotal
       : Number((basePrice + extraHoursPrice + optionsTotal).toFixed(2));
 
-    const bookingDate = dto.bookingDate ?? (dto.startTime ? format(parseISO(dto.startTime), 'yyyy-MM-dd') : undefined);
-
     return {
       serviceId: service.id,
       serviceName: service.name,
@@ -260,6 +294,7 @@ export class PricingEngineService {
       extraHoursPrice,
       options: selectedOptions,
       optionsTotal,
+      seasonName,
       isFreeWithStay,
       specialPriceApplied,
       totalPrice,

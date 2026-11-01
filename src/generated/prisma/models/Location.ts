@@ -31,6 +31,7 @@ export type LocationAvgAggregateOutputType = {
   workEndHour: number | null
   maxDaysInAdvance: number | null
   depositPercent: number | null
+  freeCancellationHours: number | null
 }
 
 export type LocationSumAggregateOutputType = {
@@ -38,6 +39,7 @@ export type LocationSumAggregateOutputType = {
   workEndHour: number | null
   maxDaysInAdvance: number | null
   depositPercent: number | null
+  freeCancellationHours: number | null
 }
 
 export type LocationMinAggregateOutputType = {
@@ -58,6 +60,8 @@ export type LocationMinAggregateOutputType = {
   allowDeposit: boolean | null
   depositPercent: number | null
   paymentMerchantToken: string | null
+  freeCancellationHours: number | null
+  cancellationPolicyText: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -80,6 +84,8 @@ export type LocationMaxAggregateOutputType = {
   allowDeposit: boolean | null
   depositPercent: number | null
   paymentMerchantToken: string | null
+  freeCancellationHours: number | null
+  cancellationPolicyText: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -103,6 +109,8 @@ export type LocationCountAggregateOutputType = {
   allowDeposit: number
   depositPercent: number
   paymentMerchantToken: number
+  freeCancellationHours: number
+  cancellationPolicyText: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -114,6 +122,7 @@ export type LocationAvgAggregateInputType = {
   workEndHour?: true
   maxDaysInAdvance?: true
   depositPercent?: true
+  freeCancellationHours?: true
 }
 
 export type LocationSumAggregateInputType = {
@@ -121,6 +130,7 @@ export type LocationSumAggregateInputType = {
   workEndHour?: true
   maxDaysInAdvance?: true
   depositPercent?: true
+  freeCancellationHours?: true
 }
 
 export type LocationMinAggregateInputType = {
@@ -141,6 +151,8 @@ export type LocationMinAggregateInputType = {
   allowDeposit?: true
   depositPercent?: true
   paymentMerchantToken?: true
+  freeCancellationHours?: true
+  cancellationPolicyText?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -163,6 +175,8 @@ export type LocationMaxAggregateInputType = {
   allowDeposit?: true
   depositPercent?: true
   paymentMerchantToken?: true
+  freeCancellationHours?: true
+  cancellationPolicyText?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -186,6 +200,8 @@ export type LocationCountAggregateInputType = {
   allowDeposit?: true
   depositPercent?: true
   paymentMerchantToken?: true
+  freeCancellationHours?: true
+  cancellationPolicyText?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -296,6 +312,8 @@ export type LocationGroupByOutputType = {
   allowDeposit: boolean
   depositPercent: number | null
   paymentMerchantToken: string | null
+  freeCancellationHours: number
+  cancellationPolicyText: string | null
   createdAt: Date
   updatedAt: Date
   _count: LocationCountAggregateOutputType | null
@@ -342,6 +360,8 @@ export type LocationWhereInput = {
   allowDeposit?: Prisma.BoolFilter<"Location"> | boolean
   depositPercent?: Prisma.IntNullableFilter<"Location"> | number | null
   paymentMerchantToken?: Prisma.StringNullableFilter<"Location"> | string | null
+  freeCancellationHours?: Prisma.IntFilter<"Location"> | number
+  cancellationPolicyText?: Prisma.StringNullableFilter<"Location"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Location"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Location"> | Date | string
   owner?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -373,6 +393,8 @@ export type LocationOrderByWithRelationInput = {
   allowDeposit?: Prisma.SortOrder
   depositPercent?: Prisma.SortOrderInput | Prisma.SortOrder
   paymentMerchantToken?: Prisma.SortOrderInput | Prisma.SortOrder
+  freeCancellationHours?: Prisma.SortOrder
+  cancellationPolicyText?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   owner?: Prisma.UserOrderByWithRelationInput
@@ -407,6 +429,8 @@ export type LocationWhereUniqueInput = Prisma.AtLeast<{
   allowDeposit?: Prisma.BoolFilter<"Location"> | boolean
   depositPercent?: Prisma.IntNullableFilter<"Location"> | number | null
   paymentMerchantToken?: Prisma.StringNullableFilter<"Location"> | string | null
+  freeCancellationHours?: Prisma.IntFilter<"Location"> | number
+  cancellationPolicyText?: Prisma.StringNullableFilter<"Location"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Location"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Location"> | Date | string
   owner?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -438,6 +462,8 @@ export type LocationOrderByWithAggregationInput = {
   allowDeposit?: Prisma.SortOrder
   depositPercent?: Prisma.SortOrderInput | Prisma.SortOrder
   paymentMerchantToken?: Prisma.SortOrderInput | Prisma.SortOrder
+  freeCancellationHours?: Prisma.SortOrder
+  cancellationPolicyText?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.LocationCountOrderByAggregateInput
@@ -469,6 +495,8 @@ export type LocationScalarWhereWithAggregatesInput = {
   allowDeposit?: Prisma.BoolWithAggregatesFilter<"Location"> | boolean
   depositPercent?: Prisma.IntNullableWithAggregatesFilter<"Location"> | number | null
   paymentMerchantToken?: Prisma.StringNullableWithAggregatesFilter<"Location"> | string | null
+  freeCancellationHours?: Prisma.IntWithAggregatesFilter<"Location"> | number
+  cancellationPolicyText?: Prisma.StringNullableWithAggregatesFilter<"Location"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Location"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Location"> | Date | string
 }
@@ -491,6 +519,8 @@ export type LocationCreateInput = {
   allowDeposit?: boolean
   depositPercent?: number | null
   paymentMerchantToken?: string | null
+  freeCancellationHours?: number
+  cancellationPolicyText?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutLocationsInput
@@ -522,6 +552,8 @@ export type LocationUncheckedCreateInput = {
   allowDeposit?: boolean
   depositPercent?: number | null
   paymentMerchantToken?: string | null
+  freeCancellationHours?: number
+  cancellationPolicyText?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   accommodations?: Prisma.AccommodationUncheckedCreateNestedManyWithoutLocationInput
@@ -551,6 +583,8 @@ export type LocationUpdateInput = {
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  freeCancellationHours?: Prisma.IntFieldUpdateOperationsInput | number
+  cancellationPolicyText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutLocationsNestedInput
@@ -582,6 +616,8 @@ export type LocationUncheckedUpdateInput = {
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  freeCancellationHours?: Prisma.IntFieldUpdateOperationsInput | number
+  cancellationPolicyText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accommodations?: Prisma.AccommodationUncheckedUpdateManyWithoutLocationNestedInput
@@ -612,6 +648,8 @@ export type LocationCreateManyInput = {
   allowDeposit?: boolean
   depositPercent?: number | null
   paymentMerchantToken?: string | null
+  freeCancellationHours?: number
+  cancellationPolicyText?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -634,6 +672,8 @@ export type LocationUpdateManyMutationInput = {
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  freeCancellationHours?: Prisma.IntFieldUpdateOperationsInput | number
+  cancellationPolicyText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -657,6 +697,8 @@ export type LocationUncheckedUpdateManyInput = {
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  freeCancellationHours?: Prisma.IntFieldUpdateOperationsInput | number
+  cancellationPolicyText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -698,6 +740,8 @@ export type LocationCountOrderByAggregateInput = {
   allowDeposit?: Prisma.SortOrder
   depositPercent?: Prisma.SortOrder
   paymentMerchantToken?: Prisma.SortOrder
+  freeCancellationHours?: Prisma.SortOrder
+  cancellationPolicyText?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -707,6 +751,7 @@ export type LocationAvgOrderByAggregateInput = {
   workEndHour?: Prisma.SortOrder
   maxDaysInAdvance?: Prisma.SortOrder
   depositPercent?: Prisma.SortOrder
+  freeCancellationHours?: Prisma.SortOrder
 }
 
 export type LocationMaxOrderByAggregateInput = {
@@ -727,6 +772,8 @@ export type LocationMaxOrderByAggregateInput = {
   allowDeposit?: Prisma.SortOrder
   depositPercent?: Prisma.SortOrder
   paymentMerchantToken?: Prisma.SortOrder
+  freeCancellationHours?: Prisma.SortOrder
+  cancellationPolicyText?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -749,6 +796,8 @@ export type LocationMinOrderByAggregateInput = {
   allowDeposit?: Prisma.SortOrder
   depositPercent?: Prisma.SortOrder
   paymentMerchantToken?: Prisma.SortOrder
+  freeCancellationHours?: Prisma.SortOrder
+  cancellationPolicyText?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -758,6 +807,7 @@ export type LocationSumOrderByAggregateInput = {
   workEndHour?: Prisma.SortOrder
   maxDaysInAdvance?: Prisma.SortOrder
   depositPercent?: Prisma.SortOrder
+  freeCancellationHours?: Prisma.SortOrder
 }
 
 export type LocationScalarRelationFilter = {
@@ -940,6 +990,8 @@ export type LocationCreateWithoutOwnerInput = {
   allowDeposit?: boolean
   depositPercent?: number | null
   paymentMerchantToken?: string | null
+  freeCancellationHours?: number
+  cancellationPolicyText?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   accommodations?: Prisma.AccommodationCreateNestedManyWithoutLocationInput
@@ -969,6 +1021,8 @@ export type LocationUncheckedCreateWithoutOwnerInput = {
   allowDeposit?: boolean
   depositPercent?: number | null
   paymentMerchantToken?: string | null
+  freeCancellationHours?: number
+  cancellationPolicyText?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   accommodations?: Prisma.AccommodationUncheckedCreateNestedManyWithoutLocationInput
@@ -1028,6 +1082,8 @@ export type LocationScalarWhereInput = {
   allowDeposit?: Prisma.BoolFilter<"Location"> | boolean
   depositPercent?: Prisma.IntNullableFilter<"Location"> | number | null
   paymentMerchantToken?: Prisma.StringNullableFilter<"Location"> | string | null
+  freeCancellationHours?: Prisma.IntFilter<"Location"> | number
+  cancellationPolicyText?: Prisma.StringNullableFilter<"Location"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Location"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Location"> | Date | string
 }
@@ -1050,6 +1106,8 @@ export type LocationCreateWithoutSharedAssetsInput = {
   allowDeposit?: boolean
   depositPercent?: number | null
   paymentMerchantToken?: string | null
+  freeCancellationHours?: number
+  cancellationPolicyText?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutLocationsInput
@@ -1080,6 +1138,8 @@ export type LocationUncheckedCreateWithoutSharedAssetsInput = {
   allowDeposit?: boolean
   depositPercent?: number | null
   paymentMerchantToken?: string | null
+  freeCancellationHours?: number
+  cancellationPolicyText?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   accommodations?: Prisma.AccommodationUncheckedCreateNestedManyWithoutLocationInput
@@ -1124,6 +1184,8 @@ export type LocationUpdateWithoutSharedAssetsInput = {
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  freeCancellationHours?: Prisma.IntFieldUpdateOperationsInput | number
+  cancellationPolicyText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutLocationsNestedInput
@@ -1154,6 +1216,8 @@ export type LocationUncheckedUpdateWithoutSharedAssetsInput = {
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  freeCancellationHours?: Prisma.IntFieldUpdateOperationsInput | number
+  cancellationPolicyText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accommodations?: Prisma.AccommodationUncheckedUpdateManyWithoutLocationNestedInput
@@ -1182,6 +1246,8 @@ export type LocationCreateWithoutPricingTemplatesInput = {
   allowDeposit?: boolean
   depositPercent?: number | null
   paymentMerchantToken?: string | null
+  freeCancellationHours?: number
+  cancellationPolicyText?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutLocationsInput
@@ -1212,6 +1278,8 @@ export type LocationUncheckedCreateWithoutPricingTemplatesInput = {
   allowDeposit?: boolean
   depositPercent?: number | null
   paymentMerchantToken?: string | null
+  freeCancellationHours?: number
+  cancellationPolicyText?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   accommodations?: Prisma.AccommodationUncheckedCreateNestedManyWithoutLocationInput
@@ -1256,6 +1324,8 @@ export type LocationUpdateWithoutPricingTemplatesInput = {
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  freeCancellationHours?: Prisma.IntFieldUpdateOperationsInput | number
+  cancellationPolicyText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutLocationsNestedInput
@@ -1286,6 +1356,8 @@ export type LocationUncheckedUpdateWithoutPricingTemplatesInput = {
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  freeCancellationHours?: Prisma.IntFieldUpdateOperationsInput | number
+  cancellationPolicyText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accommodations?: Prisma.AccommodationUncheckedUpdateManyWithoutLocationNestedInput
@@ -1314,6 +1386,8 @@ export type LocationCreateWithoutAccommodationsInput = {
   allowDeposit?: boolean
   depositPercent?: number | null
   paymentMerchantToken?: string | null
+  freeCancellationHours?: number
+  cancellationPolicyText?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutLocationsInput
@@ -1344,6 +1418,8 @@ export type LocationUncheckedCreateWithoutAccommodationsInput = {
   allowDeposit?: boolean
   depositPercent?: number | null
   paymentMerchantToken?: string | null
+  freeCancellationHours?: number
+  cancellationPolicyText?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutLocationInput
@@ -1388,6 +1464,8 @@ export type LocationUpdateWithoutAccommodationsInput = {
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  freeCancellationHours?: Prisma.IntFieldUpdateOperationsInput | number
+  cancellationPolicyText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutLocationsNestedInput
@@ -1418,6 +1496,8 @@ export type LocationUncheckedUpdateWithoutAccommodationsInput = {
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  freeCancellationHours?: Prisma.IntFieldUpdateOperationsInput | number
+  cancellationPolicyText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   services?: Prisma.ServiceUncheckedUpdateManyWithoutLocationNestedInput
@@ -1446,6 +1526,8 @@ export type LocationCreateWithoutServicesInput = {
   allowDeposit?: boolean
   depositPercent?: number | null
   paymentMerchantToken?: string | null
+  freeCancellationHours?: number
+  cancellationPolicyText?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutLocationsInput
@@ -1476,6 +1558,8 @@ export type LocationUncheckedCreateWithoutServicesInput = {
   allowDeposit?: boolean
   depositPercent?: number | null
   paymentMerchantToken?: string | null
+  freeCancellationHours?: number
+  cancellationPolicyText?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   accommodations?: Prisma.AccommodationUncheckedCreateNestedManyWithoutLocationInput
@@ -1520,6 +1604,8 @@ export type LocationUpdateWithoutServicesInput = {
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  freeCancellationHours?: Prisma.IntFieldUpdateOperationsInput | number
+  cancellationPolicyText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutLocationsNestedInput
@@ -1550,6 +1636,8 @@ export type LocationUncheckedUpdateWithoutServicesInput = {
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  freeCancellationHours?: Prisma.IntFieldUpdateOperationsInput | number
+  cancellationPolicyText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accommodations?: Prisma.AccommodationUncheckedUpdateManyWithoutLocationNestedInput
@@ -1578,6 +1666,8 @@ export type LocationCreateWithoutDiscountsInput = {
   allowDeposit?: boolean
   depositPercent?: number | null
   paymentMerchantToken?: string | null
+  freeCancellationHours?: number
+  cancellationPolicyText?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutLocationsInput
@@ -1608,6 +1698,8 @@ export type LocationUncheckedCreateWithoutDiscountsInput = {
   allowDeposit?: boolean
   depositPercent?: number | null
   paymentMerchantToken?: string | null
+  freeCancellationHours?: number
+  cancellationPolicyText?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   accommodations?: Prisma.AccommodationUncheckedCreateNestedManyWithoutLocationInput
@@ -1652,6 +1744,8 @@ export type LocationUpdateWithoutDiscountsInput = {
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  freeCancellationHours?: Prisma.IntFieldUpdateOperationsInput | number
+  cancellationPolicyText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutLocationsNestedInput
@@ -1682,6 +1776,8 @@ export type LocationUncheckedUpdateWithoutDiscountsInput = {
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  freeCancellationHours?: Prisma.IntFieldUpdateOperationsInput | number
+  cancellationPolicyText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accommodations?: Prisma.AccommodationUncheckedUpdateManyWithoutLocationNestedInput
@@ -1710,6 +1806,8 @@ export type LocationCreateWithoutBlackoutsInput = {
   allowDeposit?: boolean
   depositPercent?: number | null
   paymentMerchantToken?: string | null
+  freeCancellationHours?: number
+  cancellationPolicyText?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutLocationsInput
@@ -1740,6 +1838,8 @@ export type LocationUncheckedCreateWithoutBlackoutsInput = {
   allowDeposit?: boolean
   depositPercent?: number | null
   paymentMerchantToken?: string | null
+  freeCancellationHours?: number
+  cancellationPolicyText?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   accommodations?: Prisma.AccommodationUncheckedCreateNestedManyWithoutLocationInput
@@ -1784,6 +1884,8 @@ export type LocationUpdateWithoutBlackoutsInput = {
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  freeCancellationHours?: Prisma.IntFieldUpdateOperationsInput | number
+  cancellationPolicyText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutLocationsNestedInput
@@ -1814,6 +1916,8 @@ export type LocationUncheckedUpdateWithoutBlackoutsInput = {
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  freeCancellationHours?: Prisma.IntFieldUpdateOperationsInput | number
+  cancellationPolicyText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accommodations?: Prisma.AccommodationUncheckedUpdateManyWithoutLocationNestedInput
@@ -1842,6 +1946,8 @@ export type LocationCreateWithoutOrdersInput = {
   allowDeposit?: boolean
   depositPercent?: number | null
   paymentMerchantToken?: string | null
+  freeCancellationHours?: number
+  cancellationPolicyText?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   owner: Prisma.UserCreateNestedOneWithoutLocationsInput
@@ -1872,6 +1978,8 @@ export type LocationUncheckedCreateWithoutOrdersInput = {
   allowDeposit?: boolean
   depositPercent?: number | null
   paymentMerchantToken?: string | null
+  freeCancellationHours?: number
+  cancellationPolicyText?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   accommodations?: Prisma.AccommodationUncheckedCreateNestedManyWithoutLocationInput
@@ -1916,6 +2024,8 @@ export type LocationUpdateWithoutOrdersInput = {
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  freeCancellationHours?: Prisma.IntFieldUpdateOperationsInput | number
+  cancellationPolicyText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   owner?: Prisma.UserUpdateOneRequiredWithoutLocationsNestedInput
@@ -1946,6 +2056,8 @@ export type LocationUncheckedUpdateWithoutOrdersInput = {
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  freeCancellationHours?: Prisma.IntFieldUpdateOperationsInput | number
+  cancellationPolicyText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accommodations?: Prisma.AccommodationUncheckedUpdateManyWithoutLocationNestedInput
@@ -1974,6 +2086,8 @@ export type LocationCreateManyOwnerInput = {
   allowDeposit?: boolean
   depositPercent?: number | null
   paymentMerchantToken?: string | null
+  freeCancellationHours?: number
+  cancellationPolicyText?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1996,6 +2110,8 @@ export type LocationUpdateWithoutOwnerInput = {
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  freeCancellationHours?: Prisma.IntFieldUpdateOperationsInput | number
+  cancellationPolicyText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accommodations?: Prisma.AccommodationUpdateManyWithoutLocationNestedInput
@@ -2025,6 +2141,8 @@ export type LocationUncheckedUpdateWithoutOwnerInput = {
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  freeCancellationHours?: Prisma.IntFieldUpdateOperationsInput | number
+  cancellationPolicyText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accommodations?: Prisma.AccommodationUncheckedUpdateManyWithoutLocationNestedInput
@@ -2054,6 +2172,8 @@ export type LocationUncheckedUpdateManyWithoutOwnerInput = {
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   paymentMerchantToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  freeCancellationHours?: Prisma.IntFieldUpdateOperationsInput | number
+  cancellationPolicyText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -2162,6 +2282,8 @@ export type LocationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   allowDeposit?: boolean
   depositPercent?: boolean
   paymentMerchantToken?: boolean
+  freeCancellationHours?: boolean
+  cancellationPolicyText?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -2194,6 +2316,8 @@ export type LocationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   allowDeposit?: boolean
   depositPercent?: boolean
   paymentMerchantToken?: boolean
+  freeCancellationHours?: boolean
+  cancellationPolicyText?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -2218,6 +2342,8 @@ export type LocationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   allowDeposit?: boolean
   depositPercent?: boolean
   paymentMerchantToken?: boolean
+  freeCancellationHours?: boolean
+  cancellationPolicyText?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -2242,11 +2368,13 @@ export type LocationSelectScalar = {
   allowDeposit?: boolean
   depositPercent?: boolean
   paymentMerchantToken?: boolean
+  freeCancellationHours?: boolean
+  cancellationPolicyText?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type LocationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ownerId" | "name" | "description" | "address" | "city" | "phone" | "images" | "isPublished" | "timezone" | "currency" | "workStartHour" | "workEndHour" | "maxDaysInAdvance" | "allowManualBooking" | "allowDeposit" | "depositPercent" | "paymentMerchantToken" | "createdAt" | "updatedAt", ExtArgs["result"]["location"]>
+export type LocationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ownerId" | "name" | "description" | "address" | "city" | "phone" | "images" | "isPublished" | "timezone" | "currency" | "workStartHour" | "workEndHour" | "maxDaysInAdvance" | "allowManualBooking" | "allowDeposit" | "depositPercent" | "paymentMerchantToken" | "freeCancellationHours" | "cancellationPolicyText" | "createdAt" | "updatedAt", ExtArgs["result"]["location"]>
 export type LocationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   accommodations?: boolean | Prisma.Location$accommodationsArgs<ExtArgs>
@@ -2296,6 +2424,8 @@ export type $LocationPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     allowDeposit: boolean
     depositPercent: number | null
     paymentMerchantToken: string | null
+    freeCancellationHours: number
+    cancellationPolicyText: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["location"]>
@@ -2747,6 +2877,8 @@ export interface LocationFieldRefs {
   readonly allowDeposit: Prisma.FieldRef<"Location", 'Boolean'>
   readonly depositPercent: Prisma.FieldRef<"Location", 'Int'>
   readonly paymentMerchantToken: Prisma.FieldRef<"Location", 'String'>
+  readonly freeCancellationHours: Prisma.FieldRef<"Location", 'Int'>
+  readonly cancellationPolicyText: Prisma.FieldRef<"Location", 'String'>
   readonly createdAt: Prisma.FieldRef<"Location", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Location", 'DateTime'>
 }

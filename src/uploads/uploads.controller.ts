@@ -12,11 +12,15 @@ import {
   ParseFilePipeBuilder,
   HttpStatus,
   BadRequestException,
+  ForbiddenException,
 } from '@nestjs/common';
 import { FileInterceptor, FilesInterceptor } from '@nestjs/platform-express';
 import { AuthGuard } from '../auth/guards/auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
+import { CurrentUser } from '../auth/decorators/current-user.decorator';
+import { Role } from '@/generated/prisma/enums';
+import { prisma } from '@/lib/prisma';
 import {
   IStorageService,
   STORAGE_SERVICE,
@@ -29,7 +33,7 @@ const imageFileValidator = new ParseFilePipeBuilder()
     fileType: /(jpg|jpeg|png|webp|gif)$/i,
   })
   .addMaxSizeValidator({
-    maxSize: 5 * 1024 * 1024, // 5MB limit
+    maxSize: 15 * 1024 * 1024, // 15MB limit
   })
   .build({
     errorHttpStatusCode: HttpStatus.UNPROCESSABLE_ENTITY,
@@ -45,7 +49,11 @@ export class UploadsController {
   ) {}
 
   @Post('image')
-  @UseInterceptors(FileInterceptor('file'))
+  @UseInterceptors(
+    FileInterceptor('file', {
+      limits: { fileSize: 15 * 1024 * 1024 },
+    }),
+  )
   async uploadSingleImage(
     @UploadedFile(imageFileValidator)
     file: Express.Multer.File,
@@ -58,7 +66,11 @@ export class UploadsController {
   }
 
   @Post('images')
-  @UseInterceptors(FilesInterceptor('files', 10))
+  @UseInterceptors(
+    FilesInterceptor('files', 10, {
+      limits: { fileSize: 15 * 1024 * 1024 },
+    }),
+  )
   async uploadMultipleImages(
     @UploadedFiles()
     files: Express.Multer.File[],
@@ -75,9 +87,9 @@ export class UploadsController {
           `Invalid file type for ${file.originalname}. Only JPG, PNG, WEBP, and GIF are allowed.`,
         );
       }
-      if (file.size > 5 * 1024 * 1024) {
+      if (file.size > 15 * 1024 * 1024) {
         throw new BadRequestException(
-          `File ${file.originalname} exceeds the 5MB size limit.`,
+          `File ${file.originalname} exceeds the 15MB size limit.`,
         );
       }
     }
@@ -90,7 +102,37 @@ export class UploadsController {
   }
 
   @Delete()
-  async deleteFile(@Body() body: DeleteFileDto): Promise<{ success: boolean }> {
+  async deleteFile(
+    @CurrentUser() user: { sub: string; role: Role },
+    @Body() body: DeleteFileDto,
+  ): Promise<{ success: boolean }> {
+    if (user?.role !== Role.SUPER_ADMIN) {
+      const hostLocations = await prisma.location.findMany({
+        where: { ownerId: user.sub },
+        select: {
+          id: true,
+          images: true,
+          accommodations: { select: { images: true } },
+          services: { select: { images: true } },
+        },
+      });
+
+      const isOwned = hostLocations.some(
+        (loc) =>
+          loc.images.includes(body.url) ||
+          loc.accommodations.some((acc) => acc.images.includes(body.url)) ||
+          loc.services.some((srv) => srv.images.includes(body.url)),
+      );
+
+      const matchesLocationOrUser =
+        body.url.includes(user.sub) ||
+        hostLocations.some((loc) => body.url.includes(loc.id));
+
+      if (!isOwned && !matchesLocationOrUser) {
+        throw new ForbiddenException('Ви не маєте прав на видалення цього файлу');
+      }
+    }
+
     const success = await this.storageService.deleteFile(body.url);
     return { success };
   }

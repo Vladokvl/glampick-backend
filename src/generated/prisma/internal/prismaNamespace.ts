@@ -1721,6 +1721,8 @@ export const LocationScalarFieldEnum = {
   allowDeposit: 'allowDeposit',
   depositPercent: 'depositPercent',
   paymentMerchantToken: 'paymentMerchantToken',
+  freeCancellationHours: 'freeCancellationHours',
+  cancellationPolicyText: 'cancellationPolicyText',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1772,6 +1774,7 @@ export const AccommodationScalarFieldEnum = {
   cleaningBufferMin: 'cleaningBufferMin',
   minNights: 'minNights',
   minNoticeHours: 'minNoticeHours',
+  blockServicesFullCheckInDay: 'blockServicesFullCheckInDay',
   isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1796,6 +1799,9 @@ export const ServiceScalarFieldEnum = {
   bufferBeforeMin: 'bufferBeforeMin',
   bufferAfterMin: 'bufferAfterMin',
   minNoticeHours: 'minNoticeHours',
+  slotMode: 'slotMode',
+  slotStepMinutes: 'slotStepMinutes',
+  fixedSlotTimes: 'fixedSlotTimes',
   isStandalone: 'isStandalone',
   isActive: 'isActive',
   createdAt: 'createdAt',
@@ -1825,6 +1831,8 @@ export const AccommodationServiceScalarFieldEnum = {
   isFreeWithStay: 'isFreeWithStay',
   isExclusiveToGuests: 'isExclusiveToGuests',
   isUnlimitedTime: 'isUnlimitedTime',
+  usageRules: 'usageRules',
+  defaultReadyTime: 'defaultReadyTime',
   createdAt: 'createdAt'
 } as const
 
@@ -2074,6 +2082,20 @@ export type EnumServiceCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$
  * Reference to a field of type 'ServiceCategory[]'
  */
 export type ListEnumServiceCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ServiceCategory[]'>
+    
+
+
+/**
+ * Reference to a field of type 'SlotGenerationMode'
+ */
+export type EnumSlotGenerationModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SlotGenerationMode'>
+    
+
+
+/**
+ * Reference to a field of type 'SlotGenerationMode[]'
+ */
+export type ListEnumSlotGenerationModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SlotGenerationMode[]'>
     
 
 

@@ -38,6 +38,12 @@ export class OrderItemServiceDto {
   slotEndTime?: string;
 
   @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  @Min(30)
+  durationMinutes?: number;
+
+  @IsOptional()
   @IsBoolean()
   isUnlimitedDay?: boolean = false;
 

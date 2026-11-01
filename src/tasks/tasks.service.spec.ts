@@ -8,6 +8,7 @@ jest.mock('../lib/prisma', () => ({
     order: {
       findMany: jest.fn(),
       update: jest.fn(),
+      updateMany: jest.fn(),
     },
   },
 }));
@@ -46,14 +47,17 @@ describe('TasksService', () => {
     ];
 
     (prisma.order.findMany as jest.Mock).mockResolvedValue(expiredOrders);
-    (prisma.order.update as jest.Mock).mockResolvedValue({});
+    (prisma.order.updateMany as jest.Mock).mockResolvedValue({ count: 1 });
 
     const result = await service.handleReleaseExpiredOrders();
 
     expect(result.releasedCount).toBe(2);
-    expect(prisma.order.update).toHaveBeenCalledTimes(2);
-    expect(prisma.order.update).toHaveBeenCalledWith({
-      where: { id: 'ord-expired-1' },
+    expect(prisma.order.updateMany).toHaveBeenCalledTimes(2);
+    expect(prisma.order.updateMany).toHaveBeenCalledWith({
+      where: {
+        id: 'ord-expired-1',
+        status: { in: [OrderStatus.PENDING_PAYMENT, OrderStatus.PENDING_CONFIRMATION] },
+      },
       data: {
         status: OrderStatus.CANCELLED,
         paymentStatus: PaymentStatus.FAILED,
@@ -75,5 +79,27 @@ describe('TasksService', () => {
     expect(result.releasedCount).toBe(0);
     expect(prisma.order.update).not.toHaveBeenCalled();
     expect(eventsGateway.notifySlotRelease).not.toHaveBeenCalled();
+  });
+
+  it('should mark past confirmed orders as COMPLETED', async () => {
+    const pastDate = new Date(Date.now() - 2 * 60 * 60 * 1000); // 2 hours ago
+    const activeOrders = [
+      {
+        id: 'ord-past-1',
+        status: OrderStatus.CONFIRMED,
+        items: [{ endTime: pastDate, blockEndTime: pastDate }],
+      },
+    ];
+
+    (prisma.order.findMany as jest.Mock).mockResolvedValue(activeOrders);
+    (prisma.order.updateMany as jest.Mock).mockResolvedValue({ count: 1 });
+
+    const result = await service.handleCompletePastOrders();
+
+    expect(result.completedCount).toBe(1);
+    expect(prisma.order.updateMany).toHaveBeenCalledWith({
+      where: { id: 'ord-past-1', status: OrderStatus.CONFIRMED },
+      data: { status: OrderStatus.COMPLETED },
+    });
   });
 });

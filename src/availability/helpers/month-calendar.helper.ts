@@ -5,6 +5,7 @@ import {
   getDay,
   format,
   isBefore,
+  addHours,
 } from 'date-fns';
 import {
   AccommodationCalendarDay,
@@ -74,10 +75,14 @@ export function buildAccommodationMonthDays(
       }
     }
 
-    // 3. Перевірка на зайнятість бронюванням
+    // 3. Перевірка на зайнятість бронюванням (розрахунок по ночах для коректного обороту в той же день)
     if (isAvailable) {
+      // Ніч починається о 14:00 дня заїзду і триває до 11:00 наступного дня
+      const nightStart = addHours(dayStart, 14);
+      const nightEnd = addHours(dayStart, 24 + 11);
+
       const isBooked = bookedItems.some(
-        (item) => item.blockStartTime < dayEnd && item.blockEndTime > dayStart,
+        (item) => item.blockStartTime < nightEnd && item.blockEndTime > nightStart,
       );
 
       if (isBooked) {

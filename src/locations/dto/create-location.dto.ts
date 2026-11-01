@@ -73,7 +73,7 @@ export class CreateLocationDto {
   allowDeposit?: boolean;
 
   @IsInt()
-  @Min(1)
+  @Min(0)
   @Max(100)
   @IsOptional()
   depositPercent?: number;
@@ -81,4 +81,13 @@ export class CreateLocationDto {
   @IsString()
   @IsOptional()
   paymentMerchantToken?: string;
+
+  @IsInt()
+  @Min(0)
+  @IsOptional()
+  freeCancellationHours?: number;
+
+  @IsString()
+  @IsOptional()
+  cancellationPolicyText?: string;
 }

@@ -38,4 +38,16 @@ export class CatalogController {
   async getAccommodationAddons(@Param('id') id: string) {
     return this.catalogService.getAccommodationAddons(id);
   }
+
+  @ApiOperation({ summary: 'Отримати дані конкретного будиночка за ID' })
+  @Get('accommodations/:id')
+  async getAccommodationById(@Param('id') id: string) {
+    return this.catalogService.getAccommodationById(id);
+  }
+
+  @ApiOperation({ summary: 'Отримати дані конкретної послуги за ID' })
+  @Get('services/:id')
+  async getServiceById(@Param('id') id: string) {
+    return this.catalogService.getServiceById(id);
+  }
 }

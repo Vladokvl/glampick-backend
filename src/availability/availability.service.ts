@@ -183,7 +183,18 @@ export class AvailabilityService {
         blockStartTime: { lte: endOfDay(targetDate) },
         blockEndTime: { gte: startOfDay(targetDate) },
       },
+      include: {
+        accommodation: {
+          select: { blockServicesFullCheckInDay: true },
+        },
+      },
     });
+
+    const mappedBookedItems = bookedItems.map((item: any) => ({
+      ...item,
+      blockServicesFullCheckInDay:
+        item.accommodation?.blockServicesFullCheckInDay ?? undefined,
+    }));
 
     const blackouts = await prisma.blackoutDate.findMany({
       where: {
@@ -196,7 +207,13 @@ export class AvailabilityService {
       },
     });
 
-    return generateDaySlots(targetDate, service, bookedItems, blackouts);
+    return generateDaySlots(
+      targetDate,
+      service,
+      mappedBookedItems,
+      blackouts,
+      dto.durationMinutes,
+    );
   }
 
   /**
