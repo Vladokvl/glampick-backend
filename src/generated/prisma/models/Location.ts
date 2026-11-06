@@ -58,6 +58,7 @@ export type LocationMinAggregateOutputType = {
   workStartHour: number | null
   workEndHour: number | null
   maxDaysInAdvance: number | null
+  allowOnlineBooking: boolean | null
   allowManualBooking: boolean | null
   allowDeposit: boolean | null
   depositPercent: number | null
@@ -84,6 +85,7 @@ export type LocationMaxAggregateOutputType = {
   workStartHour: number | null
   workEndHour: number | null
   maxDaysInAdvance: number | null
+  allowOnlineBooking: boolean | null
   allowManualBooking: boolean | null
   allowDeposit: boolean | null
   depositPercent: number | null
@@ -111,6 +113,7 @@ export type LocationCountAggregateOutputType = {
   workStartHour: number
   workEndHour: number
   maxDaysInAdvance: number
+  allowOnlineBooking: number
   allowManualBooking: number
   allowDeposit: number
   depositPercent: number
@@ -155,6 +158,7 @@ export type LocationMinAggregateInputType = {
   workStartHour?: true
   workEndHour?: true
   maxDaysInAdvance?: true
+  allowOnlineBooking?: true
   allowManualBooking?: true
   allowDeposit?: true
   depositPercent?: true
@@ -181,6 +185,7 @@ export type LocationMaxAggregateInputType = {
   workStartHour?: true
   workEndHour?: true
   maxDaysInAdvance?: true
+  allowOnlineBooking?: true
   allowManualBooking?: true
   allowDeposit?: true
   depositPercent?: true
@@ -208,6 +213,7 @@ export type LocationCountAggregateInputType = {
   workStartHour?: true
   workEndHour?: true
   maxDaysInAdvance?: true
+  allowOnlineBooking?: true
   allowManualBooking?: true
   allowDeposit?: true
   depositPercent?: true
@@ -322,6 +328,7 @@ export type LocationGroupByOutputType = {
   workStartHour: number
   workEndHour: number
   maxDaysInAdvance: number
+  allowOnlineBooking: boolean
   allowManualBooking: boolean
   allowDeposit: boolean
   depositPercent: number | null
@@ -372,6 +379,7 @@ export type LocationWhereInput = {
   workStartHour?: Prisma.IntFilter<"Location"> | number
   workEndHour?: Prisma.IntFilter<"Location"> | number
   maxDaysInAdvance?: Prisma.IntFilter<"Location"> | number
+  allowOnlineBooking?: Prisma.BoolFilter<"Location"> | boolean
   allowManualBooking?: Prisma.BoolFilter<"Location"> | boolean
   allowDeposit?: Prisma.BoolFilter<"Location"> | boolean
   depositPercent?: Prisma.IntNullableFilter<"Location"> | number | null
@@ -407,6 +415,7 @@ export type LocationOrderByWithRelationInput = {
   workStartHour?: Prisma.SortOrder
   workEndHour?: Prisma.SortOrder
   maxDaysInAdvance?: Prisma.SortOrder
+  allowOnlineBooking?: Prisma.SortOrder
   allowManualBooking?: Prisma.SortOrder
   allowDeposit?: Prisma.SortOrder
   depositPercent?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -445,6 +454,7 @@ export type LocationWhereUniqueInput = Prisma.AtLeast<{
   workStartHour?: Prisma.IntFilter<"Location"> | number
   workEndHour?: Prisma.IntFilter<"Location"> | number
   maxDaysInAdvance?: Prisma.IntFilter<"Location"> | number
+  allowOnlineBooking?: Prisma.BoolFilter<"Location"> | boolean
   allowManualBooking?: Prisma.BoolFilter<"Location"> | boolean
   allowDeposit?: Prisma.BoolFilter<"Location"> | boolean
   depositPercent?: Prisma.IntNullableFilter<"Location"> | number | null
@@ -480,6 +490,7 @@ export type LocationOrderByWithAggregationInput = {
   workStartHour?: Prisma.SortOrder
   workEndHour?: Prisma.SortOrder
   maxDaysInAdvance?: Prisma.SortOrder
+  allowOnlineBooking?: Prisma.SortOrder
   allowManualBooking?: Prisma.SortOrder
   allowDeposit?: Prisma.SortOrder
   depositPercent?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -515,6 +526,7 @@ export type LocationScalarWhereWithAggregatesInput = {
   workStartHour?: Prisma.IntWithAggregatesFilter<"Location"> | number
   workEndHour?: Prisma.IntWithAggregatesFilter<"Location"> | number
   maxDaysInAdvance?: Prisma.IntWithAggregatesFilter<"Location"> | number
+  allowOnlineBooking?: Prisma.BoolWithAggregatesFilter<"Location"> | boolean
   allowManualBooking?: Prisma.BoolWithAggregatesFilter<"Location"> | boolean
   allowDeposit?: Prisma.BoolWithAggregatesFilter<"Location"> | boolean
   depositPercent?: Prisma.IntNullableWithAggregatesFilter<"Location"> | number | null
@@ -541,6 +553,7 @@ export type LocationCreateInput = {
   workStartHour?: number
   workEndHour?: number
   maxDaysInAdvance?: number
+  allowOnlineBooking?: boolean
   allowManualBooking?: boolean
   allowDeposit?: boolean
   depositPercent?: number | null
@@ -576,6 +589,7 @@ export type LocationUncheckedCreateInput = {
   workStartHour?: number
   workEndHour?: number
   maxDaysInAdvance?: number
+  allowOnlineBooking?: boolean
   allowManualBooking?: boolean
   allowDeposit?: boolean
   depositPercent?: number | null
@@ -609,6 +623,7 @@ export type LocationUpdateInput = {
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
   maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowOnlineBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -644,6 +659,7 @@ export type LocationUncheckedUpdateInput = {
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
   maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowOnlineBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -678,6 +694,7 @@ export type LocationCreateManyInput = {
   workStartHour?: number
   workEndHour?: number
   maxDaysInAdvance?: number
+  allowOnlineBooking?: boolean
   allowManualBooking?: boolean
   allowDeposit?: boolean
   depositPercent?: number | null
@@ -704,6 +721,7 @@ export type LocationUpdateManyMutationInput = {
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
   maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowOnlineBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -731,6 +749,7 @@ export type LocationUncheckedUpdateManyInput = {
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
   maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowOnlineBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -776,6 +795,7 @@ export type LocationCountOrderByAggregateInput = {
   workStartHour?: Prisma.SortOrder
   workEndHour?: Prisma.SortOrder
   maxDaysInAdvance?: Prisma.SortOrder
+  allowOnlineBooking?: Prisma.SortOrder
   allowManualBooking?: Prisma.SortOrder
   allowDeposit?: Prisma.SortOrder
   depositPercent?: Prisma.SortOrder
@@ -810,6 +830,7 @@ export type LocationMaxOrderByAggregateInput = {
   workStartHour?: Prisma.SortOrder
   workEndHour?: Prisma.SortOrder
   maxDaysInAdvance?: Prisma.SortOrder
+  allowOnlineBooking?: Prisma.SortOrder
   allowManualBooking?: Prisma.SortOrder
   allowDeposit?: Prisma.SortOrder
   depositPercent?: Prisma.SortOrder
@@ -836,6 +857,7 @@ export type LocationMinOrderByAggregateInput = {
   workStartHour?: Prisma.SortOrder
   workEndHour?: Prisma.SortOrder
   maxDaysInAdvance?: Prisma.SortOrder
+  allowOnlineBooking?: Prisma.SortOrder
   allowManualBooking?: Prisma.SortOrder
   allowDeposit?: Prisma.SortOrder
   depositPercent?: Prisma.SortOrder
@@ -1032,6 +1054,7 @@ export type LocationCreateWithoutOwnerInput = {
   workStartHour?: number
   workEndHour?: number
   maxDaysInAdvance?: number
+  allowOnlineBooking?: boolean
   allowManualBooking?: boolean
   allowDeposit?: boolean
   depositPercent?: number | null
@@ -1065,6 +1088,7 @@ export type LocationUncheckedCreateWithoutOwnerInput = {
   workStartHour?: number
   workEndHour?: number
   maxDaysInAdvance?: number
+  allowOnlineBooking?: boolean
   allowManualBooking?: boolean
   allowDeposit?: boolean
   depositPercent?: number | null
@@ -1128,6 +1152,7 @@ export type LocationScalarWhereInput = {
   workStartHour?: Prisma.IntFilter<"Location"> | number
   workEndHour?: Prisma.IntFilter<"Location"> | number
   maxDaysInAdvance?: Prisma.IntFilter<"Location"> | number
+  allowOnlineBooking?: Prisma.BoolFilter<"Location"> | boolean
   allowManualBooking?: Prisma.BoolFilter<"Location"> | boolean
   allowDeposit?: Prisma.BoolFilter<"Location"> | boolean
   depositPercent?: Prisma.IntNullableFilter<"Location"> | number | null
@@ -1154,6 +1179,7 @@ export type LocationCreateWithoutSharedAssetsInput = {
   workStartHour?: number
   workEndHour?: number
   maxDaysInAdvance?: number
+  allowOnlineBooking?: boolean
   allowManualBooking?: boolean
   allowDeposit?: boolean
   depositPercent?: number | null
@@ -1188,6 +1214,7 @@ export type LocationUncheckedCreateWithoutSharedAssetsInput = {
   workStartHour?: number
   workEndHour?: number
   maxDaysInAdvance?: number
+  allowOnlineBooking?: boolean
   allowManualBooking?: boolean
   allowDeposit?: boolean
   depositPercent?: number | null
@@ -1236,6 +1263,7 @@ export type LocationUpdateWithoutSharedAssetsInput = {
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
   maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowOnlineBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1270,6 +1298,7 @@ export type LocationUncheckedUpdateWithoutSharedAssetsInput = {
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
   maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowOnlineBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1302,6 +1331,7 @@ export type LocationCreateWithoutPricingTemplatesInput = {
   workStartHour?: number
   workEndHour?: number
   maxDaysInAdvance?: number
+  allowOnlineBooking?: boolean
   allowManualBooking?: boolean
   allowDeposit?: boolean
   depositPercent?: number | null
@@ -1336,6 +1366,7 @@ export type LocationUncheckedCreateWithoutPricingTemplatesInput = {
   workStartHour?: number
   workEndHour?: number
   maxDaysInAdvance?: number
+  allowOnlineBooking?: boolean
   allowManualBooking?: boolean
   allowDeposit?: boolean
   depositPercent?: number | null
@@ -1384,6 +1415,7 @@ export type LocationUpdateWithoutPricingTemplatesInput = {
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
   maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowOnlineBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1418,6 +1450,7 @@ export type LocationUncheckedUpdateWithoutPricingTemplatesInput = {
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
   maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowOnlineBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1450,6 +1483,7 @@ export type LocationCreateWithoutAccommodationsInput = {
   workStartHour?: number
   workEndHour?: number
   maxDaysInAdvance?: number
+  allowOnlineBooking?: boolean
   allowManualBooking?: boolean
   allowDeposit?: boolean
   depositPercent?: number | null
@@ -1484,6 +1518,7 @@ export type LocationUncheckedCreateWithoutAccommodationsInput = {
   workStartHour?: number
   workEndHour?: number
   maxDaysInAdvance?: number
+  allowOnlineBooking?: boolean
   allowManualBooking?: boolean
   allowDeposit?: boolean
   depositPercent?: number | null
@@ -1532,6 +1567,7 @@ export type LocationUpdateWithoutAccommodationsInput = {
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
   maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowOnlineBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1566,6 +1602,7 @@ export type LocationUncheckedUpdateWithoutAccommodationsInput = {
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
   maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowOnlineBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1598,6 +1635,7 @@ export type LocationCreateWithoutServicesInput = {
   workStartHour?: number
   workEndHour?: number
   maxDaysInAdvance?: number
+  allowOnlineBooking?: boolean
   allowManualBooking?: boolean
   allowDeposit?: boolean
   depositPercent?: number | null
@@ -1632,6 +1670,7 @@ export type LocationUncheckedCreateWithoutServicesInput = {
   workStartHour?: number
   workEndHour?: number
   maxDaysInAdvance?: number
+  allowOnlineBooking?: boolean
   allowManualBooking?: boolean
   allowDeposit?: boolean
   depositPercent?: number | null
@@ -1680,6 +1719,7 @@ export type LocationUpdateWithoutServicesInput = {
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
   maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowOnlineBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1714,6 +1754,7 @@ export type LocationUncheckedUpdateWithoutServicesInput = {
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
   maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowOnlineBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1746,6 +1787,7 @@ export type LocationCreateWithoutDiscountsInput = {
   workStartHour?: number
   workEndHour?: number
   maxDaysInAdvance?: number
+  allowOnlineBooking?: boolean
   allowManualBooking?: boolean
   allowDeposit?: boolean
   depositPercent?: number | null
@@ -1780,6 +1822,7 @@ export type LocationUncheckedCreateWithoutDiscountsInput = {
   workStartHour?: number
   workEndHour?: number
   maxDaysInAdvance?: number
+  allowOnlineBooking?: boolean
   allowManualBooking?: boolean
   allowDeposit?: boolean
   depositPercent?: number | null
@@ -1828,6 +1871,7 @@ export type LocationUpdateWithoutDiscountsInput = {
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
   maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowOnlineBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1862,6 +1906,7 @@ export type LocationUncheckedUpdateWithoutDiscountsInput = {
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
   maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowOnlineBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1894,6 +1939,7 @@ export type LocationCreateWithoutBlackoutsInput = {
   workStartHour?: number
   workEndHour?: number
   maxDaysInAdvance?: number
+  allowOnlineBooking?: boolean
   allowManualBooking?: boolean
   allowDeposit?: boolean
   depositPercent?: number | null
@@ -1928,6 +1974,7 @@ export type LocationUncheckedCreateWithoutBlackoutsInput = {
   workStartHour?: number
   workEndHour?: number
   maxDaysInAdvance?: number
+  allowOnlineBooking?: boolean
   allowManualBooking?: boolean
   allowDeposit?: boolean
   depositPercent?: number | null
@@ -1976,6 +2023,7 @@ export type LocationUpdateWithoutBlackoutsInput = {
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
   maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowOnlineBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2010,6 +2058,7 @@ export type LocationUncheckedUpdateWithoutBlackoutsInput = {
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
   maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowOnlineBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2042,6 +2091,7 @@ export type LocationCreateWithoutOrdersInput = {
   workStartHour?: number
   workEndHour?: number
   maxDaysInAdvance?: number
+  allowOnlineBooking?: boolean
   allowManualBooking?: boolean
   allowDeposit?: boolean
   depositPercent?: number | null
@@ -2076,6 +2126,7 @@ export type LocationUncheckedCreateWithoutOrdersInput = {
   workStartHour?: number
   workEndHour?: number
   maxDaysInAdvance?: number
+  allowOnlineBooking?: boolean
   allowManualBooking?: boolean
   allowDeposit?: boolean
   depositPercent?: number | null
@@ -2124,6 +2175,7 @@ export type LocationUpdateWithoutOrdersInput = {
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
   maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowOnlineBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2158,6 +2210,7 @@ export type LocationUncheckedUpdateWithoutOrdersInput = {
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
   maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowOnlineBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2190,6 +2243,7 @@ export type LocationCreateManyOwnerInput = {
   workStartHour?: number
   workEndHour?: number
   maxDaysInAdvance?: number
+  allowOnlineBooking?: boolean
   allowManualBooking?: boolean
   allowDeposit?: boolean
   depositPercent?: number | null
@@ -2216,6 +2270,7 @@ export type LocationUpdateWithoutOwnerInput = {
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
   maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowOnlineBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2249,6 +2304,7 @@ export type LocationUncheckedUpdateWithoutOwnerInput = {
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
   maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowOnlineBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2282,6 +2338,7 @@ export type LocationUncheckedUpdateManyWithoutOwnerInput = {
   workStartHour?: Prisma.IntFieldUpdateOperationsInput | number
   workEndHour?: Prisma.IntFieldUpdateOperationsInput | number
   maxDaysInAdvance?: Prisma.IntFieldUpdateOperationsInput | number
+  allowOnlineBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowManualBooking?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowDeposit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   depositPercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2394,6 +2451,7 @@ export type LocationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   workStartHour?: boolean
   workEndHour?: boolean
   maxDaysInAdvance?: boolean
+  allowOnlineBooking?: boolean
   allowManualBooking?: boolean
   allowDeposit?: boolean
   depositPercent?: boolean
@@ -2430,6 +2488,7 @@ export type LocationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   workStartHour?: boolean
   workEndHour?: boolean
   maxDaysInAdvance?: boolean
+  allowOnlineBooking?: boolean
   allowManualBooking?: boolean
   allowDeposit?: boolean
   depositPercent?: boolean
@@ -2458,6 +2517,7 @@ export type LocationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   workStartHour?: boolean
   workEndHour?: boolean
   maxDaysInAdvance?: boolean
+  allowOnlineBooking?: boolean
   allowManualBooking?: boolean
   allowDeposit?: boolean
   depositPercent?: boolean
@@ -2486,6 +2546,7 @@ export type LocationSelectScalar = {
   workStartHour?: boolean
   workEndHour?: boolean
   maxDaysInAdvance?: boolean
+  allowOnlineBooking?: boolean
   allowManualBooking?: boolean
   allowDeposit?: boolean
   depositPercent?: boolean
@@ -2496,7 +2557,7 @@ export type LocationSelectScalar = {
   updatedAt?: boolean
 }
 
-export type LocationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ownerId" | "name" | "description" | "address" | "city" | "phone" | "images" | "isPublished" | "isArchived" | "isFrozen" | "timezone" | "currency" | "workStartHour" | "workEndHour" | "maxDaysInAdvance" | "allowManualBooking" | "allowDeposit" | "depositPercent" | "paymentMerchantToken" | "freeCancellationHours" | "cancellationPolicyText" | "createdAt" | "updatedAt", ExtArgs["result"]["location"]>
+export type LocationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "ownerId" | "name" | "description" | "address" | "city" | "phone" | "images" | "isPublished" | "isArchived" | "isFrozen" | "timezone" | "currency" | "workStartHour" | "workEndHour" | "maxDaysInAdvance" | "allowOnlineBooking" | "allowManualBooking" | "allowDeposit" | "depositPercent" | "paymentMerchantToken" | "freeCancellationHours" | "cancellationPolicyText" | "createdAt" | "updatedAt", ExtArgs["result"]["location"]>
 export type LocationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   accommodations?: boolean | Prisma.Location$accommodationsArgs<ExtArgs>
@@ -2544,6 +2605,7 @@ export type $LocationPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     workStartHour: number
     workEndHour: number
     maxDaysInAdvance: number
+    allowOnlineBooking: boolean
     allowManualBooking: boolean
     allowDeposit: boolean
     depositPercent: number | null
@@ -2999,6 +3061,7 @@ export interface LocationFieldRefs {
   readonly workStartHour: Prisma.FieldRef<"Location", 'Int'>
   readonly workEndHour: Prisma.FieldRef<"Location", 'Int'>
   readonly maxDaysInAdvance: Prisma.FieldRef<"Location", 'Int'>
+  readonly allowOnlineBooking: Prisma.FieldRef<"Location", 'Boolean'>
   readonly allowManualBooking: Prisma.FieldRef<"Location", 'Boolean'>
   readonly allowDeposit: Prisma.FieldRef<"Location", 'Boolean'>
   readonly depositPercent: Prisma.FieldRef<"Location", 'Int'>

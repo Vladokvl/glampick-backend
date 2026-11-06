@@ -28,7 +28,7 @@ export class AccommodationsService {
         },
       });
 
-      const maxAllowed = tier === 'EXTENDED' ? Infinity : tier === 'STANDARD' ? 5 : 1;
+      const maxAllowed = Infinity;
       if (existingCount >= maxAllowed) {
         throw new ForbiddenException(
           `Ви вичерпали ліміт котеджів для вашого тарифу (${tier}: максимум ${maxAllowed}). Будь ласка, оновіть тарифний план у розділі Підписки.`,

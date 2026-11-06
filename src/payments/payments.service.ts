@@ -4,6 +4,7 @@ import {
   BadRequestException,
   Logger,
 } from '@nestjs/common';
+import * as crypto from 'crypto';
 import { prisma } from '../lib/prisma';
 import {
   IPaymentGateway,
@@ -11,6 +12,7 @@ import {
 } from './interfaces/payment-gateway.interface';
 import { MockPaymentGateway } from './gateways/mock-payment.gateway';
 import { MonobankPaymentGateway } from './gateways/monobank-payment.gateway';
+import { WayForPayPaymentGateway } from './gateways/wayforpay-payment.gateway';
 import { EventsGateway } from '../events/events.gateway';
 import { NotificationsService } from '../notifications/notifications.service';
 import {
@@ -27,11 +29,13 @@ export class PaymentsService {
   constructor(
     private readonly mockGateway: MockPaymentGateway,
     private readonly monobankGateway: MonobankPaymentGateway,
+    private readonly wayforpayGateway: WayForPayPaymentGateway,
     private readonly eventsGateway: EventsGateway,
     private readonly notificationsService: NotificationsService,
   ) {
     this.gateways.set(this.mockGateway.providerName, this.mockGateway);
     this.gateways.set(this.monobankGateway.providerName, this.monobankGateway);
+    this.gateways.set(this.wayforpayGateway.providerName, this.wayforpayGateway);
   }
 
   private getGateway(provider: string): IPaymentGateway {
@@ -83,6 +87,10 @@ export class PaymentsService {
       amount: chargeAmount,
       currency: order.currency,
       description: `Бронювання у ${order.location.name} (${order.paymentType === PaymentType.DEPOSIT ? 'Завдаток' : 'Повна оплата'})`,
+      guestName: order.guestName || undefined,
+      guestPhone: order.guestPhone || undefined,
+      guestEmail: order.guestEmail || undefined,
+      cancellationSecretToken: order.cancellationSecretToken || order.publicToken || order.id,
     });
 
     await prisma.order.update({
@@ -172,6 +180,22 @@ export class PaymentsService {
       }
 
       this.logger.log(`Order ${order.id} confirmed via ${provider} payment`);
+
+      if (provider.toLowerCase() === 'wayforpay') {
+        const time = Math.floor(Date.now() / 1000);
+        const secret = process.env.WAYFORPAY_SECRET_KEY || 'flk3409refn54t54t*FNJRET';
+        const signature = crypto
+          .createHmac('md5', secret)
+          .update(`${order.id};accept;${time}`, 'utf8')
+          .digest('hex');
+        return {
+          orderReference: order.id,
+          status: 'accept',
+          time,
+          signature,
+        };
+      }
+
       return { success: true, status: OrderStatus.CONFIRMED };
     } else {
       if (order.status === OrderStatus.CONFIRMED || order.status === OrderStatus.COMPLETED) {

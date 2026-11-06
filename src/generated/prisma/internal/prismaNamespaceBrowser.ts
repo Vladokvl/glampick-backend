@@ -161,6 +161,7 @@ export const LocationScalarFieldEnum = {
   workStartHour: 'workStartHour',
   workEndHour: 'workEndHour',
   maxDaysInAdvance: 'maxDaysInAdvance',
+  allowOnlineBooking: 'allowOnlineBooking',
   allowManualBooking: 'allowManualBooking',
   allowDeposit: 'allowDeposit',
   depositPercent: 'depositPercent',

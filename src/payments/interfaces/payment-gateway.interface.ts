@@ -5,6 +5,10 @@ export interface CreatePaymentSessionParams {
   description: string;
   redirectUrl?: string;
   webhookUrl?: string;
+  guestName?: string | null;
+  guestPhone?: string | null;
+  guestEmail?: string | null;
+  cancellationSecretToken?: string | null;
 }
 
 export interface PaymentSessionResult {

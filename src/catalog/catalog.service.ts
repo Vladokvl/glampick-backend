@@ -78,6 +78,11 @@ export class CatalogService {
       },
       include: {
         pricingTemplate: true,
+        services: {
+          include: {
+            service: true,
+          },
+        },
       },
       orderBy: { name: 'asc' },
     });
@@ -106,6 +111,16 @@ export class CatalogService {
         pricePerNight: Number(effectivePrice),
         weekendPrice: Number(effectiveWeekendPrice),
         extraGuestFee: Number(effectiveExtraGuestFee),
+        services: (acc.services || [])
+          .filter((link) => link.service?.isActive)
+          .map((link) => ({
+            serviceId: link.serviceId,
+            name: link.service.name,
+            category: link.service.category,
+            isFreeWithStay: link.isFreeWithStay,
+            specialPrice: link.specialPrice ? Number(link.specialPrice) : undefined,
+            isExclusiveToGuests: link.isExclusiveToGuests,
+          })),
       };
     });
   }

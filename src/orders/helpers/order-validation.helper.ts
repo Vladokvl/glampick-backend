@@ -6,6 +6,7 @@ import { parseISO, isBefore, startOfDay, differenceInDays, addHours } from 'date
 export interface LocationBookingPolicy {
   id: string;
   isPublished: boolean;
+  allowOnlineBooking?: boolean;
   allowManualBooking: boolean;
   allowDeposit: boolean;
   depositPercent: number | null;
@@ -29,7 +30,16 @@ export function validateHostPolicies(
     throw new BadRequestException('Ця локація наразі недоступна для бронювання');
   }
 
-  // 1. Check manual booking policy
+  // 1. Check manual and online booking policy
+  if (
+    dto.bookingType === BookingType.ONLINE_PAYMENT &&
+    location.allowOnlineBooking === false
+  ) {
+    throw new BadRequestException(
+      'Онлайн-оплата вимкнена для цієї локації. Будь ласка, оберіть бронювання за запитом.',
+    );
+  }
+
   if (
     dto.bookingType === BookingType.MANUAL_CONFIRMATION &&
     !location.allowManualBooking

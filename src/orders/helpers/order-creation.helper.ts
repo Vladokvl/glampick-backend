@@ -216,7 +216,7 @@ export async function executeOrderCreation(ctx: OrderCreationContext) {
         publicToken,
         cancellationSecretToken: token,
         guestName: dto.guestName,
-        guestEmail: dto.guestEmail,
+        guestEmail: dto.guestEmail?.trim() || null,
         guestPhone: dto.guestPhone,
         notes: dto.notes,
         totalPrice: grandTotalPrice,
@@ -333,6 +333,7 @@ export async function executeOrderCreation(ctx: OrderCreationContext) {
   }
 
   return {
+    id: order.id,
     orderId: order.id,
     status: order.status,
     totalPrice: order.totalPrice,

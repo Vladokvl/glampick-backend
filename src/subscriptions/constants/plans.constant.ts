@@ -13,7 +13,7 @@ export const SUBSCRIPTION_PLANS: Record<SubscriptionTier, SubscriptionPlan> = {
     tier: SubscriptionTier.FREE,
     name: 'Базовий (Free)',
     priceMonthly: 0,
-    maxAccommodations: 1,
+    maxAccommodations: 999,
     features: [
       '1 купол або котедж',
       'Ручне підтвердження замовлень телефоном',

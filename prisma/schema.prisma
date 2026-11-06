@@ -166,6 +166,7 @@ model Location {
   maxDaysInAdvance     Int      @default(180)
 
   // Налаштування правил бронювання
+  allowOnlineBooking     Boolean  @default(true)
   allowManualBooking     Boolean  @default(true)
   allowDeposit           Boolean  @default(false)
   depositPercent         Int?     @default(30)

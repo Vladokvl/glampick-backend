@@ -1,6 +1,7 @@
 import { PaymentsService } from './payments.service';
 import { MockPaymentGateway } from './gateways/mock-payment.gateway';
 import { MonobankPaymentGateway } from './gateways/monobank-payment.gateway';
+import { WayForPayPaymentGateway } from './gateways/wayforpay-payment.gateway';
 import { EventsGateway } from '../events/events.gateway';
 import { prisma } from '../lib/prisma';
 import {
@@ -23,6 +24,7 @@ describe('PaymentsService', () => {
   let service: PaymentsService;
   let mockGateway: MockPaymentGateway;
   let monobankGateway: MonobankPaymentGateway;
+  let wayforpayGateway: WayForPayPaymentGateway;
   let eventsGateway: jest.Mocked<EventsGateway>;
 
   const mockOrder = {
@@ -41,6 +43,7 @@ describe('PaymentsService', () => {
   beforeEach(() => {
     mockGateway = new MockPaymentGateway();
     monobankGateway = new MonobankPaymentGateway();
+    wayforpayGateway = new WayForPayPaymentGateway();
     eventsGateway = {
       notifySlotHold: jest.fn(),
       notifySlotRelease: jest.fn(),
@@ -57,6 +60,7 @@ describe('PaymentsService', () => {
     service = new PaymentsService(
       mockGateway,
       monobankGateway,
+      wayforpayGateway,
       eventsGateway,
       notificationsService,
     );

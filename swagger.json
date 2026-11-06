@@ -1650,6 +1650,44 @@
         "tags": [
           "AdminOrders"
         ]
+      },
+      "post": {
+        "operationId": "AdminOrdersController_createManualOrder",
+        "parameters": [
+          {
+            "name": "locationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateManualOrderDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "AdminOrders"
+        ]
       }
     },
     "/api/admin/orders/{id}": {
@@ -2420,6 +2458,52 @@
         ]
       }
     },
+    "/api/payments/return/wayforpay": {
+      "post": {
+        "operationId": "PaymentsController_handleWayForPayPostReturn",
+        "parameters": [
+          {
+            "name": "token",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Шлюзовий редирект повернення з WayForPay (перетворення POST у GET 303)",
+        "tags": [
+          "Payments"
+        ]
+      },
+      "get": {
+        "operationId": "PaymentsController_handleWayForPayGetReturn",
+        "parameters": [
+          {
+            "name": "token",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Шлюзовий GET редирект повернення з WayForPay",
+        "tags": [
+          "Payments"
+        ]
+      }
+    },
     "/api/payments/initiate/{orderId}": {
       "post": {
         "operationId": "PaymentsController_initiatePayment",
@@ -3117,6 +3201,9 @@
             "type": "number",
             "minimum": 1
           },
+          "allowOnlineBooking": {
+            "type": "boolean"
+          },
           "allowManualBooking": {
             "type": "boolean"
           },
@@ -3536,6 +3623,75 @@
           "endDate"
         ]
       },
+      "CreateManualOrderDto": {
+        "type": "object",
+        "properties": {
+          "guestName": {
+            "type": "string"
+          },
+          "guestPhone": {
+            "type": "string"
+          },
+          "guestEmail": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "accommodationId": {
+            "type": "string"
+          },
+          "checkInDate": {
+            "type": "string"
+          },
+          "checkOutDate": {
+            "type": "string"
+          },
+          "guestCount": {
+            "type": "number",
+            "minimum": 1
+          },
+          "serviceId": {
+            "type": "string"
+          },
+          "serviceDate": {
+            "type": "string"
+          },
+          "serviceTime": {
+            "type": "string"
+          },
+          "totalPrice": {
+            "type": "number",
+            "minimum": 0
+          },
+          "paymentStatus": {
+            "type": "string",
+            "enum": [
+              "UNPAID",
+              "DEPOSIT_PAID",
+              "PAID",
+              "REFUNDED",
+              "FAILED"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "CART",
+              "PENDING_PAYMENT",
+              "PENDING_CONFIRMATION",
+              "CONFIRMED",
+              "CANCELLED",
+              "COMPLETED"
+            ]
+          }
+        },
+        "required": [
+          "guestName",
+          "guestPhone",
+          "totalPrice"
+        ]
+      },
       "AddServiceItemDto": {
         "type": "object",
         "properties": {
@@ -3746,7 +3902,6 @@
           "locationId",
           "bookingType",
           "guestName",
-          "guestEmail",
           "guestPhone"
         ]
       },

@@ -1,19 +1,57 @@
 import {
   Controller,
   Post,
+  Get,
   Body,
   Param,
+  Query,
+  Res,
   Headers,
   ForbiddenException,
 } from '@nestjs/common';
+import { Response } from 'express';
 import { ApiTags, ApiOperation } from '@nestjs/swagger';
 import { PaymentsService } from './payments.service';
 import { InitiatePaymentDto } from './dto/initiate-payment.dto';
+import { Public } from '../auth/decorators/public.decorator';
 
 @ApiTags('Payments')
 @Controller('payments')
 export class PaymentsController {
   constructor(private readonly paymentsService: PaymentsService) {}
+
+  @Public()
+  @ApiOperation({ summary: 'Шлюзовий редирект повернення з WayForPay (перетворення POST у GET 303)' })
+  @Post('return/wayforpay')
+  async handleWayForPayPostReturn(
+    @Query('token') queryToken: string,
+    @Body() body: any,
+    @Res() res: Response,
+  ) {
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3100';
+    const token = queryToken || body?.orderReference;
+
+    if (body?.orderReference && (body?.transactionStatus === 'Approved' || !body?.transactionStatus)) {
+      try {
+        await this.paymentsService.handleWebhook('wayforpay', body, {});
+      } catch {
+        // Продовжуємо редирект, навіть якщо вебхук вже оброблено або надіслано паралельно
+      }
+    }
+
+    return res.redirect(303, `${frontendUrl}/booking/${token}?payment=wfp_success`);
+  }
+
+  @Public()
+  @ApiOperation({ summary: 'Шлюзовий GET редирект повернення з WayForPay' })
+  @Get('return/wayforpay')
+  async handleWayForPayGetReturn(
+    @Query('token') queryToken: string,
+    @Res() res: Response,
+  ) {
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3100';
+    return res.redirect(303, `${frontendUrl}/booking/${queryToken}?payment=wfp_success`);
+  }
 
   @ApiOperation({ summary: 'Ініціалізація сесії оплати замовлення (Monobank або Mock)' })
   @Post('initiate/:orderId')

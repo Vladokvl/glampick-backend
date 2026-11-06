@@ -2,6 +2,7 @@ import { Controller, Get, Post, Patch, Param, Body, Query, UseGuards } from '@ne
 import { AdminOrdersService } from './admin-orders.service';
 import { OrderFilterDto } from './dto/order-filter.dto';
 import { AddServiceItemDto } from './dto/add-service-item.dto';
+import { CreateManualOrderDto } from './dto/create-manual-order.dto';
 import { AuthGuard } from '@/auth/guards/auth.guard';
 import { RolesGuard } from '@/auth/guards/roles.guard';
 import { Roles } from '@/auth/decorators/roles.decorator';
@@ -22,6 +23,16 @@ export class AdminOrdersController {
     @CurrentUser('role') role: Role,
   ) {
     return this.adminOrdersService.findAllByLocation(locationId, filter, userId, role);
+  }
+
+  @Post('locations/:locationId/admin/orders')
+  createManualOrder(
+    @Param('locationId') locationId: string,
+    @Body() dto: CreateManualOrderDto,
+    @CurrentUser('sub') userId: string,
+    @CurrentUser('role') role: Role,
+  ) {
+    return this.adminOrdersService.createManualOrder(locationId, dto, userId, role);
   }
 
   @Get('admin/orders/:id')

@@ -1,13 +1,15 @@
+import { randomUUID } from 'crypto';
 import { Injectable, NotFoundException, ForbiddenException, BadRequestException } from '@nestjs/common';
 import { prisma } from '@/lib/prisma';
 import { OrderFilterDto } from './dto/order-filter.dto';
 import { AddServiceItemDto } from './dto/add-service-item.dto';
+import { CreateManualOrderDto } from './dto/create-manual-order.dto';
 import { LocationsService } from '@/locations/locations.service';
 import { NotificationsService } from '@/notifications/notifications.service';
 import { EventsGateway } from '@/events/events.gateway';
-import { assertSharedAssetFree } from '@/orders/helpers/conflict-detector.helper';
-import { Role, OrderStatus, PaymentStatus } from '@/generated/prisma/enums';
-import { addMinutes, subMinutes, format } from 'date-fns';
+import { assertAccommodationFree, assertSharedAssetFree } from '@/orders/helpers/conflict-detector.helper';
+import { Role, OrderStatus, PaymentStatus, BookingType, PaymentType } from '@/generated/prisma/enums';
+import { addDays, addMinutes, subMinutes, format } from 'date-fns';
 
 @Injectable()
 export class AdminOrdersService {
@@ -124,7 +126,7 @@ export class AdminOrdersService {
     return updated;
   }
 
-  // 4. Позначити як оплачене (наприклад, готівка або термінал на місці)
+  // 4. Позначити як оплачене (наприклад, готівка або IBAN / термінал на місці)
   async markPaid(id: string, userId: string, role: Role) {
     const order = await this.findOne(id, userId, role);
 
@@ -132,12 +134,45 @@ export class AdminOrdersService {
       throw new BadRequestException('Неможливо позначити оплаченим скасоване замовлення');
     }
 
-    return await prisma.order.update({
+    const shouldConfirm =
+      order.status === OrderStatus.PENDING_PAYMENT ||
+      order.status === OrderStatus.PENDING_CONFIRMATION;
+
+    const updated = await prisma.order.update({
       where: { id },
       data: {
         paymentStatus: PaymentStatus.PAID,
+        ...(shouldConfirm
+          ? {
+              status: OrderStatus.CONFIRMED,
+              expiresAt: null,
+            }
+          : {}),
       },
     });
+
+    if (shouldConfirm) {
+      this.eventsGateway.notifySlotBooked({
+        locationId: order.locationId,
+        orderId: order.id,
+      });
+
+      const accItem = order.items?.find((i) => i.accommodationId !== null);
+      void this.notificationsService.sendOrderConfirmed({
+        id: order.id,
+        guestName: order.guestName,
+        guestEmail: order.guestEmail,
+        guestPhone: order.guestPhone,
+        locationName: order.location?.name ?? 'GlamPick',
+        totalPrice: order.totalPrice ? order.totalPrice.toString() : '0',
+        currency: order.currency ?? 'UAH',
+        cancellationSecretToken: order.cancellationSecretToken,
+        checkInDate: accItem ? format(accItem.startTime, 'yyyy-MM-dd') : undefined,
+        checkOutDate: accItem ? format(accItem.endTime, 'yyyy-MM-dd') : undefined,
+      });
+    }
+
+    return updated;
   }
 
   // 5. Скасувати замовлення
@@ -361,5 +396,157 @@ export class AdminOrdersService {
         order: updatedOrder,
       };
     });
+  }
+
+  // 10. Створити замовлення вручну хостом (наприклад, телефонна бронь)
+  async createManualOrder(
+    locationId: string,
+    dto: CreateManualOrderDto,
+    userId: string,
+    role: Role,
+  ) {
+    await this.locationsService.findOne(locationId, userId, role);
+
+    if (!dto.accommodationId && !dto.serviceId) {
+      throw new BadRequestException('Оберіть будиночок або послугу для створення бронювання');
+    }
+
+    let accommodation: any = null;
+    let checkIn: Date | null = null;
+    let checkOut: Date | null = null;
+
+    if (dto.accommodationId) {
+      accommodation = await prisma.accommodation.findUnique({
+        where: { id: dto.accommodationId },
+      });
+
+      if (!accommodation || accommodation.locationId !== locationId) {
+        throw new NotFoundException('Будиночок не знайдено у вказаній локації');
+      }
+
+      checkIn = new Date(dto.checkInDate || new Date());
+      checkOut = new Date(dto.checkOutDate || addDays(checkIn, 1));
+
+      await assertAccommodationFree(
+        prisma,
+        dto.accommodationId,
+        checkIn,
+        checkOut,
+        accommodation.sharedAssetId,
+        true,
+        locationId,
+      );
+    }
+
+    let service: any = null;
+    let startDateTime: Date | null = null;
+    let endDateTime: Date | null = null;
+
+    if (dto.serviceId) {
+      service = await prisma.service.findUnique({
+        where: { id: dto.serviceId },
+      });
+
+      if (!service || service.locationId !== locationId) {
+        throw new NotFoundException('Послугу не знайдено у вказаній локації');
+      }
+
+      const serviceDateStr = dto.serviceDate || format(checkIn || new Date(), 'yyyy-MM-dd');
+      const timeStr = dto.serviceTime || '18:00';
+      startDateTime = new Date(`${serviceDateStr}T${timeStr}:00`);
+      endDateTime = addMinutes(startDateTime, service.durationMinutes || 120);
+
+      await assertSharedAssetFree(prisma, service.sharedAssetId, startDateTime, endDateTime, {
+        serviceId: service.id,
+        locationId,
+        isResidentAddon: Boolean(dto.accommodationId),
+      });
+    }
+
+    const publicToken = randomUUID();
+    const cancellationSecretToken = randomUUID();
+    const status = dto.status || OrderStatus.CONFIRMED;
+    const paymentStatus =
+      dto.paymentStatus ||
+      (status === OrderStatus.CONFIRMED ? PaymentStatus.PAID : PaymentStatus.UNPAID);
+
+    const order = await prisma.$transaction(async (tx) => {
+      const createdOrder = await tx.order.create({
+        data: {
+          locationId,
+          guestName: dto.guestName.trim(),
+          guestPhone: dto.guestPhone.trim(),
+          guestEmail: dto.guestEmail?.trim() || null,
+          notes: dto.notes?.trim() || 'Створено вручну господарем',
+          bookingType: BookingType.MANUAL_CONFIRMATION,
+          paymentType: PaymentType.ON_ARRIVAL,
+          status,
+          paymentStatus,
+          totalPrice: Number(dto.totalPrice),
+          depositAmount: 0,
+          currency: 'UAH',
+          publicToken,
+          cancellationSecretToken,
+          expiresAt: null,
+        },
+      });
+
+      let parentAccItemId: string | null = null;
+
+      if (accommodation && checkIn && checkOut) {
+        const accItem = await tx.orderItem.create({
+          data: {
+            orderId: createdOrder.id,
+            accommodationId: accommodation.id,
+            price: Number(dto.totalPrice),
+            startTime: checkIn,
+            endTime: checkOut,
+            blockStartTime: checkIn,
+            blockEndTime: checkOut,
+            guestCount: dto.guestCount || 2,
+            sharedAssetId: accommodation.sharedAssetId || null,
+          },
+        });
+        parentAccItemId = accItem.id;
+      }
+
+      if (service && startDateTime && endDateTime) {
+        await tx.orderItem.create({
+          data: {
+            orderId: createdOrder.id,
+            serviceId: service.id,
+            parentItemId: parentAccItemId,
+            price: accommodation ? 0 : Number(dto.totalPrice),
+            startTime: startDateTime,
+            endTime: endDateTime,
+            blockStartTime: startDateTime,
+            blockEndTime: addMinutes(endDateTime, service.bufferTimeMinutes || 0),
+            guestCount: dto.guestCount || 2,
+            sharedAssetId: service.sharedAssetId || null,
+          },
+        });
+      }
+
+      return await tx.order.findUnique({
+        where: { id: createdOrder.id },
+        include: {
+          items: {
+            include: {
+              accommodation: { select: { id: true, name: true } },
+              service: { select: { id: true, name: true, category: true } },
+            },
+          },
+        },
+      });
+    });
+
+    if (order) {
+      this.eventsGateway.notifySlotBooked({
+        locationId,
+        orderId: order.id,
+      });
+    }
+
+    return order;
   }
 }

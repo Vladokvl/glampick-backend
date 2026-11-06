@@ -35,6 +35,7 @@ export class OrdersService {
         id: true,
         name: true,
         isPublished: true,
+        allowOnlineBooking: true,
         allowManualBooking: true,
         allowDeposit: true,
         depositPercent: true,

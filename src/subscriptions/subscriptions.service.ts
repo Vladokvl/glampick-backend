@@ -32,8 +32,8 @@ export class SubscriptionsService {
       throw new NotFoundException('Користувача не знайдено');
     }
 
-    // Для SUPER_ADMIN надається необмежений постійний доступ до всіх функцій
-    if (user.role === Role.SUPER_ADMIN) {
+    // Для SUPER_ADMIN або при тестовому режимі надається повний необмежений доступ
+    if (user.role === Role.SUPER_ADMIN || process.env.DISABLE_SUBSCRIPTIONS === 'true') {
       return {
         tier: SubscriptionTier.EXTENDED,
         rawTier: SubscriptionTier.EXTENDED,

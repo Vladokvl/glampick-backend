@@ -10,7 +10,7 @@ import {
   Min,
   Matches,
 } from 'class-validator';
-import { Type } from 'class-transformer';
+import { Type, Transform } from 'class-transformer';
 import { BookingType, PaymentType } from '../../generated/prisma/enums';
 
 export class OrderItemServiceDto {
@@ -72,8 +72,10 @@ export class CreateOrderDto {
   @IsString()
   guestName!: string;
 
+  @IsOptional()
+  @Transform(({ value }) => (typeof value === 'string' && value.trim() === '' ? undefined : value))
   @IsEmail()
-  guestEmail!: string;
+  guestEmail?: string;
 
   @IsString()
   guestPhone!: string;

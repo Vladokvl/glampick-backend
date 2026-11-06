@@ -27,6 +27,7 @@ async function bootstrap() {
     'https://api.glampick.zhovtok.work',
     'http://localhost:3000',
     'http://localhost:3001',
+    'http://localhost:3100',
     'http://localhost:5000',
   ];
   if (process.env.FRONTEND_URL) {
@@ -36,7 +37,11 @@ async function bootstrap() {
   app.enableCors({
     origin: (origin, callback) => {
       if (!origin) return callback(null, true);
-      const isAllowed = allowedOrigins.includes(origin) || origin.endsWith('.zhovtok.work');
+      const isAllowed =
+        allowedOrigins.includes(origin) ||
+        origin.endsWith('.zhovtok.work') ||
+        origin.startsWith('http://localhost:') ||
+        origin.startsWith('http://127.0.0.1:');
       if (isAllowed) {
         return callback(null, true);
       }

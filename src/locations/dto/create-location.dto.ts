@@ -66,6 +66,10 @@ export class CreateLocationDto {
 
   @IsBoolean()
   @IsOptional()
+  allowOnlineBooking?: boolean;
+
+  @IsBoolean()
+  @IsOptional()
   allowManualBooking?: boolean;
 
   @IsBoolean()
